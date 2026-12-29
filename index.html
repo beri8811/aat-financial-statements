@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AAT financial statements</title>
+<meta name="claude:search" content="A study website for AAT Level 4 Financial Accounting (FNAC). Pick any of the 16 accounting ratios to see its formula, which lines of the statements feed it, what better or worse looks like, a worked example and a place to try your own figures. White page with a bold green band, plus a formula sheet, a calculation drill, an exam-style quiz on why ratios change and a spot-the-mistake trainer. Also called ratio analysis revision guide.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#07130d);--surface:light-dark(#fff,#0e2017);--ink:light-dark(#0b0b10,#eef7f1);--muted:light-dark(#50555c,#a3b8ac);--line:light-dark(#d5dad7,#28402f);
+--accent:light-dark(#00a862,#1fc27e);--on-accent:#07130d;--mist:light-dark(#eafaf2,#10291c);--good:light-dark(#00703f,#4fdb9d);--bad:light-dark(#b3261e,#ff9d92);
+--display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.5vw,44px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+button,select,input{font:inherit;min-height:44px;border-radius:6px}
+button{background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:8px 16px;cursor:pointer}
+button.quiet{background:transparent;color:inherit;border-color:currentColor}
+select,input{background:var(--surface);color:var(--ink);border:1px solid var(--muted);padding:8px 10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+.view:not(#guide){padding-block:clamp(24px,3.5vw,52px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+.view[hidden]{display:none!important}
+#top{padding-block:12px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-bottom:1px solid var(--line)}
+#top b{font:700 18px var(--display);margin-right:auto}
+#top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+#top nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:3px solid transparent}
+#top nav a[aria-current]{border-color:var(--accent);font-weight:600}
+.g-intro{display:grid;gap:12px;padding-bottom:20px}
+.g-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;padding-top:0}
+.g-pick h3{font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.g-pick a{display:flex;gap:8px;align-items:center;min-height:38px;padding:4px 8px;margin-inline:-8px;text-decoration:none;border-radius:6px;line-height:1.25;font-size:15px}
+.g-pick a:hover{background:var(--mist)}.g-pick a[aria-current]{background:var(--ink);color:var(--bg)}
+.g-pick a i{margin-left:auto;font-style:normal;font-size:13px;color:var(--good)}.g-pick a[aria-current] i{color:inherit}
+#g-sel{display:none;width:100%}label[for=g-sel]{display:none}
+.g-stage{background:var(--accent);color:var(--on-accent);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start;scroll-margin-top:0}
+.g-stage :focus-visible{outline-color:var(--on-accent)}
+.g-stage .left{display:grid;gap:18px}
+.g-aka{font-size:15px}#g-h:focus{outline:0}
+.view:not(#guide)>h1{margin-bottom:12px}
+.frac{display:inline-grid;font-size:18px;font-weight:500;line-height:1.35}
+.frac>span{padding:6px 0}.frac>span+span{border-top:2px solid currentColor}
+.eq{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.chip{display:inline-block;border-radius:4px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.chip.t{background:#fff;color:#0b0b10}.chip.b{background:#0b0b10;color:#fff}
+.ans{font:700 clamp(52px,8vw,92px)/1 var(--display);font-variant-numeric:tabular-nums}
+.seg{display:flex}.seg button{border:1px solid var(--on-accent);background:transparent;color:var(--on-accent);border-radius:0}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg button[aria-pressed=true]{background:var(--on-accent);color:#fff}
+.paper{background:#fff;color:#0b0b10;padding:16px clamp(10px,2vw,22px);border-radius:6px}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+.paper caption{text-align:left;font:500 16px var(--display);padding-bottom:4px}
+.paper table+table{margin-top:14px}
+.paper th{font-weight:400;text-align:left}.paper td,.paper thead th+th{text-align:right;width:76px}
+.paper td,.paper th{padding:3px 6px}.paper thead th{color:#50555c;font-size:13px}
+.paper .tot>*{border-top:1px solid #0b0b10;font-weight:600}
+.paper .t>*{background:#a9ecca;font-weight:600}.paper .b>*{background:#0b0b10;color:#fff;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:10px;color:#50555c}.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:#a9ecca}.key span+span::before{background:#0b0b10}
+.g-less{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.g-less>div{display:grid;gap:8px;align-content:start}
+.g-less .note{grid-column:1/-1;background:var(--mist);padding:20px;border-radius:6px}
+.move{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font:500 24px var(--display)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.g-try{background:var(--mist);display:grid;gap:18px}
+.g-try form{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.g-try label{display:grid;gap:4px;font-size:15px;flex:1 1 190px;max-width:290px}
+.g-try input{width:100%}
+#g-out{font:500 22px/1.35 var(--display);min-height:30px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.g-sheet table{width:100%;border-collapse:collapse;margin-top:16px}
+.g-sheet th,.g-sheet td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.g-sheet thead th{border-color:var(--ink)}
+.g-sheet .grp th{font:500 18px var(--display);padding-top:22px;border-color:var(--ink)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:grid;gap:8px}
+@media(max-width:860px){.g-stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.g-pick{display:block;padding-block:0 20px}.g-pick>div{display:none}#g-sel{display:block}label[for=g-sel]{display:block;margin-bottom:4px}.g-less{grid-template-columns:minmax(0,1fr)}
+.g-sheet thead{display:none}.g-sheet tr{display:block;padding-block:8px;border-bottom:1px solid var(--line)}.g-sheet th,.g-sheet td{display:block;border:0;padding:2px 0}.g-sheet .grp{border-color:var(--ink)}.g-sheet td:last-child::before{content:"Better when: "}}
+</style></head><body>
+<header id="top" class="band"><b>AAT financial statements</b><nav aria-label="Sections"><a href="#guide">Ratio guide</a><a href="#formulas">Formula sheet</a><a href="#drill">Calculation drill</a><a href="#quiz">Why ratios change</a><a href="#mistakes">Spot the mistake</a></nav></header>
+<main>
+<section id="guide" class="view">
+<div class="band g-intro"><h1>The 16 ratios in FNAC</h1><p>Pick a ratio to see its formula, the lines it uses and whether the result got better or worse. Every example uses the same invented furniture company.</p></div>
+<div class="band g-pick" id="g-pick"><label for="g-sel">Choose a ratio</label><select id="g-sel"></select></div>
+<div class="band g-stage" id="g-stage"></div>
+<div class="band g-less" id="g-less"></div>
+<div class="band g-try"><h3>Try your own figures</h3><form id="g-form"></form><div id="g-out" role="status"></div></div>
+<div class="band g-next"><button class="quiet" id="g-prev"></button><button id="g-nextb"></button></div>
+<div class="band g-sheet" id="formulas"><h2>Formula sheet</h2><table><thead><tr><th>Ratio</th><th>Formula</th><th>Better when</th></tr></thead><tbody id="g-rows"></tbody></table></div>
+</section>
+<style>
+#drill .dr-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+#drill .dr-top p{margin:6px 0 0;max-width:62ch;color:var(--muted)}
+#drill .dr-new{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+#drill label.dr-sel{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+#drill select{font:16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;max-width:100%}
+#drill .dr-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding:20px 0 28px;border-block:1px solid var(--line)}
+#drill table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#drill caption{text-align:left;font-family:var(--display);font-weight:500;font-size:17px;padding-bottom:8px}
+#drill .dr-acc td,#drill .dr-acc th{padding:4px 6px;font-size:15px;text-align:left;font-weight:400}
+#drill .dr-acc .dr-n{text-align:right;white-space:nowrap}
+#drill .dr-acc .dr-tot th,#drill .dr-acc .dr-tot td{font-weight:600}
+#drill .dr-acc .dr-tot .dr-n{border-top:1px solid var(--ink)}
+#drill .dr-acc .dr-head th{font-weight:600;padding-top:12px}
+#drill .dr-acc tr.dr-lit>*{background:var(--accent);color:var(--on-accent)}
+#drill h2{margin:32px 0 4px}
+#drill .dr-note{color:var(--muted);margin:0 0 14px;max-width:70ch;font-size:15px}
+#drill .dr-row{border-top:1px solid var(--line);padding:12px 0}
+#drill .dr-row:last-child{border-bottom:1px solid var(--line)}
+#drill .dr-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+#drill .dr-q label{font-weight:600}
+#drill .dr-in{display:flex;align-items:center;gap:8px}
+#drill .dr-in input{width:7.5em;min-height:44px;font:16px var(--body);text-align:right;padding:0 10px;border:1px solid var(--muted);border-radius:6px;background:var(--surface);color:var(--ink)}
+#drill .dr-in span{width:3.2em;color:var(--muted)}
+#drill .dr-hint summary{cursor:pointer;color:var(--muted);font-size:15px;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline}
+#drill .dr-hint p{margin:4px 0}
+#drill .dr-verdict{font-weight:600;margin:10px 0 6px}
+#drill .dr-good{color:var(--good)}#drill .dr-bad{color:var(--bad)}
+#drill .dr-work{background:var(--mist);border-radius:6px;padding:14px 16px;margin-top:8px}
+#drill .dr-work ol{margin:0;padding-left:1.3em}
+#drill .dr-work li{margin:4px 0}
+#drill .dr-work .dr-fine{margin:10px 0 0;font-size:15px}
+#drill .dr-work button{margin-top:10px}
+#drill .dr-cmp{max-width:760px}
+#drill .dr-cmp th,#drill .dr-cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+#drill .dr-pick{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+#drill .dr-pick legend{font-weight:600;padding:0 0 4px}
+#drill .dr-pick label,#drill .dr-st{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#drill .dr-st{align-items:flex-start;padding:10px 0}
+#drill input[type=radio],#drill input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+#drill .dr-st input{margin-top:3px}
+#drill .dr-why{margin:0 0 6px 30px;font-size:15px}
+#drill .dr-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+#drill .dr-score{background:var(--accent);color:var(--on-accent);border-radius:6px;padding:20px 22px;margin:24px 0 0}
+#drill .dr-score strong{display:block;font:500 40px/1.05 var(--display)}
+#drill .dr-score p{margin:8px 0 0;max-width:70ch}
+#drill .dr-score a{color:inherit}
+#drill :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#drill .dr-score:focus{outline:none}
+@media(max-width:760px){#drill .dr-cols{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:480px){#drill .dr-q{grid-template-columns:minmax(0,1fr)}#drill .dr-cmp th,#drill .dr-cmp td{font-size:14px}}
+</style>
+<section id="drill" class="view">
+<div class="dr-top">
+<div><h1>Ratio calculation drill</h1>
+<p>Laid out like task 8 of the practice exam: four ratios from a set of accounts, then a comparison with the industry. 12 marks, with new figures every time.</p></div>
+<div class="dr-new">
+<label class="dr-sel" for="dr-mode">Which ratios<select id="dr-mode"><option value="exam">The practice exam's four</option><option value="mix">One of each type</option><option value="weak">Ones I get wrong most</option></select></label>
+<button type="button" class="quiet" id="dr-fresh">New figures</button></div>
+</div>
+<div id="dr-body"></div>
+</section>
+<script>
+{
+/*ENGINE*/
+const fmt=n=>n.toLocaleString('en-GB');
+const r1=v=>Math.round(v*10+1e-7)/10;
+const f1=v=>r1(v).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+const rng=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// Line names as they appear in the accounts
+const NAME={rev:'Revenue',cos:'Cost of sales',gp:'Gross profit',dist:'Distribution costs',adm:'Administrative expenses',op:'Operating profit',ii:'Interest income',pbf:'Profit before financing and income taxes',ie:'Interest expense',pat:'Profit for the year',nca:'Non-current assets',inv:'Inventories',rec:'Trade receivables',ca:'Current assets',ta:'Total assets',eq:'Total equity',ncl:'Non-current liabilities',pay:'Trade payables',cl:'Current liabilities'};
+// higher: is a higher result better? null = not clear-cut, so never used in part (b)
+// steps: [text, value] pairs worked out before the division; wrong: [what went wrong, value]
+const pc=(a,b)=>a/b*100,dy=(a,b)=>a/b*365;
+const simple=(a,b,k)=>x=>({top:x[a],bot:x[b],use:[a,b],v:k(x[a],x[b])});
+const R={
+gpm:{n:'Gross profit margin',g:'p',u:'%',higher:true,f:'Gross profit ÷ revenue × 100',w:simple('gp','rev',pc),wrong:x=>[['You used operating profit instead of gross profit.',pc(x.op,x.rev)],['You divided by cost of sales, which gives mark-up. Margin divides by revenue.',pc(x.gp,x.cos)],['You used cost of sales instead of gross profit.',pc(x.cos,x.rev)]]},
+opm:{n:'Operating profit margin',g:'p',u:'%',higher:true,f:'Operating profit ÷ revenue × 100',w:simple('op','rev',pc),wrong:x=>[['You used profit before financing and income taxes, which includes interest income.',pc(x.pbf,x.rev)],['You used gross profit instead of operating profit.',pc(x.gp,x.rev)],['You used the final profit after tax instead of operating profit.',pc(x.pat,x.rev)]]},
+expense:{n:'Administrative expenses as a percentage of revenue',g:'p',u:'%',higher:false,f:'Administrative expenses ÷ revenue × 100',w:simple('adm','rev',pc),wrong:x=>[['You used distribution costs instead of administrative expenses.',pc(x.dist,x.rev)],['You added distribution costs. The question asks for administrative expenses only.',pc(x.adm+x.dist,x.rev)],['You divided by cost of sales instead of revenue.',pc(x.adm,x.cos)]]},
+roce:{n:'Return on capital employed',g:'p',u:'%',higher:true,f:'Profit before financing and income taxes ÷ capital employed × 100, where capital employed is total equity + non-current liabilities',
+ w:x=>({pre:['Capital employed = total equity + non-current liabilities',x.eq,'+',x.ncl,x.eq+x.ncl],top:x.pbf,bot:x.eq+x.ncl,use:['pbf','eq','ncl'],v:pc(x.pbf,x.eq+x.ncl)}),
+ wrong:x=>[['You used operating profit. AAT uses profit before financing and income taxes, which includes interest income.',pc(x.op,x.eq+x.ncl)],['You used the final profit after tax. Use profit before financing and income taxes.',pc(x.pat,x.eq+x.ncl)],['You left non-current liabilities out of capital employed.',pc(x.pbf,x.eq)],['You divided by total assets. Capital employed is total equity + non-current liabilities.',pc(x.pbf,x.ta)]]},
+roe:{n:'Return on equity',g:'p',u:'%',higher:true,f:'Profit after income taxes ÷ total equity × 100',w:simple('pat','eq',pc),wrong:x=>[['You used profit before tax. Return on equity uses profit after income taxes.',pc(x.pbt,x.eq)],['You used profit before financing and income taxes. Return on equity uses profit after income taxes.',pc(x.pbf,x.eq)],['You divided by share capital only. Total equity includes retained earnings.',pc(x.pat,x.sc)],['You divided by capital employed instead of total equity.',pc(x.pat,x.eq+x.ncl)]]},
+current:{n:'Current ratio',g:'l',u:': 1',higher:true,f:'Current assets ÷ current liabilities',w:simple('ca','cl',(a,b)=>a/b),wrong:x=>[['You left inventories out, which gives the quick ratio.',(x.ca-x.inv)/x.cl],['You used total liabilities. Use current liabilities only.',x.ca/(x.cl+x.ncl)],['You used total assets. Use current assets only.',x.ta/x.cl],['You used trade payables only. Current liabilities also include tax.',x.ca/x.pay],['You turned the ratio upside down.',x.cl/x.ca]]},
+quick:{n:"Quick ('acid test') ratio",g:'l',u:': 1',higher:true,f:'(Current assets − inventories) ÷ current liabilities',
+ w:x=>({pre:['Current assets − inventories',x.ca,'−',x.inv,x.ca-x.inv],top:x.ca-x.inv,bot:x.cl,use:['ca','inv','cl'],v:(x.ca-x.inv)/x.cl}),wrong:x=>[['You forgot to take off inventories, so you have the current ratio.',x.ca/x.cl],['You used trade receivables only. Cash counts too.',x.rec/x.cl],['You used trade payables only. Current liabilities also include tax.',(x.ca-x.inv)/x.pay]]},
+invturn:{n:'Inventory turnover',g:'e',u:'times',higher:true,f:'Cost of sales ÷ inventories',w:simple('cos','inv',(a,b)=>a/b),wrong:x=>[['You used revenue. Inventory ratios use cost of sales.',x.rev/x.inv],['You worked out the inventory holding period in days instead.',dy(x.inv,x.cos)],['You turned the ratio upside down.',x.inv/x.cos]]},
+invdays:{n:'Inventory holding period',g:'e',u:'days',higher:false,f:'Inventories ÷ cost of sales × 365',w:simple('inv','cos',dy),wrong:x=>[['You used revenue. Inventory ratios use cost of sales.',dy(x.inv,x.rev)],['You worked out inventory turnover instead.',x.cos/x.inv],['You multiplied by 100 instead of 365.',pc(x.inv,x.cos)]]},
+recdays:{n:'Trade receivables collection period',g:'e',u:'days',higher:false,f:'Trade receivables ÷ revenue × 365',w:simple('rec','rev',dy),wrong:x=>[['You used cost of sales. Receivables come from sales, so use revenue.',dy(x.rec,x.cos)],['You multiplied by 100 instead of 365.',pc(x.rec,x.rev)],['You used trade payables instead of trade receivables.',dy(x.pay,x.rev)]]},
+paydays:{n:'Trade payables payment period',g:'e',u:'days',higher:null,f:'Trade payables ÷ cost of sales × 365',w:simple('pay','cos',dy),wrong:x=>[['You used revenue. Payables come from purchases, so use cost of sales.',dy(x.pay,x.rev)],['You used total current liabilities. Use trade payables only.',dy(x.cl,x.cos)],['You multiplied by 100 instead of 365.',pc(x.pay,x.cos)]]},
+wcc:{n:'Working capital cycle',g:'e',u:'days',higher:false,f:'Inventory holding period + trade receivables collection period − trade payables payment period',
+ w:x=>{const a=dy(x.inv,x.cos),b=dy(x.rec,x.rev),c=dy(x.pay,x.cos);return{days:[a,b,c],use:['inv','cos','rec','rev','pay'],v:a+b-c}},
+ wrong:x=>{const a=dy(x.inv,x.cos),b=dy(x.rec,x.rev),c=dy(x.pay,x.cos);return[['You added payables days. They must be taken off.',a+b+c],['You left out payables days.',a+b],['You left out receivables days.',a-c],['You used revenue for every part. Inventories and payables use cost of sales.',dy(x.inv+x.rec-x.pay,x.rev)]]}},
+atnet:{n:'Asset turnover (net assets)',g:'e',u:'times',higher:true,f:'Revenue ÷ (total assets − current liabilities)',
+ w:x=>({pre:['Total assets − current liabilities',x.ta,'−',x.cl,x.ta-x.cl],top:x.rev,bot:x.ta-x.cl,use:['rev','ta','cl'],v:x.rev/(x.ta-x.cl)}),wrong:x=>[['You forgot to take current liabilities off total assets.',x.rev/x.ta],['You divided by non-current assets, which is the other version of asset turnover.',x.rev/x.nca],['You divided by total equity, so you took off non-current liabilities as well.',x.rev/x.eq]]},
+atnca:{n:'Asset turnover (non-current assets)',g:'e',u:'times',higher:true,f:'Revenue ÷ non-current assets',w:simple('rev','nca',(a,b)=>a/b),wrong:x=>[['You divided by total assets. Use non-current assets only.',x.rev/x.ta],['You divided by total assets less current liabilities, which is the other version of asset turnover.',x.rev/(x.ta-x.cl)]]},
+cover:{n:'Interest cover',g:'f',u:'times',higher:true,f:'Profit before financing and income taxes ÷ interest expense',w:simple('pbf','ie',(a,b)=>a/b),wrong:x=>[['You used operating profit. AAT uses profit before financing and income taxes, which includes interest income.',x.op/x.ie],['You used profit before income taxes, which already has interest taken off.',x.pbt/x.ie],['You used the final profit after tax. Use profit before financing and income taxes.',x.pat/x.ie]]},
+gearing:{n:'Gearing',g:'f',u:'%',higher:false,f:'Total debt ÷ (total debt + total equity) × 100, where total debt is non-current liabilities only',
+ w:x=>({pre:['Total debt + total equity',x.ncl,'+',x.eq,x.ncl+x.eq],top:x.ncl,bot:x.ncl+x.eq,use:['ncl','eq'],v:pc(x.ncl,x.ncl+x.eq)}),wrong:x=>[['You divided debt by equity alone. Divide by debt + equity.',pc(x.ncl,x.eq)],['You counted current liabilities as debt. Use non-current liabilities only.',pc(x.ncl+x.cl,x.ta)],['You worked out equity as a share of the total instead of debt.',pc(x.eq,x.ncl+x.eq)]]}
+};
+function accounts(rand){
+ const u=(a,b)=>a+rand()*(b-a),i=(a,b)=>Math.round(u(a,b));
+ for(;;){const x={};
+  x.rev=i(12000,90000);x.cos=Math.round(x.rev*u(.48,.7));x.gp=x.rev-x.cos;
+  x.dist=Math.round(x.rev*u(.05,.12));x.adm=Math.round(x.rev*u(.09,.18));x.op=x.gp-x.dist-x.adm;
+  x.ii=Math.round(x.op*u(.02,.07));x.pbf=x.op+x.ii;
+  x.nca=Math.round(x.rev*u(.5,1.6));x.inv=Math.round(x.cos*u(25,85)/365);x.rec=Math.round(x.rev*u(24,70)/365);x.cash=Math.round(x.rev*u(.01,.07));
+  x.ca=x.inv+x.rec+x.cash;x.ta=x.nca+x.ca;
+  x.pay=Math.round(x.cos*u(28,80)/365);
+  x.ncl=Math.round((x.ta-x.pay)*u(.15,.5));x.ie=Math.round(x.ncl*u(.04,.075));
+  x.pbt=x.pbf-x.ie;x.tax=Math.round(x.pbt*u(.18,.25));x.pat=x.pbt-x.tax;
+  x.cl=x.pay+x.tax;x.tl=x.cl+x.ncl;x.eq=x.ta-x.tl;
+  x.sc=Math.round(x.eq*u(.3,.7)/500)*500;x.re=x.eq-x.sc;
+  if(x.op<x.rev*.05||x.op>x.rev*.28||x.pbt<x.rev*.02||x.pbf/x.ie<1.5||x.pbf/x.ie>15||x.sc<=0||x.re<=0)continue;
+  if(x.ca/x.cl<.9||x.ca/x.cl>3.2)continue;
+  // Every known mistake must give a different answer to one decimal place, or the drill couldn't tell them apart
+  let ok=true;for(const k in R){const v=R[k].w(x).v;if(R[k].wrong(x).some(([,w])=>r1(w)===r1(v)))ok=false;
+   if(Math.abs((v*10)%1-.5)<.02)ok=false}
+  const d=R.wcc.w(x).days;if(r1(d.reduce((s,v,n)=>s+(n<2?1:-1)*r1(v),0))!==r1(R.wcc.w(x).v))ok=false;
+  if(ok)return x}
+}
+// Part (b)(ii): [statement, why, effects]. 1 raises, -1 lowers, 0 leaves alone. A ratio that isn't listed is unclear, so the statement is never used for it.
+const z=(s,o)=>{const e={};s.split(' ').forEach(k=>e[k]=0);return{...e,...o}};
+const WC='invturn invdays recdays wcc',MG='gpm opm expense';
+const EV=[
+['The company buys materials at lower prices than its competitors and sells at similar prices.','Lower cost of sales means more profit from the same revenue.',z('expense recdays atnca',{gpm:1,opm:1,roce:1,roe:1,cover:1})],
+["The company's suppliers charge more than the suppliers its competitors use. It has not passed this on to customers.",'Higher cost of sales means less profit from the same revenue.',z('expense recdays atnca',{gpm:-1,opm:-1,roce:-1,roe:-1,cover:-1})],
+['The company runs its head office with fewer administrative staff than its competitors.','Lower administrative expenses raise every profit figure below gross profit.',z('gpm atnca '+WC,{expense:-1,opm:1,roce:1,roe:1,cover:1})],
+['The company paid for a large consultancy project during the year and charged it to administrative expenses.','Higher administrative expenses reduce every profit figure below gross profit.',z('gpm atnca '+WC,{expense:1,opm:-1,roce:-1,roe:-1,cover:-1})],
+['The company rents a head office in an expensive city centre. Its competitors use cheaper sites.','Extra rent is an administrative expense, so it reduces every profit figure below gross profit.',z('gpm atnca '+WC,{expense:1,opm:-1,roce:-1,roe:-1,cover:-1})],
+['The company charges higher prices than its competitors but has similar costs.','Higher prices bring in more revenue and profit without raising costs.',z('invturn invdays recdays',{gpm:1,opm:1,expense:-1,roce:1,roe:1,cover:1,atnca:1,atnet:1})],
+['The company cut its selling prices to win customers. Its cost per item did not change.','Each sale brings in less revenue but costs the same, so the margin falls.',z('recdays',{gpm:-1,opm:-1})],
+['The company uses just-in-time deliveries. Most companies in the industry hold large inventories.','Less inventory is held, so it is used up and replaced faster.',z('gpm recdays atnca',{invdays:-1,invturn:1,wcc:-1})],
+['The company reviews its range often and stops stocking lines that sell slowly.','Without slow lines, inventory is sold faster on average.',z('recdays atnca',{invdays:-1,invturn:1,wcc:-1})],
+['The company is holding old product lines that have not sold.','Unsold lines raise inventories without adding to cost of sales.',z('recdays',{invdays:1,invturn:-1,wcc:1})],
+['The company received a very large delivery of inventory on credit just before the year end.','Inventories and trade payables both rise by the same amount. Profit, equity and long-term debt do not change.',z('recdays roce roe gearing cover atnca atnet '+MG,{invdays:1,invturn:-1,quick:-1})],
+['The company gives its customers 60 days to pay. Most companies in the industry give 30 days.','Customers take longer to pay, so trade receivables are higher for the same revenue.',z('invturn invdays atnca '+MG,{recdays:1,wcc:1})],
+['The company does not check the credit history of new customers, and many of them pay late.','Late payers keep trade receivables high.',z('invturn invdays gpm atnca',{recdays:1,wcc:1})],
+['The company has a credit control team that chases every overdue invoice.','Customers pay sooner, so trade receivables are lower for the same revenue.',z('invturn invdays gpm atnca',{recdays:-1,wcc:-1})],
+['The company collects most customer payments by direct debit on the due date.','Customers cannot pay late, so trade receivables are lower for the same revenue.',z('invturn invdays gpm atnca',{recdays:-1,wcc:-1})],
+['The company takes 60 days to pay its suppliers. Most companies in the industry take 30 days.','Paying later lengthens payables days, which are taken off in the working capital cycle.',z('invturn invdays recdays atnca '+MG,{wcc:-1})],
+['The company pays its suppliers as soon as it receives their invoices.','Paying sooner shortens payables days, which are taken off in the working capital cycle.',z('invturn invdays recdays atnca '+MG,{wcc:1})],
+['The company issued new shares for cash in the last week of the year and still held the cash at the year end.','Cash and equity both rise, but there has been no time to earn a profit from the money.',z('cover atnca '+WC+' '+MG,{gearing:-1,current:1,quick:1,roce:-1,roe:-1,atnet:-1})],
+['The company took out a ten-year bank loan on the last day of the year and still held the cash.','Cash and long-term debt both rise, but there has been no time to earn a profit from the money.',z('cover roe atnca '+WC+' '+MG,{gearing:1,current:1,quick:1,roce:-1,atnet:-1})],
+['The company used spare cash to repay part of its long-term loan on the last day of the year.','Cash and long-term debt both fall. Profit for the year does not change.',z('cover roe atnca '+WC+' '+MG,{gearing:-1,current:-1,quick:-1,roce:1,atnet:1})],
+['The company paid cash for new equipment on the last day of the year.','Cash is swapped for a non-current asset, so current assets fall but total assets do not change.',z('roce roe gearing cover atnet '+WC+' '+MG,{current:-1,quick:-1,atnca:-1})],
+['The company relies on long-term loans for much more of its finance than its competitors do.','More borrowing means more long-term debt and more interest to pay. The total capital employed is the same.',z('roce recdays invturn invdays atnca atnet '+MG,{gearing:1,cover:-1})],
+['The company pays a lower rate of interest on its loans than its competitors do.','A smaller interest expense is easier to cover and leaves more profit after tax.',z('roce atnca atnet '+WC+' '+MG,{cover:1,roe:1})],
+['The company used a new long-term loan to buy a production line on the last day of the year. It has not been used yet.','Non-current assets and long-term debt both rise, but the new line has not added any sales or profit.',z('current quick roe cover '+WC+' '+MG,{atnca:-1,atnet:-1,roce:-1,gearing:1})],
+['The company revalued its property upwards on the last day of the year. Its competitors have not revalued theirs.','Revaluing raises non-current assets and equity. Revenue and profit do not change.',z('current quick cover '+WC+' '+MG,{atnca:-1,atnet:-1,roce:-1,roe:-1,gearing:-1})],
+['The company runs its machines day and night, so it makes more sales from the same equipment.','More revenue is earned from the same non-current assets.',z('recdays',{atnca:1,atnet:1})],
+["The company's equipment is old and has a low carrying amount, but it still works as well as its competitors' newer equipment.",'The same revenue is divided by a smaller asset figure.',z('current quick recdays',{atnca:1,atnet:1})]
+];
+const shuffle=(a,rand)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeDrill(seed,mode,weak=[]){
+ const rand=rng(seed),x=accounts(rand),keys=Object.keys(R);let ks;
+ if(mode==='mix')ks=['p','l','e','f'].map(g=>shuffle(keys.filter(k=>R[k].g===g),rand)[0]);
+ else if(mode==='weak')ks=[...weak,...shuffle(keys.filter(k=>!weak.includes(k)),rand)].slice(0,4);
+ else ks=['roce','current','invdays','cover'];
+ const cmp=shuffle(ks.filter(k=>R[k].higher!==null),rand).slice(0,2);
+ // Part (b) is about a different company, so its figures can't give away part (a)
+ let y;do y=accounts(rand);while(cmp.some(k=>r1(R[k].w(y).v)===r1(R[k].w(x).v)));
+ const c=cmp.map(k=>{const co=r1(R[k].w(y).v);let ind,t=0;do ind=r1(co*(rand()<.5?.62+rand()*.24:1.16+rand()*.4));while(Math.abs(ind-co)<.2&&++t<50||ind===co);
+  return{k,co,ind,better:(co>ind)===R[k].higher}});
+ const q=c[1],dir=q.co>q.ind?1:-1,right=shuffle(EV.filter(e=>e[2][q.k]===dir),rand).slice(0,2),
+  other=shuffle(EV.filter(e=>q.k in e[2]&&e[2][q.k]!==dir),rand).slice(0,2);
+ return{x,ks,c,dir,st:shuffle([...right,...other],rand).map(e=>({t:e[0],why:e[1],eff:e[2][q.k],ok:right.includes(e)}))};
+}
+const parse=s=>{s=String(s).trim().replace(/[,\s£]/g,'').replace(/(%|days?|times|x|:1)$/i,'').replace(/^\((.+)\)$/,'-$1');return/^-?(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
+function markRatio(k,x,s){
+ const v=R[k].w(x).v,a=parse(s);
+ if(!String(s).trim())return{ok:false,msg:'No answer given.'};
+ if(isNaN(a))return{ok:false,msg:'That is not a number, so it cannot be marked.'};
+ if(Math.abs(a-r1(v))<1e-9)return{ok:true,msg:'Correct.'};
+ const dp=(String(s).match(/\.(\d+)/)?.[1]||'').length;
+ if(dp>1&&Math.abs(a-v)<.006||dp===0&&a===Math.round(v))return{ok:false,msg:'Your method looks right, but the answer must be to one decimal place.'};
+ if(R[k].u==='%'&&Math.abs(a*100-v)<.51)return{ok:false,msg:'You need to multiply by 100 to get a percentage.'};
+ const m=R[k].wrong(x).find(([,w])=>Math.abs(a-r1(w))<1e-9||Math.abs(a-w)<=.006);
+ if(!m&&dp===1&&Math.abs(a-v)<.16)return{ok:false,msg:'Very close. Check your rounding.'};
+ return{ok:false,msg:m?m[0]:'Not right. Compare your working with the steps below.'}}
+/*END*/
+const $=id=>document.getElementById(id),body=$('dr-body'),KEY='dr-state',HK='dr-history';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let S,D,H=load(HK,{scores:[],r:{}});
+if(!Array.isArray(H.scores)||!H.r)H={scores:[],r:{}};
+const weakest=()=>Object.keys(R).filter(k=>H.r[k]&&H.r[k][0]<H.r[k][1]).sort((a,b)=>H.r[a][0]/H.r[a][1]-H.r[b][0]/H.r[b][1]).slice(0,4);
+const row=(k,label,v,c='')=>`<tr${c||k?` class="${c}"`:''}${k?` data-k="${k}"`:''}><th scope="row">${label}</th><td class="dr-n">${v===''?'':v<0?`(${fmt(-v)})`:fmt(v)}</td></tr>`;
+const acc=(t,rows)=>`<table class="dr-acc"><caption>${t}</caption><thead><tr><th></th><th class="dr-n">£000</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+const unit=(k,v)=>`${f1(v)}${R[k].u==='%'?'%':' '+R[k].u}`;
+function working(k){
+ const w=R[k].w(D.x),x=D.x,L=[`<li>Formula: ${R[k].f}.</li>`],raw=v=>v.toLocaleString('en-GB',{minimumFractionDigits:4,maximumFractionDigits:4});
+ if(w.days){const[a,b,c]=w.days;
+  L.push(`<li>Inventory holding period: ${fmt(x.inv)} ÷ ${fmt(x.cos)} × 365 = ${f1(a)} days</li><li>Trade receivables collection period: ${fmt(x.rec)} ÷ ${fmt(x.rev)} × 365 = ${f1(b)} days</li><li>Trade payables payment period: ${fmt(x.pay)} ÷ ${fmt(x.cos)} × 365 = ${f1(c)} days</li><li>${f1(a)} + ${f1(b)} − ${f1(c)} = <b>${unit(k,w.v)}</b></li>`)}
+ else{L.push(`<li>From the accounts (£000): ${w.use.map(u=>`${NAME[u].toLowerCase()} ${fmt(x[u])}`).join(', ')}.</li>`);
+  if(w.pre)L.push(`<li>${w.pre[0]}: ${fmt(w.pre[1])} ${w.pre[2]} ${fmt(w.pre[3])} = ${fmt(w.pre[4])}</li>`);
+  const m=R[k].u==='%'?' × 100':R[k].u==='days'?' × 365':'';
+  L.push(`<li>${fmt(w.top)} ÷ ${fmt(w.bot)}${m} = ${raw(w.v)}</li><li>To one decimal place: <b>${unit(k,w.v)}</b></li>`)}
+ return`<div class="dr-work"><ol>${L.join('')}</ol><button type="button" class="quiet" data-show="${k}">Show these lines in the accounts</button> <a href="#${k}">Read about this ratio</a></div>`}
+function render(){
+ const x=D.x,m=S.marked,dis=m?' disabled':'',q=D.c[1],res=m?grade():null;
+ body.innerHTML=`<div class="dr-cols">${acc('Statement of financial position as at 31 December 20X1',[
+ row('','Assets','','dr-head'),row('nca','Non-current assets: property, plant and equipment',x.nca),
+ row('','Current assets','','dr-head'),row('inv','Inventories',x.inv),row('rec','Trade receivables',x.rec),row('','Cash and cash equivalents',x.cash),row('ca','Total current assets',x.ca,'dr-tot'),row('ta','Total assets',x.ta,'dr-tot'),
+ row('','Equity and liabilities','','dr-head'),row('','Ordinary share capital (£1 shares)',x.sc),row('','Retained earnings',x.re),row('eq','Total equity',x.eq,'dr-tot'),
+ row('ncl','Non-current liabilities: bank loans',x.ncl),
+ row('','Current liabilities','','dr-head'),row('pay','Trade payables',x.pay),row('','Tax liabilities',x.tax),row('cl','Total current liabilities',x.cl,'dr-tot'),row('','Total liabilities',x.tl,'dr-tot'),row('','Total equity and liabilities',x.ta,'dr-tot')])}
+ ${acc('Statement of profit or loss for the year ended 31 December 20X1',[
+ row('rev','Revenue',x.rev),row('cos','Cost of sales',-x.cos),row('gp','Gross profit',x.gp,'dr-tot'),row('dist','Distribution costs',-x.dist),row('adm','Administrative expenses',-x.adm),row('op','Operating profit',x.op,'dr-tot'),row('','Interest income',x.ii),row('pbf','Profit before financing and income taxes',x.pbf,'dr-tot'),row('ie','Interest expense',-x.ie),row('','Profit before income taxes',x.pbt,'dr-tot'),row('','Income tax expense',-x.tax),row('pat','Profit for the year',x.pat,'dr-tot')])}</div>
+ <h2>(a) Calculate the ratios to one decimal place</h2><p class="dr-note">8 marks, 2 for each ratio.</p>
+ <div>${D.ks.map((k,i)=>`<div class="dr-row"><div class="dr-q"><label for="dr-a${i}">${R[k].n}</label><div class="dr-in"><input id="dr-a${i}" inputmode="decimal" autocomplete="off"${dis}><span>${R[k].u}</span></div></div>
+ ${m?`<p class="dr-verdict ${res.a[i].ok?'dr-good':'dr-bad'}">${res.a[i].ok?'2 out of 2.':'0 out of 2.'} ${res.a[i].msg}</p>${working(k)}`:`<details class="dr-hint"><summary>Show formula</summary><p>${R[k].f}</p></details>`}</div>`).join('')}</div>
+ <h2>(b) Compare a company with its industry</h2><p class="dr-note">This is a different company from part (a). Assume it matches the industry average in every way that a statement does not mention.</p>
+ <table class="dr-cmp"><thead><tr><th>Ratio</th><th>Company</th><th>Industry average</th></tr></thead><tbody>${D.c.map(c=>`<tr><td>${R[c.k].n}</td><td>${unit(c.k,c.co)}</td><td>${unit(c.k,c.ind)}</td></tr>`).join('')}</tbody></table>
+ <h3>(i) Is each ratio better or worse than the industry average?</h3><p class="dr-note">2 marks</p>
+ ${D.c.map((c,i)=>`<div class="dr-row"><fieldset class="dr-pick"><legend>${R[c.k].n}</legend>${['Better','Worse'].map((t,j)=>`<label for="dr-b${i}${j}"><input type="radio" name="dr-b${i}" id="dr-b${i}${j}" value="${j}"${dis}>${t}</label>`).join('')}</fieldset>${m?`<p class="dr-verdict ${res.b[i]?'dr-good':'dr-bad'}">${res.b[i]?'1 out of 1. Correct.':S.b[i]==null?'0 out of 1. No answer given.':'0 out of 1. Not right.'}</p><div class="dr-work">It is ${c.better?'better':'worse'}. The company's figure is ${c.co>c.ind?'higher':'lower'}, and for this ratio a ${R[c.k].higher?'higher':'lower'} figure is better.</div>`:''}</div>`).join('')}
+ <h3>(ii) Which TWO statements could explain why the company's ${R[q.k].n.replace(/^./,c=>c.toLowerCase())} is ${D.dir>0?'higher':'lower'} than the industry average?</h3><p class="dr-note">2 marks. Choose two.</p>
+ ${D.st.map((s,i)=>`<div class="dr-row"><label class="dr-st" for="dr-c${i}"><input type="checkbox" id="dr-c${i}"${dis}><span>${s.t}</span></label>${m?`<p class="dr-why"><b class="${s.ok===!!S.c[i]?'dr-good':'dr-bad'}">${s.ok?(S.c[i]?'Correct choice.':'You missed this one.'):(S.c[i]?'Wrong choice.':'Rightly left out.')}</b> ${s.why} This ${s.eff>0?'raises':s.eff<0?'lowers':'does not change'} the ratio.</p>`:''}</div>`).join('')}
+ ${m?`<div class="dr-score" id="dr-score" tabindex="-1"><strong>${res.total} out of 12</strong><p>Part (a) ${res.pa} out of 8, part (b) ${res.pb} out of 4.${H.scores.length>1?` Your last ${Math.min(5,H.scores.length)} scores: ${H.scores.slice(-5).join(', ')}.`:''}</p>${res.a.some(r=>!r.ok)?`<p>Go over: ${D.ks.filter((k,i)=>!res.a[i].ok).map(k=>`<a href="#${k}">${R[k].n}</a>`).join(', ')}.</p>`:''}</div>
+ <div class="dr-act"><button type="button" id="dr-next">Start a new drill</button><button type="button" class="quiet" id="dr-again">Try these figures again</button></div>`
+ :`<div class="dr-act"><button type="button" id="dr-mark">Mark my answers</button><span id="dr-msg" role="status"></span></div>`}
+ <p class="dr-note" style="margin-top:20px">The accounts, companies and statements are made up for practice. Giving 2 or 0 for each ratio is this drill's own rule and may not match how AAT awards marks.</p>`;
+ S.a.forEach((v,i)=>{$('dr-a'+i).value=v});S.b.forEach((v,i)=>{if(v!=null)$(`dr-b${i}${v}`).checked=true});S.c.forEach((v,i)=>{$('dr-c'+i).checked=!!v});
+}
+function grade(){
+ const a=D.ks.map((k,i)=>markRatio(k,D.x,S.a[i])),b=D.c.map((c,i)=>S.b[i]!=null&&(S.b[i]===0)===c.better);
+ const pa=a.filter(r=>r.ok).length*2,pb=b.filter(Boolean).length+D.st.filter((s,i)=>s.ok&&S.c[i]).length;
+ return{a,b,pa,pb,total:pa+pb}}
+const blank=()=>({a:['','','',''],b:[null,null],c:[false,false,false,false],marked:false});
+function start(s){S=s;D=makeDrill(S.seed,S.mode,S.weak);$('dr-mode').value=S.mode;render();save(KEY,S)}
+function fresh(focus){start({seed:Math.floor(Math.random()*2**31),mode:$('dr-mode').value,weak:weakest(),...blank()});if(focus){$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}}
+$('dr-fresh').addEventListener('click',()=>fresh());
+$('dr-mode').addEventListener('change',()=>fresh());
+body.addEventListener('input',e=>{const id=e.target.id;let m;
+ if(m=id.match(/^dr-a(\d)$/))S.a[m[1]]=e.target.value;
+ else if(m=id.match(/^dr-b(\d)(\d)$/))S.b[m[1]]=+m[2];
+ else if(m=id.match(/^dr-c(\d)$/)){if(e.target.checked&&S.c.filter(Boolean).length>1){e.target.checked=false;$('dr-msg').textContent='Choose only two statements. Untick one to change your answer.';return}S.c[m[1]]=e.target.checked}
+ $('dr-msg').textContent='';save(KEY,S)});
+body.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='dr-mark'){
+  if(!S.a.some(v=>v.trim())&&S.b.every(v=>v==null)&&!S.c.some(Boolean)){$('dr-msg').textContent='Answer at least one question first.';return}
+  S.marked=true;const g=grade();
+  if(!S.retry){H.scores=[...H.scores,g.total].slice(-20);D.ks.forEach((k,i)=>{const r=H.r[k]||[0,0];H.r[k]=[r[0]+(g.a[i].ok?1:0),r[1]+1]});save(HK,H)}
+  save(KEY,S);render();$('dr-score').focus({preventScroll:true});$('dr-score').scrollIntoView({block:'center'})}
+ else if(t.id==='dr-next')fresh(true);
+ else if(t.id==='dr-again'){start({...S,...blank(),retry:true});$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}
+ else if(t.dataset.show){const use=R[t.dataset.show].w(D.x).use;body.querySelectorAll('[data-k]').forEach(r=>r.classList.toggle('dr-lit',use.includes(r.dataset.k)));body.querySelector('.dr-lit').scrollIntoView({block:'center'})}});
+const old=load(KEY,null);
+if(old&&Number.isInteger(old.seed)&&Array.isArray(old.a)&&Array.isArray(old.b)&&Array.isArray(old.c)&&Array.isArray(old.weak))start(old);else fresh();
+}
+</script>
+
+<style>
+#quiz .qz-top{max-width:70ch}
+#quiz .qz-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+#quiz .qz-side{background:var(--mist);border-radius:6px;padding:16px 20px;align-self:start}
+#quiz .qz-side h2{font-size:1.1rem;margin:0 0 8px}
+#quiz .qz-side p{font-size:14px;color:var(--muted);margin:12px 0 0}
+#quiz .qz-side table{width:100%;border-collapse:collapse;font-size:15px}
+#quiz .qz-side th,#quiz .qz-side td{padding:8px 0 8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap;font-variant-numeric:tabular-nums}
+#quiz .qz-side th:first-child{text-align:left;padding-left:0;font-weight:400;white-space:normal}
+#quiz .qz-side thead th{font-weight:600}
+#quiz fieldset{border:0;padding:0;margin:0;min-width:0}
+#quiz .qz-mode{margin:20px 0 24px}
+#quiz .qz-mode legend{font-weight:600;padding:0;margin-bottom:4px}
+#quiz .qz-mode label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:24px;cursor:pointer}
+#quiz input[type=radio],#quiz input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+#quiz .qz-part{border-top:1px solid var(--line);padding:24px 0}
+#quiz .qz-part:first-child{border-top:0;padding-top:0}
+#quiz .qz-part h2{font:500 1.15rem/1.4 var(--display);margin:0 0 12px}
+#quiz .qz-marks{color:var(--muted);font:400 14px var(--body);white-space:nowrap}
+#quiz .qz-opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:6px;margin-top:8px;cursor:pointer}
+#quiz .qz-opt:has(input:checked){border-color:var(--ink)}
+#quiz .qz-opt:has(input:disabled){cursor:default}
+#quiz .qz-opt input{margin-top:2px}
+#quiz .qz-hint{font-size:14px;color:var(--muted);margin:8px 0 0;min-height:1.5em}
+#quiz select{display:block;width:100%;min-height:44px;margin:10px 0;padding:8px;font:16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:6px}
+#quiz .qz-tf{border-top:1px solid var(--line);padding:12px 0}
+#quiz .qz-tf p{margin:0}
+#quiz .qz-tf label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:28px;cursor:pointer}
+#quiz .qz-why{margin:6px 0 16px;padding:0 0 0 12px;border-left:1px solid var(--line);font-size:15px}
+#quiz .qz-why b{display:block}
+#quiz .qz-ok{color:var(--good)}
+#quiz .qz-no{color:var(--bad)}
+#quiz .qz-sum{margin:16px 0 0;padding:14px 16px;background:var(--mist);border-radius:6px}
+#quiz .qz-check{margin-top:14px}
+#quiz .qz-end{border-top:1px solid var(--line);padding-top:24px}
+#quiz .qz-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+#quiz .qz-res{background:var(--mist);border-radius:6px;padding:20px;margin:0 0 24px}
+#quiz .qz-res h2{font:500 2rem/1.1 var(--display);margin:0}
+#quiz .qz-res ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+#quiz .qz-res li button{width:100%}
+@media(min-width:900px){#quiz .qz-grid{grid-template-columns:minmax(0,1fr) 340px;gap:48px}#quiz .qz-side{order:2;position:sticky;top:88px}}
+</style>
+<section id="quiz" class="view">
+<h1>Why did the ratios change?</h1>
+<p class="qz-top">An exam-style task in eight parts, worth 12 marks. Choose the reasons that fit the figures, then read why each answer is right or wrong.</p>
+<fieldset class="qz-mode"><legend>When do you want your marks?</legend>
+<label><input type="radio" name="qz-mode" id="qz-mode-end" value="end" checked>All at the end</label>
+<label><input type="radio" name="qz-mode" id="qz-mode-each" value="each">After each part</label></fieldset>
+<div id="qz-res" class="qz-res" tabindex="-1" hidden></div>
+<div class="qz-grid">
+<aside class="qz-side" aria-label="Ratios for this task">
+<h2>The company's ratios</h2>
+<table><thead><tr><th scope="col">Ratio</th><th scope="col">20X1</th><th scope="col">20X0</th></tr></thead><tbody>
+<tr><th scope="row">Gross profit margin</th><td>36.2%</td><td>41.5%</td></tr>
+<tr><th scope="row">Return on capital employed</th><td>15.1%</td><td>12.4%</td></tr>
+<tr><th scope="row">Current ratio</th><td>1.4:1</td><td>2.1:1</td></tr>
+<tr><th scope="row">Trade receivables collection period</th><td>58 days</td><td>41 days</td></tr>
+</tbody></table>
+<p>Return on capital employed is profit before financing and income taxes ÷ (total equity + non-current liabilities).</p>
+<p>The company and its figures are made up for practice.</p>
+</aside>
+<div><div id="qz-parts"></div>
+<div class="qz-end"><p id="qz-warn" role="status"></p><div class="qz-row"><button type="button" id="qz-mark">Mark my answers</button><button type="button" class="quiet" id="qz-reset">Clear and start again</button></div></div>
+</div></div>
+</section>
+<script>
+{
+// ok:1 marks a correct option. Each option carries its own explanation (why).
+const Q=[
+{id:'a',type:'drop',marks:1,link:['recdays','Trade receivables collection period'],
+ q:'Complete the statement.',
+ before:'The change in the trade receivables collection period from 20X0 to 20X1 is',after:'',
+ opts:[
+ {t:'better, because cash is being collected sooner',why:'The period rose from 41 to 58 days, so cash is arriving later, not sooner.'},
+ {t:'better, because customers owe the company more',why:'Being owed more is not an improvement in itself. The money cannot be spent until customers pay, and the risk of some never paying rises.'},
+ {t:'worse, because cash is being collected later',ok:1,why:'Customers now take 58 days on average instead of 41. The company waits 17 days longer for its cash, which puts pressure on its liquidity.'},
+ {t:'worse, because customers are paying sooner',why:'"Worse" is right but the reason is not. If customers paid sooner, the number of days would have fallen.'}],
+ sum:'Say whether a ratio is better or worse, and then give the reason. "Higher" on its own does not earn the mark.'},
+{id:'b',type:'two',marks:2,link:['recdays','Trade receivables collection period'],
+ q:'Which TWO statements could explain the change in the trade receivables collection period?',
+ opts:[
+ {t:'A large irrecoverable debt was written off just before the end of 20X1.',why:'A write-off removes the debt from trade receivables while revenue stays the same. That shortens the period, and this one got longer.'},
+ {t:'Several new customers were won during 20X1 by giving them 90 days to pay.',ok:1,why:'Longer terms for some customers raise the average time taken to pay, so more is owed at the year end for the same level of sales.'},
+ {t:'Selling prices were reduced by 10% throughout 20X1, with no other changes.',why:'Lower prices reduce revenue and trade receivables in the same proportion. With revenue of £3,650,000 and receivables of £410,000 the period is 41 days. Take 10% off both and it is still 41 days.'},
+ {t:'An unusually large share of the credit sales for 20X1 was made in December, the last month of the year.',ok:1,why:'Those invoices are not yet due, so they are all in the year-end balance. The ratio compares that high balance with revenue for the whole year, so the period looks longer even if every customer pays on time.'}],
+ sum:'Test each statement on both halves of the ratio: receivables on top, revenue underneath. If both move in the same proportion, the ratio stays where it was.'},
+{id:'c',type:'drop',marks:1,link:['roce','Return on capital employed'],
+ q:'Complete the statement.',
+ before:'The company has always carried its freehold land at cost. If it adopts the revaluation model and the land is revalued upwards on the last day of the year, the revaluation will',after:'',
+ opts:[
+ {t:'reduce return on capital employed and leave the current ratio unchanged',ok:1,why:'The gain goes to other comprehensive income and builds up in the revaluation surplus, so equity rises but profit does not. The same profit over more capital gives a lower return. With profit of £151,000, capital employed rising from £1,000,000 to £1,200,000 takes the return from 15.1% to 12.6%. Land is a non-current asset, so the current ratio does not move.'},
+ {t:'reduce both return on capital employed and the current ratio',why:'The first half is right. The current ratio uses only current assets and current liabilities, and revaluing land changes neither.'},
+ {t:'increase return on capital employed and leave the current ratio unchanged',why:'This would need the gain to be counted in profit. Under IAS 16 a first upward revaluation goes to other comprehensive income, so only capital employed rises.'},
+ {t:'leave both return on capital employed and the current ratio unchanged',why:'It is easy to think that nothing changes because no cash moves. The revaluation surplus is part of equity, so capital employed goes up and the return goes down.'}],
+ sum:'An accounting policy can change a ratio when nothing about the trading has changed.'},
+{id:'d',type:'tf',marks:2,link:['current','Current ratio'],
+ q:'Are the statements true or false?',
+ opts:[
+ {t:'A higher current ratio always means that working capital is being managed better.',ok:0,
+  why:{T:'A high ratio can come from slow-moving inventory, customers who pay late or cash sitting idle. None of those is good management. Watch for the word "always".',
+       F:'A rise can be a bad sign. Inventory that will not sell and customers who pay late both increase current assets, and so does cash left idle.'}},
+ {t:'Return on capital employed can rise in a year when the gross profit margin falls.',ok:1,
+  why:{T:'This company shows it. If lower prices bring in enough extra sales, total profit can grow even though each sale earns less. Lower overheads or a smaller capital employed could have the same effect.',
+       F:'The margin measures profit on each £1 of sales. Return on capital employed measures total profit against long-term finance, so higher sales volume or lower overheads can lift it while the margin falls. That is the pattern in this company’s figures.'}}],
+ sum:'Each ratio answers a different question, so two of them can move in opposite directions in the same year.'},
+{id:'e',type:'one',marks:1,link:['roce','Return on capital employed'],
+ q:'Which statement could explain BOTH the fall in the current ratio and the rise in return on capital employed?',
+ opts:[
+ {t:'New ordinary shares were issued for cash shortly before the end of 20X1.',why:'Both ratios would move the other way. Extra cash raises the current ratio, and extra equity raises capital employed, which lowers the return.'},
+ {t:'Slow-moving inventory was written down to its net realisable value at the end of 20X1.',why:'This explains only the first half. Lower inventory reduces the current ratio, but the write-down is an expense, so profit and the return fall too.'},
+ {t:'Machinery was bought at the end of 20X1 with a loan that is repayable in full after five years.',why:'The loan adds to non-current liabilities, so capital employed rises and the return falls. No current asset or current liability changes, so the current ratio stays the same.'},
+ {t:'A long-term bank loan became repayable within 12 months and is now shown as a current liability.',ok:1,why:'Current liabilities rise, so the current ratio falls. Non-current liabilities fall, so capital employed is smaller and the same profit gives a higher return. For example, with current assets of £210,000 and current liabilities of £100,000, moving £50,000 of loan takes the current ratio from 2.1:1 to 1.4:1.'}],
+ sum:'When a question names two ratios, check each option against both. Most wrong answers fit only one.'},
+{id:'f',type:'two',marks:2,link:['current','Current ratio'],
+ q:"Which TWO actions would directly increase the company's current ratio from 1.4:1?",
+ opts:[
+ {t:'Use cash in the bank to pay some of the trade payables.',ok:1,why:'Both sides fall by the same amount, and when the ratio is above 1:1 that pushes it up. With current assets of £140,000 and current liabilities of £100,000, paying £20,000 gives £120,000 to £80,000, which is 1.5:1.'},
+ {t:'Collect overdue amounts from credit customers.',why:'Trade receivables fall and cash rises by the same amount. Both are current assets, so the total does not change. It helps cash flow but not this ratio.'},
+ {t:'Issue new ordinary shares for cash.',ok:1,why:'Cash, a current asset, rises. The other side of the entry is equity, so current liabilities do not change and the ratio goes up.'},
+ {t:'Buy extra inventory on 30 days’ credit.',why:'Both sides rise by the same amount, which pulls a ratio above 1:1 down. Buying £20,000 of inventory turns £140,000 to £100,000 into £160,000 to £120,000, which is 1.3:1.'}],
+ sum:'Write out the double entry and ask whether each side is current. If both sides are current, check whether the ratio starts above or below 1:1.'},
+{id:'g',type:'two',marks:2,link:['gpm','Gross profit margin'],
+ q:'Which TWO statements could explain the change in the gross profit margin?',
+ opts:[
+ {t:'Suppliers raised their prices during 20X1 and the company did not pass the increase on to its customers.',ok:1,why:'Cost of sales rises while revenue does not. In 20X0 each £100 of sales cost £58.50. A rise in costs of about 9% takes that to £63.80, which leaves the 36.2% margin.'},
+ {t:'Fewer units were sold in 20X1, while the selling price and cost of each unit stayed the same.',why:'Gross profit in pounds falls, but the percentage does not. Selling 10% fewer units cuts revenue and cost of sales by 10% each, so the margin stays at 41.5%.'},
+ {t:'More of the sales in 20X1 came from product lines with a low mark-up.',ok:1,why:'The overall margin is an average across everything sold. Moving towards low mark-up lines pulls that average down, even if no single price or cost has changed.'},
+ {t:'Drivers who deliver goods to customers were given a pay rise in 20X1.',why:'Delivery to customers is a distribution cost, charged after gross profit. It would reduce the operating profit margin but not the gross profit margin.'}],
+ sum:'Only the selling price, the cost of sales and the mix of products can move this margin. Overheads come later.'},
+{id:'h',type:'one',marks:1,link:['roce','Return on capital employed'],
+ q:'Which statement about return on capital employed is true?',
+ opts:[
+ {t:'It shows the dividends that shareholders received as a percentage of what they invested.',why:'The ratio uses the profit that the company made, whether or not any of it was paid out. Dividends are not in the formula.'},
+ {t:'It measures the profit made from all long-term finance, whether shareholders or lenders provided it.',ok:1,why:'Capital employed is total equity plus non-current liabilities. That is also why the profit is taken before financing costs, so it covers the return to both groups.'},
+ {t:'A fall in the ratio proves that the company made less profit than in the previous year.',why:'Profit is only half of the ratio. If capital employed grows faster than profit, the ratio falls even though profit has gone up.'},
+ {t:'It shows whether the company can pay its debts as they fall due.',why:'That is liquidity, which the current ratio and the quick ratio measure. A company can earn a high return and still run short of cash.'}],
+ sum:'Know both halves of this ratio. Many wrong answers confuse it with dividends or with liquidity.'}
+];
+const TOTAL=Q.reduce((n,p)=>n+p.marks,0),KEY='qz-state-1';
+const $=i=>document.getElementById(i);
+// ans[part]: array of chosen option indexes; for true/false, 'T' or 'F' at each index
+let S={mode:'end',ans:{},done:{},best:null,finished:false};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.ans&&o.done)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const A=p=>S.ans[p.id]||[];
+const need=p=>p.type==='two'||p.type==='tf'?2:1;
+const count=p=>A(p).filter(x=>x!=null).length;
+const score=p=>p.type==='tf'?p.opts.filter((o,i)=>A(p)[i]===(o.ok?'T':'F')).length:A(p).filter(i=>p.opts[i].ok).length;
+const plural=n=>n+(n===1?' mark':' marks');
+
+function why(p,o,i){
+ if(!S.done[p.id])return'';
+ if(p.type==='tf'){
+  const pick=A(p)[i],right=o.ok?'T':'F',good=pick===right,word=o.ok?'True':'False';
+  return `<div class="qz-why"><b class="${good?'qz-ok':'qz-no'}">${good?`Right. The statement is ${word.toLowerCase()}.`:`${pick?'Wrong':'Not answered'}. The statement is ${word.toLowerCase()}.`}</b>${good?o.why[right]:o.why[pick||right]}</div>`;
+ }
+ const mine=A(p).includes(i);
+ const [c,t]=o.ok?(mine?['qz-ok','Right, and you chose it']:['qz-no','Right answer, but you did not choose it']):(mine?['qz-no','Wrong, and you chose it']:['','Wrong answer']);
+ return `<div class="qz-why"><b class="${c}">${t}</b>${o.why}</div>`;
+}
+function body(p){
+ const off=S.done[p.id]?'disabled':'',a=A(p);
+ if(p.type==='drop')return `<label for="qz-${p.id}">${p.before}</label><select id="qz-${p.id}" data-p="${p.id}" ${off}><option value="">Select</option>${p.opts.map((o,i)=>`<option value="${i}" ${a[0]===i?'selected':''}>${o.t}</option>`).join('')}</select>`+
+  (S.done[p.id]?p.opts.map((o,i)=>`<p style="margin:14px 0 0">${o.t[0].toUpperCase()+o.t.slice(1)}</p>${why(p,o,i)}`).join(''):'');
+ if(p.type==='tf')return p.opts.map((o,i)=>`<div class="qz-tf" role="radiogroup" aria-labelledby="qz-${p.id}${i}t"><p id="qz-${p.id}${i}t">${o.t}</p>${['T','F'].map(v=>`<label><input type="radio" id="qz-${p.id}${i}${v}" name="qz-${p.id}${i}" data-p="${p.id}" data-i="${i}" value="${v}" ${a[i]===v?'checked':''} ${off}>${v==='T'?'True':'False'}</label>`).join('')}${why(p,o,i)}</div>`).join('');
+ const two=p.type==='two';
+ return p.opts.map((o,i)=>`<label class="qz-opt"><input type="${two?'checkbox':'radio'}" id="qz-${p.id}${i}" name="qz-${p.id}" data-p="${p.id}" value="${i}" ${a.includes(i)?'checked':''} ${off}><span>${o.t}</span></label>${why(p,o,i)}`).join('')+(two&&!S.done[p.id]?`<p class="qz-hint" id="qz-${p.id}-hint" role="status"></p>`:'');
+}
+function drawPart(p){
+ const done=S.done[p.id];
+ $('qz-part-'+p.id).innerHTML=`<fieldset><legend style="padding:0"><h2 id="qz-h-${p.id}" tabindex="-1">(${p.id}) ${p.q} <span class="qz-marks">${done?`${score(p)} out of ${plural(p.marks)}`:plural(p.marks)}</span></h2></legend>${body(p)}</fieldset>`+
+ (done?`<p class="qz-sum">${p.sum} <a href="#${p.link[0]}">Read about ${p.link[1].toLowerCase()}</a></p>`:S.mode==='each'?`<button type="button" class="quiet qz-check" id="qz-check-${p.id}" data-check="${p.id}">Check part (${p.id})</button>`:'');
+ hint(p);
+}
+function hint(p){
+ if(p.type==='two'&&!S.done[p.id]){
+  const n=count(p),h=$(`qz-${p.id}-hint`);
+  h.textContent=n===2?'You have chosen two. Untick one to change your answer.':n===1?'Choose one more.':'';
+  $('qz-part-'+p.id).querySelectorAll('input').forEach(e=>e.disabled=n===2&&!e.checked);
+ }
+ const c=$('qz-check-'+p.id);if(c)c.disabled=count(p)<need(p);
+}
+function result(){
+ const all=Q.every(p=>S.done[p.id]),r=$('qz-res');
+ r.hidden=!all;$('qz-mark').hidden=all;
+ if(!all)return;
+ const n=Q.reduce((t,p)=>t+score(p),0),missed=Q.filter(p=>score(p)<p.marks);
+ if(S.best==null||n>S.best)S.best=n;
+ S.finished=true;save();
+ r.innerHTML=`<h2>You scored ${n} out of ${TOTAL}</h2><p>${missed.length?`That is ${Math.round(n/TOTAL*100)}%. You dropped marks in ${missed.length===1?'one part':missed.length+' parts'}. The reasons are under each answer below.`:'That is full marks. The reason for every answer is below.'}${S.best>n?` Your best so far is ${S.best}.`:''}</p>
+ <ul>${Q.map(p=>`<li><button type="button" class="quiet" data-go="${p.id}" aria-label="Go to part ${p.id}, ${score(p)} out of ${plural(p.marks)}">(${p.id}) <span class="${score(p)===p.marks?'qz-ok':'qz-no'}">${score(p)} of ${p.marks}</span></button></li>`).join('')}</ul>
+ <div class="qz-row">${missed.length?'<button type="button" id="qz-retry">Try the missed parts again</button>':''}<button type="button" class="quiet" data-restart>Start again</button></div>`;
+}
+function draw(){
+ $('qz-parts').innerHTML=Q.map(p=>`<div class="qz-part" id="qz-part-${p.id}"></div>`).join('');
+ Q.forEach(drawPart);
+ $('qz-mode-'+S.mode).checked=true;
+ $('qz-warn').textContent='';$('qz-mark').textContent='Mark my answers';warned=false;
+ result();
+}
+let warned=false;
+const go=e=>{e.scrollIntoView({block:'start'});e.focus({preventScroll:true})};
+function reset(){S.ans={};S.done={};S.finished=false;save();draw();go($('qz-h-a'))}
+const root=$('quiz');
+root.addEventListener('change',ev=>{
+ const e=ev.target;
+ if(e.name==='qz-mode'){S.mode=e.value;save();Q.forEach(drawPart);return}
+ const p=Q.find(p=>p.id===e.dataset.p);if(!p)return;
+ if(p.type==='tf'){const a=[...A(p)];a[+e.dataset.i]=e.value;S.ans[p.id]=a}
+ else if(p.type==='two')S.ans[p.id]=[...$('qz-part-'+p.id).querySelectorAll('input:checked')].map(x=>+x.value);
+ else S.ans[p.id]=e.value===''?[]:[+e.value];
+ save();hint(p);
+ if(warned){warned=false;$('qz-warn').textContent='';$('qz-mark').textContent='Mark my answers'}
+});
+root.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.check){
+  const p=Q.find(p=>p.id===b.dataset.check);S.done[p.id]=true;save();drawPart(p);result();
+  go(Q.every(x=>S.done[x.id])?$('qz-res'):$('qz-h-'+p.id));
+ }else if(b.dataset.go)go($('qz-h-'+b.dataset.go));
+ else if(b.id==='qz-mark'){
+  const gaps=Q.filter(p=>!S.done[p.id]&&count(p)<need(p));
+  if(gaps.length&&!warned){
+   warned=true;b.textContent='Mark anyway';
+   $('qz-warn').textContent=`Not finished yet: ${gaps.map(p=>`(${p.id})`).join(', ')}. Go back and answer, or mark anyway and score nothing for the gaps.`;return;
+  }
+  Q.forEach(p=>S.done[p.id]=true);save();draw();go($('qz-res'));
+ }else if(b.id==='qz-retry'){
+  const m=Q.filter(p=>score(p)<p.marks);m.forEach(p=>{delete S.done[p.id];delete S.ans[p.id]});
+  S.finished=false;save();draw();go($('qz-h-'+m[0].id));
+ }else if(b.id==='qz-reset'||'restart' in b.dataset)reset();
+});
+draw();
+}
+</script>
+
+<style>
+#mistakes{--smbg:var(--bg,light-dark(#fff,#120d0b));--smin:var(--ink,light-dark(#111,#f6efec));--smmu:var(--muted,light-dark(#595552,#b5aaa5));--smli:var(--line,light-dark(#cfcac6,#4a3f3a));--smac:var(--accent,light-dark(#0b6b3a,#6fd39b));--smok:var(--good,light-dark(#0b6b3a,#6fd39b));--smno:var(--bad,light-dark(#b3200a,#ff9a80));
+ background:var(--smbg);color:var(--smin);padding:clamp(28px,4vw,64px) max(5vw,16px);font:inherit;line-height:1.55}
+#mistakes *{box-sizing:border-box;min-width:0}
+#mistakes .sm-wrap{max-width:1080px;margin:auto}
+#mistakes h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}
+#mistakes h1,#mistakes h3{font-family:var(--display,inherit);font-weight:500}
+#mistakes h3{font-size:22px;line-height:1.25;margin:0 0 4px}
+#mistakes p{margin:0 0 12px;max-width:66ch}
+#mistakes button{font:inherit;color:inherit;background:transparent;border:1px solid var(--smli);border-radius:6px;min-height:44px;padding:9px 14px;cursor:pointer;text-align:start}
+#mistakes button:hover:not(:disabled){border-color:var(--smin)}
+#mistakes button:focus-visible{outline:3px solid var(--smac);outline-offset:2px}
+#mistakes button:disabled{cursor:default;opacity:1}
+#mistakes .sm-main{background:var(--smac);color:var(--on-accent,light-dark(#fff,#111));border-color:var(--smac)}
+#mistakes .sm-pick{display:grid;gap:8px;margin:20px 0 28px}
+#mistakes .sm-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 12px;align-items:center}
+#mistakes .sm-row span:first-child{font-weight:600}
+#mistakes .sm-nums{display:flex;flex-wrap:wrap;gap:6px}
+#mistakes .sm-nums button{width:44px;padding:0;text-align:center}
+#mistakes .sm-nums .sm-y{border:2px solid var(--smok);color:var(--smok);font-weight:700}
+#mistakes .sm-nums .sm-n{border:2px dashed var(--smno);color:var(--smno);font-weight:700}
+#mistakes .sm-nums [aria-current]{background:var(--smin);color:var(--smbg)}
+#mistakes .sm-ex{border-top:6px solid var(--smin);padding-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px}
+#mistakes table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+#mistakes th,#mistakes td{padding:7px 0 7px 8px;border-bottom:1px solid var(--smli);text-align:end;font-weight:400}
+#mistakes th:first-child{text-align:start;padding-left:0}
+#mistakes thead th{color:var(--smmu);font-size:14px}
+#mistakes .sm-note{color:var(--smmu);font-size:14px}
+#mistakes .sm-lines,#mistakes .sm-opts{display:grid;gap:8px;margin:12px 0}
+#mistakes .sm-lines button,#mistakes .sm-opts button{width:100%}
+#mistakes button.sm-good{border:2px solid var(--smok)}
+#mistakes button.sm-wrong{border:2px dashed var(--smno)}
+#mistakes .sm-tag{display:block;font-size:14px;font-weight:700}
+#mistakes .sm-good .sm-tag{color:var(--smok)}#mistakes .sm-wrong .sm-tag{color:var(--smno)}
+#mistakes .sm-why{border-top:1px solid var(--smli);margin-top:16px;padding-top:14px}
+#mistakes .sm-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#mistakes .sm-list{padding-left:20px}#mistakes .sm-list li{margin-bottom:8px}
+@media(max-width:760px){#mistakes .sm-wrap{display:grid;grid-template-columns:minmax(0,1fr)}#mistakes .sm-pick{order:1;border-top:1px solid var(--smli);padding-top:20px}#mistakes .sm-note{order:2}#mistakes .sm-ex{grid-template-columns:minmax(0,1fr)}#mistakes .sm-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mistakes" class="view" aria-labelledby="sm-h">
+<div class="sm-wrap">
+<h1 id="sm-h">Spot the mistake</h1>
+<p>Each exercise shows a student’s working or comment. Choose the first line that goes wrong, then choose the correction. Some answers have nothing wrong with them.</p>
+<div class="sm-pick" id="sm-pick"></div>
+<div id="sm-body"></div>
+<p class="sm-note" style="margin-top:28px">All companies and figures are invented for practice, in £000 unless shown otherwise. Formulas follow AAT’s Financial Accounting specification, version 3.2. Return on capital employed uses profit before financing and income taxes. No company here has interest income, so operating profit is the same figure.</p>
+</div>
+</section>
+<script>
+{
+const T=(h,...r)=>({h,r});
+/* bad: index of the wrong line, or -1 when the answer is sound. fix: first option is the right one; order is shuffled on screen. */
+const EX=[
+{id:'better-worse',g:'Better or worse',t:'Current ratio',slide:27,name:'Saying higher or lower instead of better or worse',
+ d:T(['','20X1','20X2'],['Cash','60','210'],['Other current assets','360','360'],['Current liabilities','300','300'],['Current ratio','1.4:1','1.9:1']),
+ l:['The current ratio has moved from 1.4:1 to 1.9:1.','This means that the ratio is higher.','The cause is a £150,000 rise in cash while current liabilities did not change.'],bad:1,
+ fix:['The ratio is better, because current liabilities are covered more times.','The ratio is much higher than it was in 20X1.','The ratio is worse, because more cash is always a bad sign.'],
+ w:'“Higher” only repeats the numbers. The question asks whether the ratio is better or worse, so use one of those words. It matters because higher is not always better: higher gearing or a longer working capital cycle is normally worse.'},
+{id:'no-reason',g:'Better or worse',t:'Gross profit margin',slide:27,name:'Restating the movement instead of giving a reason',
+ d:T(['','20X1','20X2'],['Gross profit margin','38.0%','33.7%'],['Change in supplier prices','','+7%'],['Change in selling prices','','None']),
+ l:['The gross profit margin is worse in 20X2.','This is because it has fallen from 38.0% to 33.7%.','The company keeps less gross profit from each £1 of revenue.'],bad:1,
+ fix:['This is because supplier prices rose by 7% and selling prices did not change.','This is because 33.7% is 4.3 percentage points below 38.0%.','This is because gross profit margin is a profitability ratio.'],
+ w:'A fall in the ratio cannot be the reason for the fall. A reason names something that happened in the business and changed the top or the bottom of the formula. Here cost of sales rose and revenue per unit did not.'},
+{id:'roce-assets',g:'Return on capital employed',t:'Return on capital employed (ROCE)',slide:28,name:'Assuming that a lower ROCE means new assets were bought',
+ d:T(['','20X1','20X2'],['Revenue','4,500','4,500'],['Gross profit','1,150','1,150'],['Operating expenses','610','760'],['Profit before financing and income taxes','540','390'],['Non-current assets','2,900','2,880'],['Capital employed','3,600','3,600'],['ROCE','15.0%','10.8%']),
+ l:['ROCE is worse, at 10.8% compared with 15.0%.','The company must have just bought new assets that are not producing results yet.','The company could improve ROCE by earning more profit from the same capital.'],bad:1,
+ fix:['Operating expenses rose, so the company earned less profit from the same capital employed.','Revenue fell, so the company used its assets less efficiently.','The company raised new long-term loans, so capital employed went up.'],
+ w:'Nothing here shows a purchase: non-current assets fell slightly and capital employed did not change. New assets can lower ROCE, if new finance pays for them before profit follows, but that needs evidence. Look at both parts of the ratio first: profit, then capital employed.'},
+{id:'roce-turnover',g:'Return on capital employed',t:'Return on capital employed (ROCE)',slide:28,name:'Confusing ROCE with asset turnover',
+ d:T(['','Company','Industry average'],['ROCE','14.0%','16.5%'],['Operating profit margin','7.0%','8.3%'],['Asset turnover (net assets)','2.0 times','2.0 times']),
+ l:['The company’s ROCE is worse than the industry average.','ROCE of 14.0% means that each £1 of capital employed generated 14p of revenue.','A lower operating profit margin than the industry average could explain this.'],bad:1,
+ fix:['Each £1 of capital employed generated 14p of profit before financing and income taxes.','Each £1 of revenue generated 14p of profit before financing and income taxes.','Each £1 of capital employed generated 14p of dividends.'],
+ w:'Revenue from each £1 of capital is asset turnover, which is £2.00 here. ROCE measures profit. The two are linked: operating profit margin × asset turnover (net assets) = ROCE, so 7.0% × 2.0 = 14.0%. (This link is exact here because there is no interest income.) That is why ROCE can fall even when the assets are used just as hard.'},
+{id:'roce-dividends',g:'Return on capital employed',t:'Return on capital employed (ROCE)',slide:28,name:'Explaining ROCE by dividends instead of profit',
+ d:T(['','20X1','20X2'],['Profit before financing and income taxes','360','480'],['Capital employed','4,000','4,000'],['Dividends paid','80','140'],['ROCE','9.0%','12.0%']),
+ l:['ROCE is better, at 12.0% compared with 9.0%.','The return went up because shareholders received a bigger dividend.','Capital employed includes finance from lenders as well as shareholders.'],bad:1,
+ fix:['The return went up because profit before financing and income taxes rose by £120,000 on the same capital employed.','The return went up because shareholders invested more capital.','The return went up because less profit was kept in the business.'],
+ w:'The “return” in ROCE is the profit that the business generates, before any of it goes to lenders, tax or shareholders. A dividend shares out profit that has already been earned. It is not the return that this ratio measures.'},
+{id:'roce-equity',g:'Return on capital employed',t:'Calculate ROCE',slide:28,name:'Leaving non-current liabilities out of capital employed',
+ d:T(['','£000'],['Profit before financing and income taxes','630'],['Total equity','2,800'],['Non-current liabilities','1,400'],['Current liabilities','500']),
+ l:['Profit to use = profit before financing and income taxes = 630','Capital employed = total equity = 2,800','ROCE = 630 ÷ 2,800 × 100 = 22.5%'],bad:1,
+ fix:['Capital employed = 2,800 + 1,400 = 4,200, so ROCE = 15.0%','Capital employed = 2,800 + 1,400 + 500 = 4,700, so ROCE = 13.4%','Capital employed = 2,800 − 1,400 = 1,400, so ROCE = 45.0%'],
+ w:'Capital employed is all the long-term finance: total equity plus non-current liabilities. It equals total assets less current liabilities. Using equity alone mixes a profit earned for every provider of finance with the capital of only one of them.'},
+{id:'current-total',g:'Current ratio',t:'Calculate the current ratio',slide:29,name:'Using total assets and total liabilities',
+ d:T(['','£000'],['Non-current assets','1,800'],['Current assets','600'],['Total assets','2,400'],['Current liabilities','400'],['Non-current liabilities','1,100'],['Total liabilities','1,500']),
+ l:['Current ratio = assets ÷ liabilities','= 2,400 ÷ 1,500','= 1.6:1'],bad:0,
+ fix:['Current ratio = current assets ÷ current liabilities = 600 ÷ 400 = 1.5:1','Current ratio = current assets ÷ total liabilities = 600 ÷ 1,500 = 0.4:1','Current ratio = total assets ÷ current liabilities = 2,400 ÷ 400 = 6.0:1'],
+ w:'The word “current” belongs in both halves. The ratio asks whether assets that turn into cash soon can cover debts due soon. A factory in non-current assets cannot pay next month’s suppliers. Write “current assets” and “current liabilities” in full in comments too.'},
+{id:'current-ncl',g:'Current ratio',t:'Calculate the current ratio',slide:29,name:'Adding non-current liabilities to the current ratio',
+ d:T(['','£000'],['Current assets','720'],['Current liabilities','480'],['Non-current liabilities (bank loan)','960']),
+ l:['Current assets = 720','Liabilities = 480 + 960 = 1,440','Current ratio = 720 ÷ 1,440 = 0.5:1'],bad:1,
+ fix:['Use current liabilities only: 720 ÷ 480 = 1.5:1','Use the bank loan only: 720 ÷ 960 = 0.8:1','Turn the ratio over: 1,440 ÷ 720 = 2.0:1'],
+ w:'Only amounts due within 12 months count. A long-term loan belongs in the gearing ratio. Including it here makes a company that can cover its short-term debts look as if it cannot.'},
+{id:'current-loan',g:'Current ratio',t:'Current ratio',slide:29,name:'Explaining the current ratio with long-term loans or gearing',
+ d:T(['','20X1','20X2'],['Current assets','540','546'],['Current liabilities','300','420'],['Bank loan due in 10 years','500','900'],['Current ratio','1.8:1','1.3:1']),
+ l:['The current ratio is worse, at 1.3:1 compared with 1.8:1.','This is because the company increased its long-term bank loan.','The company has less cover for the debts it must pay within a year.'],bad:1,
+ fix:['This is because current liabilities rose by £120,000 while current assets hardly changed.','This is because gearing rose, so lenders see more risk.','This is because current assets fell sharply.'],
+ w:'A loan due in 10 years is not in this formula, so it cannot be the direct cause. Any cash it brought in would raise current assets. Explain a current ratio only with current items, such as receivables, cash, payables or an overdraft.'},
+{id:'acid-calc',g:'Acid test ratio',t:'Calculate the acid test (quick) ratio',slide:30,name:'Forgetting to remove inventories',
+ d:T(['','£000'],['Inventories','290'],['Trade receivables','310'],['Cash','80'],['Total current assets','680'],['Current liabilities','300']),
+ l:['Acid test ratio = current assets ÷ current liabilities','= 680 ÷ 300','= 2.3:1'],bad:0,
+ fix:['Take inventories out first: (680 − 290) ÷ 300 = 1.3:1','Take receivables out first: (680 − 310) ÷ 300 = 1.2:1','Use cash only: 80 ÷ 300 = 0.3:1'],
+ w:'The working shown is the current ratio. The acid test leaves out inventories because they usually take longest to turn into cash: they must be sold, and then the customer must pay.'},
+{id:'acid-current-assets',g:'Acid test ratio',t:'Acid test ratio',slide:30,name:'Saying “current assets” when the ratio excludes inventories',
+ d:T(['','20X1','20X2'],['Inventories','250','250'],['Trade receivables','180','260'],['Cash','60','70'],['Current liabilities','300','300'],['Acid test ratio','0.8:1','1.1:1']),
+ l:['The acid test ratio is better, at 1.1:1 compared with 0.8:1.','It improved because of an increase in current assets.','Current liabilities did not change, so they are not a cause.'],bad:1,
+ fix:['It improved because trade receivables and cash both increased.','It improved because inventories increased.','It improved because total assets increased.'],
+ w:'“Current assets” includes inventories, and a rise in inventories alone would not improve this ratio. Name the items that count: trade and other receivables, or cash and cash equivalents.'},
+{id:'acid-inventory',g:'Acid test ratio',t:'Acid test ratio',slide:30,name:'Blaming inventory levels for the acid test',
+ d:T(['','20X1','20X2'],['Inventories','310','420'],['Trade receivables','240','240'],['Cash','120','30'],['Current liabilities','300','300'],['Acid test ratio','1.2:1','0.9:1']),
+ l:['The acid test ratio is worse, at 0.9:1 compared with 1.2:1.','This ratio leaves inventories out of current assets.','The ratio fell because the company is holding too many inventories.'],bad:2,
+ fix:['The ratio fell because cash dropped by £90,000.','The ratio fell because the company is holding too few inventories.','The ratio fell because trade receivables dropped.'],
+ w:'The second line is right, and the third contradicts it. The level of inventories is not in the formula. If the company spent cash on inventories, say that cash fell and that this was the use of it. The fall in cash is what moves the ratio.'},
+{id:'acid-liabilities',g:'Acid test ratio',t:'Acid test ratio',slide:30,name:'Overlooking current liabilities as a cause',
+ d:T(['','20X1','20X2'],['Trade receivables','280','280'],['Cash','70','70'],['Current liabilities','350','500'],['Acid test ratio','1.0:1','0.7:1']),
+ l:['The acid test ratio is worse, at 0.7:1 compared with 1.0:1.','Only a fall in trade receivables or cash can cause this.','The company is less able to pay its short-term debts from liquid assets.'],bad:1,
+ fix:['A rise in current liabilities can also cause this, and here they rose from 350 to 500.','A rise in non-current liabilities caused this.','A rise in inventories caused this.'],
+ w:'A ratio has two halves. Receivables and cash did not move, so the change came from the bottom. Check current liabilities every time: higher trade payables, a tax bill or an overdraft all lower the acid test.'},
+{id:'wcc-direction',g:'Working capital cycle',t:'Working capital cycle',slide:31,name:'Reading the cycle the wrong way round',
+ d:T(['Days','20X1','20X2'],['Inventory holding period','45','38'],['Receivables collection period','40','41'],['Payables payment period','35','39'],['Working capital cycle','50','40']),
+ l:['The working capital cycle has moved from 50 days to 40 days.','This is worse, because the figure has fallen.','The biggest change is that inventories are held for 7 fewer days.'],bad:1,
+ fix:['This is better, because cash is tied up for 10 fewer days.','This is worse, because the company is selling less.','This is neither better nor worse, because the cycle is only a number of days.'],
+ w:'The cycle counts the days between paying suppliers and receiving cash from customers. Fewer days normally means that cash comes back sooner, so shorter is better. Picture the cash rather than the number.'},
+{id:'wcc-opposite',g:'Working capital cycle',t:'Working capital cycle',slide:31,name:'Giving a reason that supports the opposite conclusion',
+ d:T(['Days','20X1','20X2'],['Inventory holding period','50','52'],['Receivables collection period','42','45'],['Payables payment period','44','36'],['Working capital cycle','48','61']),
+ l:['The cycle is worse, at 61 days compared with 48 days.','One reason is that suppliers are being paid more slowly.','Cash is tied up for 13 days longer than in 20X1.'],bad:1,
+ fix:['One reason is that suppliers are being paid more quickly, after 36 days rather than 44.','One reason is that customers are paying more quickly.','One reason is that inventories are being sold more quickly.'],
+ w:'Payables days are subtracted. Paying suppliers more slowly shortens the cycle and would make it better, which contradicts the first line. Test each reason: does it make the cycle longer or shorter, and does that match your conclusion?'},
+{id:'wcc-sound',g:'Working capital cycle',t:'Working capital cycle',slide:31,name:'A sound answer: conclusion and reason agree',
+ d:T(['Days','20X1','20X2'],['Inventory holding period','44','44'],['Receivables collection period','50','38'],['Payables payment period','30','30'],['Working capital cycle','64','52']),
+ l:['The cycle is better, at 52 days compared with 64 days.','Customers are paying sooner, after 38 days rather than 50.','Cash is tied up for 12 fewer days.'],bad:-1,
+ w:'It says better, compares both years, gives a reason that shortens the cycle, and says what this means for cash. All four parts point the same way.'},
+{id:'gearing-compare',g:'Gearing ratio',t:'Gearing ratio',slide:32,name:'Describing debt as high instead of higher',
+ d:T(['','20X1','20X2'],['Total debt','700','1,200'],['Total equity','1,300','1,200'],['Gearing','35.0%','50.0%']),
+ l:['Gearing is worse, at 50.0% compared with 35.0%.','This is because the company has high debt.','Lenders now provide half of the company’s long-term finance.'],bad:1,
+ fix:['This is because the company has higher debt than in 20X1: £1,200,000 compared with £700,000.','This is because the company has a very large amount of debt.','This is because the company has higher current liabilities than in 20X1.'],
+ w:'“High” describes one year and cannot explain a change between two. “Higher than in 20X1” does. The fall in equity from 1,300 to 1,200 also pushed gearing up, so you could mention that too.'},
+{id:'gearing-risk',g:'Gearing ratio',t:'Gearing ratio',slide:32,name:'Calling a company high risk instead of riskier',
+ d:T(['','Company','Industry average'],['Gearing','42.0%','30.0%']),
+ l:['The company’s gearing is worse than the industry average.','It relies more on debt, compared with equity, than the average company does.','This shows that it is a high-risk company.'],bad:2,
+ fix:['This suggests that it is riskier than the average company in the industry.','This shows that it will not be able to repay its loans.','This suggests that it is less risky, because lenders trust it.'],
+ w:'The ratio is being compared with a benchmark, so the conclusion must be a comparison. 42.0% is riskier than 30.0%, but it does not prove that the company is high risk in itself.'},
+{id:'gearing-sound',g:'Gearing ratio',t:'Gearing ratio',slide:32,name:'A sound answer: every point is a comparison',
+ d:T(['','20X1','20X2'],['Total debt','960','720'],['Total equity','1,040','1,080'],['Gearing','48.0%','40.0%']),
+ l:['Gearing is better, at 40.0% compared with 48.0%.','The company has lower debt than in 20X1, which could be because it repaid part of a loan.','It is less risky than it was in 20X1.'],bad:-1,
+ w:'Lower debt than last year and less risky than last year are both comparisons. “Could be” is right too, because the figures show that debt fell but not why.'}
+];
+const LINK={'Return on capital employed':'roce','Current ratio':'current','Acid test ratio':'quick','Working capital cycle':'wcc','Gearing ratio':'gearing'};
+const $=i=>document.getElementById(i),KEY='aat-mistakes-v1',GS=[...new Set(EX.map(e=>e.g))];
+let S={at:EX[0].id,done:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done)S=o}catch(e){}
+if(!EX.some(e=>e.id===S.at)&&S.at!=='end')S.at=EX[0].id;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* done[id]={line,opt}: line chosen (-1 = nothing wrong), opt = index in fix */
+const ok=e=>{const d=S.done[e.id];return !!d&&d.line===e.bad&&(e.bad<0||d.opt===0)};
+const fin=e=>{const d=S.done[e.id];return !!d&&(e.bad<0||d.opt!=null)};
+const order=e=>{const n=EX.indexOf(e)%3;return[[1,0,2],[0,2,1],[2,1,0]][n]};
+const pick=()=>{$('sm-pick').innerHTML=GS.map(g=>`<div class="sm-row"><span>${g}</span><span class="sm-nums">${EX.map((e,i)=>e.g!==g?'':`<button type="button" data-go="${e.id}" class="${fin(e)?ok(e)?'sm-y':'sm-n':''}" ${S.at===e.id?'aria-current="true"':''} aria-label="Exercise ${i+1}${fin(e)?ok(e)?', correct':', to review':''}">${i+1}</button>`).join('')}</span></div>`).join('')};
+const table=d=>`<table><thead><tr>${d.h.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${d.r.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const mark=(k,t)=>`<span class="sm-tag">${t}</span>`;
+function show(focus){
+ pick();save();
+ if(S.at==='end')return end(focus);
+ const e=EX.find(x=>x.id===S.at),i=EX.indexOf(e),d=S.done[e.id],f=fin(e);
+ const line=(t,n)=>{let c='',m='';if(d){if(n===e.bad){c='sm-good';m=mark(1,d.line===n?'You found the mistake':'The mistake is here')}else if(n===d.line){c='sm-wrong';m=mark(0,'Your choice: this line is not where it goes wrong')}}
+  return`<button type="button" class="${c}" data-line="${n}" ${d?'disabled':''}>${m}${t}</button>`};
+ const none=(()=>{let c='',m='';if(d&&(d.line===-1||e.bad===-1)){c=e.bad===-1?'sm-good':'sm-wrong';m=mark(0,e.bad===-1?d.line===-1?'Correct':'This was the answer':'Your choice: there is a mistake')}
+  return`<button type="button" class="${c}" data-line="-1" ${d?'disabled':''}>${m}Nothing is wrong</button>`})();
+ let h=`<div class="sm-ex"><div><h3 id="sm-t" tabindex="-1">${i+1}. ${e.t}</h3>${table(e.d)}</div><div><h3>Which line goes wrong first?</h3><div class="sm-lines">${e.l.map(line).join('')}${none}</div><div aria-live="polite">`;
+ if(d&&e.bad>=0)h+=`<h3 id="sm-c" tabindex="-1">Which correction is right?</h3><div class="sm-opts">${order(e).map(n=>{let c='',m='';if(f){if(n===0){c='sm-good';m=mark(1,d.opt===0?'Correct':'The right correction')}else if(n===d.opt){c='sm-wrong';m=mark(0,'Your choice')}}return`<button type="button" class="${c}" data-opt="${n}" ${f?'disabled':''}>${m}${e.fix[n]}</button>`}).join('')}</div>`;
+ if(f)h+=`<div class="sm-why"><h3 id="sm-w" tabindex="-1">${e.name}</h3><p>${e.w}</p>${e.id==='no-reason'||e.id==='better-worse'?`<p><a href="#${e.id==='no-reason'?'gpm':'current'}">How this ratio works</a></p>`:`<p><a href="#${LINK[e.g]}">How this ratio works</a></p>`}<div class="sm-foot"><button type="button" class="sm-main" data-next>${i<EX.length-1?'Next exercise':'See your results'}</button><button type="button" data-again>Try this one again</button></div></div>`;
+ $('sm-body').innerHTML=h+'</div></div></div>';
+ if(focus)$(focus)?.focus({preventScroll:focus!=='sm-t'});
+}
+function end(focus){
+ const y=EX.filter(ok),n=EX.filter(e=>fin(e)&&!ok(e)),u=EX.filter(e=>!fin(e));
+ $('sm-body').innerHTML=`<div class="sm-ex" style="grid-template-columns:minmax(0,1fr)"><div><h3 id="sm-t" tabindex="-1">${y.length} of ${EX.length} right</h3>
+ ${n.length?`<p>Look at these mistakes again:</p><ul class="sm-list">${n.map(e=>`<li>${e.name} (exercise ${EX.indexOf(e)+1})</li>`).join('')}</ul>`:u.length?'':'<p>You found and corrected every mistake.</p>'}
+ ${u.length?`<p>${u.length} ${u.length===1?'exercise is':'exercises are'} still to do.</p>`:''}
+ <div class="sm-foot">${n.length?'<button type="button" class="sm-main" data-retry>Retry the ones I missed</button>':''}${u.length?`<button type="button" data-go="${u[0].id}">Go to the next unanswered one</button>`:''}<button type="button" data-reset>Start all again</button></div></div></div>`;
+ if(focus)$(focus)?.focus();
+}
+$('mistakes').addEventListener('click',v=>{
+ const b=v.target.closest('button');if(!b||b.disabled)return;const D=b.dataset;
+ if('line' in D){S.done[S.at]={line:+D.line};return show(EX.find(e=>e.id===S.at).bad<0?'sm-w':'sm-c')}
+ if('opt' in D){S.done[S.at].opt=+D.opt;return show('sm-w')}
+ if('go' in D)S.at=D.go;
+ else if('next' in D){const i=EX.findIndex(e=>e.id===S.at);S.at=i<EX.length-1?EX[i+1].id:'end'}
+ else if('again' in D)delete S.done[S.at];
+ else if('retry' in D){const n=EX.filter(e=>fin(e)&&!ok(e));n.forEach(e=>delete S.done[e.id]);S.at=n[0].id}
+ else if('reset' in D)S={at:EX[0].id,done:{}};
+ else return;
+ show('sm-t');
+});
+show();
+}
+</script>
+
+
+</main>
+<footer class="band"><p>Formulas follow section 6.1 of the FNAC unit in AAT's <a href="https://www.aat.org.uk/files/aat-level-4-diploma-for-professional-accounting-technicians-qualification-specification.pdf">Level 4 qualification specification</a>, version 3.2, December 2026. All use year-end balances and a 365-day year.</p><p>The company and its figures are invented. This is a personal study site, not an AAT publication.</p></footer>
+<script>{
+// Figures in £000. Index 0 = 20X2, 1 = 20X1.
+const F={rev:[4800,4200],cos:[3120,2604],gp:[1680,1596],dist:[480,462],adm:[624,567],op:[576,567],inc:[24,10],pbf:[600,577],int:[80,60],pbt:[520,517],tax:[104,103],pat:[416,414],
+nca:[3450,2700],inv:[520,372],rec:[640,460],cash:[140,368],ca:[1300,1200],ta:[4750,3900],sc:[1000,1000],re:[1700,1434],eq:[2700,2434],ncl:[1250,750],tp:[480,392],oth:[320,324],cl:[800,716],tel:[4750,3900]};
+const PL=[['rev','Revenue'],['cos','Cost of sales',1],['gp','Gross profit',0,1],['dist','Distribution costs',1],['adm','Administrative expenses',1],['op','Operating profit',0,1],['inc','Interest income'],['pbf','Profit before financing and income taxes',0,1],['int','Interest expense',1],['pbt','Profit before income taxes',0,1],['tax','Income tax expense',1],['pat','Profit',0,1]];
+const FP=[['nca','Non-current assets'],['inv','Inventories'],['rec','Trade receivables'],['cash','Cash and cash equivalents'],['ca','Total current assets',0,1],['ta','Total assets',0,1],['sc','Share capital'],['re','Retained earnings'],['eq','Total equity',0,1],['ncl','Non-current liabilities (bank loans)'],['tp','Trade payables'],['oth','Tax and other payables'],['cl','Total current liabilities',0,1],['tel','Total equity and liabilities',0,1]];
+const L=Object.fromEntries([...PL,...FP].map(r=>[r[0],r[1]]));L.ncl='Non-current liabilities';L.ca='Current assets';L.cl='Current liabilities';L.pat='Profit after tax';
+const G=['Profitability','Liquidity','Efficiency','Financial position'];
+// top / bot: signed terms. m: multiplier. dir: 1 higher is better, -1 lower is better.
+const R=[
+{id:'gpm',g:0,n:'Gross profit margin',top:['gp'],bot:['rev'],m:100,u:'%',dir:1,
+ what:'How many pence of each £1 of sales are left after paying for the goods themselves. At 35%, 35p is left and 65p went on cost of sales.',
+ better:'Higher is better. The business keeps more from each sale to cover its overheads.',
+ why:'It moves with selling prices, the price paid to suppliers, and the mix of products sold. Selling more units at the same price and unit cost raises gross profit but leaves the margin where it was.',
+ trap:'Do not explain a change with office rent or marketing. Those costs come after gross profit.',
+ say:'The margin is worse. It may be that supplier prices rose and the company did not pass the increase on to customers.'},
+{id:'opm',g:0,n:'Operating profit margin',top:['op'],bot:['rev'],m:100,u:'%',dir:1,
+ what:'How much of each £1 of sales is left after cost of sales, distribution costs and administrative expenses.',
+ better:'Higher is better. The whole operation turns sales into profit more effectively.',
+ why:'Anything that moves gross margin moves this too, and so does control of overheads. Compare it with gross margin: if gross margin falls further, overheads have been held back.',
+ trap:'Loan interest and tax come below operating profit, so they cannot explain a change.',
+ say:'The margin is worse, but by less than gross margin fell. Overheads took a smaller share of revenue and softened the drop.'},
+{id:'expense',g:0,n:'Expense as a percentage of revenue',short:'Expense / revenue %',top:['adm'],bot:['rev'],m:100,u:'%',dir:-1,
+ what:'What share of each £1 of sales one chosen cost uses up. This example uses administrative expenses, but any expense line works.',
+ better:'Lower is usually better. The cost is taking a smaller bite out of sales.',
+ why:'Fixed costs such as office rent shrink as a share when revenue grows. The share rises if a cost grows faster than sales.',
+ trap:'The cost can rise in pounds while the percentage improves. Here it rose by £57,000 and the ratio still got better.',
+ say:'The ratio is better. Administrative expenses rose, but revenue rose faster, perhaps because many of these costs are fixed.'},
+{id:'roce',g:0,n:'Return on capital employed',aka:'Often shortened to ROCE',top:['pbf'],bot:['eq','ncl'],m:100,u:'%',dir:1,
+ what:'How much profit the business earns for every £100 of long-term money invested in it, whether that money came from shareholders or lenders.',
+ better:'Higher is better. The long-term funding is working harder.',
+ why:'It improves when profit rises, or when the same profit is earned with less capital. A new loan or share issue adds to the bottom straight away, while the extra profit may take longer to arrive.',
+ trap:'It measures profit generated, not dividends paid. Avoid claiming that new assets must be the cause without evidence in the scenario.',
+ say:'The return is worse. Profit rose slightly, but capital employed grew much faster after £500,000 of extra long-term borrowing.',
+ note:'<h3>Which profit figure to use</h3><p>This site follows AAT’s FNAC specification: <b>profit before financing and income taxes</b>. Your slides use operating profit. The two differ whenever there is interest income. Here AAT’s basis gives 600 ÷ 3,950 = <b>15.2%</b>, while operating profit gives 576 ÷ 3,950 = <b>14.6%</b>.</p>'},
+{id:'roe',g:0,n:'Return on equity',aka:'Also called return on shareholders’ funds',top:['pat'],bot:['eq'],m:100,u:'%',dir:1,
+ what:'How much profit is left for the shareholders for every £100 of equity. Equity includes profits kept in the business as well as share capital.',
+ better:'Higher is better. The shareholders’ stake is earning more.',
+ why:'It moves with everything down to the tax line, including interest. Keeping profits in the business increases equity, so profit has to grow just to keep the ratio level.',
+ trap:'Use profit after tax and equity only. Loans belong in capital employed, not here.',
+ say:'The return is worse. Profit was almost flat while retained earnings increased equity, so each £1 of equity earned less.'},
+{id:'current',g:1,n:'Current ratio',top:['ca'],bot:['cl'],m:1,u:':1',dir:1,
+ what:'How many pounds of current assets there are for each £1 due to be paid within a year.',
+ better:'Higher is generally better, as short-term bills are easier to cover. A very high figure can mean too much cash or inventory is sitting idle.',
+ why:'Compare how fast each side moved. Taking out a long-term loan and holding the cash improves it. Buying equipment with cash makes it worse.',
+ trap:'Say “current assets” and “current liabilities” in full. Long-term loans have no place in this ratio.',
+ say:'The ratio is worse. Current liabilities grew proportionately more than current assets, partly because cash fell.'},
+{id:'quick',g:1,n:'Quick ratio',aka:'Also called the acid test ratio',top:['ca','-inv'],bot:['cl'],m:1,u:':1',dir:1,
+ what:'The same test as the current ratio without inventories, because goods must be sold and paid for before they become cash.',
+ better:'Higher is generally better. The company depends less on selling inventory to pay its bills.',
+ why:'Look at receivables, cash and current liabilities. Collecting from customers swaps receivables for cash, so on its own it changes nothing here.',
+ trap:'Never give inventory levels alone as the reason, because the ratio excludes them. Paying cash for inventory does lower it, as the cash has gone.',
+ say:'The ratio is worse. Cash fell sharply while current liabilities rose, so there is less cover without selling inventory.'},
+{id:'invturn',g:2,n:'Inventory turnover',top:['cos'],bot:['inv'],m:1,u:' times',dir:1,
+ what:'How many times in the year the company sells through its inventory and replaces it.',
+ better:'Higher is usually better. Goods sell faster and less cash is tied up. Too high can mean the company risks running out.',
+ why:'It falls when inventory builds up, for example from slowing demand or stocking up for a large order. It rises with stronger sales volumes or tighter ordering.',
+ trap:'Use cost of sales, not revenue. It is the inventory holding period turned upside down, so the two always tell the same story.',
+ say:'Turnover is worse. Inventory grew faster than cost of sales, which could mean slow-moving lines or stocking up for a future order.'},
+{id:'invdays',g:2,n:'Inventory holding period',aka:'Also called inventory days',top:['inv'],bot:['cos'],m:365,u:' days',dir:-1,
+ what:'The average number of days goods wait before they are sold.',
+ better:'Lower is usually better. Cash is released sooner and goods are less likely to become out of date. Too low can mean lost sales.',
+ why:'It lengthens when goods sell slowly or the company buys ahead. It shortens with just-in-time ordering or clearance sales.',
+ trap:'The year-end figure is a snapshot. A large delivery on the last day of the year makes the period look longer than it usually is.',
+ say:'The period is worse. Goods are held for longer, so more cash is tied up in inventory.'},
+{id:'recdays',g:2,n:'Trade receivables collection period',short:'Receivables collection period',aka:'Also called receivables days',top:['rec'],bot:['rev'],m:365,u:' days',dir:-1,
+ what:'The average number of days credit customers take to pay.',
+ better:'Lower is better for cash, and a figure near the agreed credit terms is healthy. Terms that are too strict can drive customers away.',
+ why:'It lengthens with weaker credit control, customers in difficulty, or longer terms offered to win sales.',
+ trap:'Pair receivables with revenue. Only payables and inventory use cost of sales.',
+ say:'The period is worse. Customers are taking longer to pay, perhaps because longer credit terms were offered to increase sales.'},
+{id:'paydays',g:2,n:'Trade payables payment period',short:'Payables payment period',aka:'Also called payables days',top:['tp'],bot:['cos'],m:365,u:' days',dir:1,
+ what:'The average number of days the company takes to pay its suppliers.',
+ better:'Longer is better for cash, as the company holds its money for longer. Paying beyond the agreed terms can damage supplier relationships and lose discounts.',
+ why:'It lengthens when better terms are negotiated or when the company is struggling to pay. It shortens when prompt payment discounts are taken.',
+ trap:'This one runs the opposite way to receivables. A longer period shortens the working capital cycle.',
+ say:'The period is slightly better for cash flow. Suppliers are being paid a little later, though the company should check it is within terms.'},
+{id:'wcc',g:2,n:'Working capital cycle',aka:'Also called the cash operating cycle',top:['inv','rec','tp'],bot:['cos','rev'],cyc:1,u:' days',dir:-1,
+ what:'The number of days between paying suppliers and collecting cash from customers. The company must fund this gap itself.',
+ better:'Shorter is better. Cash comes back sooner. A negative cycle means customers pay before suppliers are due.',
+ why:'Holding inventory for less time or collecting sooner shortens it. So does paying suppliers later.',
+ trap:'Make the reason match the verdict. Paying suppliers more slowly makes the cycle better, so it cannot explain a worse one.',
+ say:'The cycle is worse. Inventory is held for longer and customers pay later, and slower payment to suppliers only offset a little of this.'},
+{id:'atnet',g:2,n:'Asset turnover (net assets)',top:['rev'],bot:['ta','-cl'],m:1,u:' times',dir:1,
+ what:'How many pounds of sales each £1 of net assets produces. Here, net assets means total assets less current liabilities.',
+ better:'Higher is better. The company makes more sales from the same resources.',
+ why:'It rises when sales grow faster than the asset base. It dips after a large investment that has not yet produced extra sales.',
+ trap:'Take off current liabilities only. The result equals capital employed, so you can check it against equity plus non-current liabilities.',
+ say:'Turnover is slightly worse. Net assets grew faster than revenue, perhaps because new investment has not yet had its full effect.'},
+{id:'atnca',g:2,n:'Asset turnover (non-current assets)',top:['rev'],bot:['nca'],m:1,u:' times',dir:1,
+ what:'How many pounds of sales each £1 of non-current assets, such as buildings and machinery, produces.',
+ better:'Higher is better. Long-term assets are being used more fully.',
+ why:'New assets or an upward revaluation lower it. Older, heavily depreciated assets can make it look good without any real gain in efficiency.',
+ trap:'It measures sales, not profit. A company can have high asset turnover and still make a loss.',
+ say:'Turnover is worse. Non-current assets grew more quickly than revenue, possibly because assets were bought late in the year.'},
+{id:'cover',g:3,n:'Interest cover',top:['pbf'],bot:['int'],m:1,u:' times',dir:1,
+ what:'How many times over the company could pay its interest bill out of its profit.',
+ better:'Higher is better. Profit could fall further before interest became hard to pay, so lenders face less risk.',
+ why:'It falls when profits drop, borrowing rises or interest rates go up.',
+ trap:'Use the profit before interest is taken off. This is the same profit figure as return on capital employed.',
+ say:'Cover is worse, although still comfortable. Interest rose by a third after the new borrowing, while profit rose by only 4%.'},
+{id:'gearing',g:3,n:'Gearing',top:['ncl'],bot:['ncl','eq'],m:100,u:'%',dir:-1,
+ what:'The share of long-term funding that comes from debt instead of shareholders.',
+ better:'Lower means less financial risk, which is the usual test for “better”. Some borrowing is normal and can be cheaper than equity.',
+ why:'New loans raise it. Repaying loans, issuing shares or keeping more profit lowers it.',
+ trap:'Debt here means non-current liabilities only, so leave out trade payables. Compare in your answer: “riskier than last year”, not just “risky”.',
+ say:'Gearing is worse. New long-term loans outweighed the growth in equity, so the company is riskier than it was in 20X1.'}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=n=>n.toLocaleString('en-GB',{maximumFractionDigits:1}),key=t=>t.replace('-',''),sg=t=>t[0]=='-'?-1:1;
+const sum=(ts,v)=>ts.reduce((a,t)=>a+sg(t)*v[key(t)],0);
+const yr=y=>Object.fromEntries(Object.keys(F).map(k=>[k,F[k][y]]));
+const days=v=>[v.inv/v.cos*365,v.rec/v.rev*365,v.tp/v.cos*365];
+const calc=(r,v)=>{if(r.cyc){const d=days(v);return d[0]+d[1]-d[2]}return sum(r.top,v)/sum(r.bot,v)*r.m};
+const show=(r,x)=>x.toFixed(1)+(r.u==':1'?' : 1':r.u);
+const words=ts=>ts.map((t,i)=>(sg(t)<0?' − ':i?' + ':'')+(i?L[key(t)].toLowerCase():L[key(t)])).join('');
+const formula=r=>r.cyc?'Inventory holding period + receivables collection period − payables payment period':`${r.id=='expense'?'Chosen expense':r.top.length>1?'('+words(r.top)+')':words(r.top)} ÷ ${r.bot.length>1?'('+words(r.bot).toLowerCase()+')':words(r.bot).toLowerCase()}${r.m>1?' × '+r.m:''}`;
+const nums=(ts,v)=>ts.map((t,i)=>(sg(t)<0?' − ':i?' + ':'')+nf(v[key(t)])).join('');
+const verdict=(r,a,b)=>{const x=+a.toFixed(1),y=+b.toFixed(1);return x==y?['the same as','']:(x-y)*r.dir>0?['better than','good']:['worse than','bad']};
+let cur=0,y=0,inp=null,seen=[];
+try{seen=JSON.parse(localStorage.getItem('g-seen'))||[]}catch{}
+if(!Array.isArray(seen))seen=[];
+$('g-pick').insertAdjacentHTML('beforeend',G.map((g,i)=>`<div><h3>${g}</h3>${R.filter(r=>r.g==i).map(r=>`<a href="#${r.id}" data-r="${r.id}">${r.short||r.n}<i></i></a>`).join('')}</div>`).join(''));
+$('g-sel').innerHTML=G.map((g,i)=>`<optgroup label="${g}">${R.filter(r=>r.g==i).map(r=>`<option value="${r.id}">${r.n}</option>`).join('')}</optgroup>`).join('');
+$('g-rows').innerHTML=G.map((g,i)=>`<tr class="grp"><th colspan="3">${g}</th></tr>`+R.filter(r=>r.g==i).map(r=>`<tr><th scope="row"><a href="#${r.id}">${r.n}</a></th><td>${formula(r)}</td><td>${r.id=='paydays'?'Longer, for cash flow':r.u==' days'?'Shorter':r.dir>0?'Higher':'Lower'}</td></tr>`).join('')).join('');
+const table=(cap,rows,r)=>`<table><caption>${cap}</caption><thead><tr><th>£000</th><th>20X2</th><th>20X1</th></tr></thead><tbody>${rows.map(([k,l,neg,tot])=>{const t=r.top.some(q=>key(q)==k),b=r.bot.some(q=>key(q)==k);return`<tr class="${tot?'tot ':''}${t?'t':b?'b':''}"><th scope="row">${l}</th>${F[k].map(n=>`<td>${neg?`(${nf(n)})`:nf(n)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+function stage(){const r=R[cur],v=yr(y),d=r.cyc&&days(v),x=calc(r,v);
+$('g-stage').innerHTML=`<div class="left"><div><h2 id="g-h" tabindex="-1">${r.n}</h2>${r.aka?`<p class="g-aka">${r.aka}</p>`:''}</div>
+${r.cyc?`<p style="font-size:18px;font-weight:500">${formula(r)}</p>`:`<div class="eq"><div class="frac"><span>${r.id=='expense'?'Chosen expense (here, administrative expenses)':words(r.top)}</span><span>${words(r.bot)}</span></div>${r.m>1?`<span style="font-size:18px">× ${r.m}</span>`:''}</div>`}
+<div class="ans">${show(r,x)}</div>
+<div class="eq">${r.cyc?`<span class="chip t">${d[0].toFixed(1)} + ${d[1].toFixed(1)} − ${d[2].toFixed(1)}</span>`:`<span class="chip t">${nums(r.top,v)}</span> ÷ <span class="chip b">${r.bot.length>1?`(${nums(r.bot,v)})`:nums(r.bot,v)}</span>${r.m>1?` × ${r.m}`:''}`}</div>
+<div class="seg" role="group" aria-label="Year to work out">${['20X2','20X1'].map((t,i)=>`<button data-y="${i}" aria-pressed="${i==y}">${t}</button>`).join('')}</div></div>
+<div class="paper">${table('Statement of profit or loss',PL,r)}${table('Statement of financial position',FP,r)}<div class="key"><span>${r.cyc?'Balances':'Top of the formula'}</span><span>${r.cyc?'Yearly totals they are divided by':'Bottom of the formula'}</span></div></div>`;
+if(r.id=='gearing')$('g-stage').querySelector('.key').insertAdjacentHTML('beforeend','<div>Non-current liabilities are on the bottom too.</div>')}
+function lesson(){const r=R[cur],a=calc(r,yr(0)),b=calc(r,yr(1)),[w,c]=verdict(r,a,b);
+$('g-less').innerHTML=`<div><h3>What it tells you</h3><p>${r.what}</p></div><div><h3>Better or worse</h3><p>${r.better}</p></div><div><h3>What moves it</h3><p>${r.why}</p></div><div><h3>Watch out for</h3><p>${r.trap}</p></div>
+<div style="grid-column:1/-1"><h3>From 20X1 to 20X2</h3><div class="move"><span>${show(r,b)}</span>to<span>${show(r,a)}</span><span class="${c}">${w=='the same as'?'No change':c=='good'?'Better':'Worse'}</span></div><p>${r.say}</p></div>${r.note?`<div class="note">${r.note}</div>`:''}`}
+const parts=r=>r.cyc?[['d0','Inventory holding period (days)'],['d1','Receivables collection period (days)'],['d2','Payables payment period (days)']]:[...new Set([...r.top,...r.bot].map(key))].map(k=>[k,L[k]+' (£000)']);
+const start=r=>{const v=yr(0);if(r.cyc)days(v).forEach((d,i)=>v['d'+i]=+d.toFixed(1));return Object.fromEntries(parts(r).map(([k])=>[k,String(v[k])]))};
+function out(){const r=R[cur],o=$('g-out'),v={};for(const[k]of parts(r))v[k]=inp[k].trim()===''?NaN:+inp[k];
+const x=r.cyc?v.d0+v.d1-v.d2:sum(r.top,v)/sum(r.bot,v)*r.m;
+if(!isFinite(x)){o.textContent='Enter a number in every box. The bottom of the formula cannot be zero.';return}
+const b=calc(r,yr(1)),[w,c]=verdict(r,x,b);o.innerHTML=`${show(r,x)} is <span class="${c}">${w}</span> the 20X1 result of ${show(r,b)}`}
+function form(){const r=R[cur];$('g-form').innerHTML=parts(r).map(([k,l])=>`<label for="g-in-${k}">${l}<input id="g-in-${k}" data-k="${k}" type="number" step="any" inputmode="decimal" value="${esc(inp[k])}"></label>`).join('')+'<button type="button" class="quiet" id="g-reset">Reset</button>';out()}
+function ticks(){document.querySelectorAll('#g-pick a').forEach(a=>{const on=a.dataset.r==R[cur].id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');{const i=a.lastChild,s=seen.includes(a.dataset.r);i.textContent=s?'✓':'';s&&i.setAttribute('aria-label','opened')}});$('g-sel').value=R[cur].id}
+function pick(i,keep){cur=i;inp=keep||start(R[i]);if(!seen.includes(R[i].id)){seen.push(R[i].id);try{localStorage.setItem('g-seen',JSON.stringify(seen))}catch{}}
+stage();lesson();form();ticks();const p=R[i-1],n=R[i+1];$('g-prev').style.visibility=p?'':'hidden';$('g-prev').textContent=p?'Back: '+(p.short||p.n):'Back';$('g-nextb').textContent=n?'Next: '+(n.short||n.n):'See the formula sheet'}
+const go=i=>{location.hash=R[i].id};
+function route(ev){const h=location.hash.slice(1),ri=R.findIndex(r=>r.id==h),views=[...document.querySelectorAll('.view')];
+let v=views.find(s=>s.id==h)||$('guide');views.forEach(s=>s.hidden=s!=v);
+document.querySelectorAll('#top nav a').forEach(a=>{const t=a.hash.slice(1);(t==h||(t=='guide'&&v.id=='guide'&&h!='formulas'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+if(ri>=0&&ri!=cur)pick(ri);
+if(ri>=0&&ev){$('g-stage').scrollIntoView();$('g-h').focus({preventScroll:true})}else if(h=='formulas')$('formulas').scrollIntoView();else if(ev||ri<0)scrollTo(0,0)}
+$('g-sel').addEventListener('change',e=>go(R.findIndex(r=>r.id==e.target.value)));
+$('g-prev').addEventListener('click',()=>cur&&go(cur-1));
+$('g-nextb').addEventListener('click',()=>R[cur+1]?go(cur+1):location.hash='formulas');
+$('g-stage').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){y=+b.dataset.y;stage();$('g-stage').querySelector(`[data-y="${y}"]`).focus()}});
+$('g-form').addEventListener('submit',e=>e.preventDefault());
+$('g-form').addEventListener('input',e=>{inp[e.target.dataset.k]=e.target.value;out()});
+$('g-form').addEventListener('click',e=>{if(e.target.id=='g-reset'){inp=start(R[cur]);form()}});
+addEventListener('hashchange',route);
+const boot=d=>{const s=d&&d.guide,i=s?R.findIndex(r=>r.id==s.id):-1;y=s&&s.y==1?1:0;const h=R.findIndex(r=>r.id==location.hash.slice(1)),c=h>=0?h:i>=0?i:0;pick(c,i==c&&s.inp?s.inp:null);route()};
+addEventListener('load',()=>{const h=location.hash.slice(1);if(h!='formulas'&&!R.some(r=>r.id==h))scrollTo(0,0)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({guide:{id:R[cur].id,y,inp}}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}</script>
+</body></html>

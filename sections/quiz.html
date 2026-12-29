@@ -1,0 +1,235 @@
+<style>
+#quiz .qz-top{max-width:70ch}
+#quiz .qz-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+#quiz .qz-side{background:var(--mist);border-radius:6px;padding:16px 20px;align-self:start}
+#quiz .qz-side h2{font-size:1.1rem;margin:0 0 8px}
+#quiz .qz-side p{font-size:14px;color:var(--muted);margin:12px 0 0}
+#quiz .qz-side table{width:100%;border-collapse:collapse;font-size:15px}
+#quiz .qz-side th,#quiz .qz-side td{padding:8px 0 8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap;font-variant-numeric:tabular-nums}
+#quiz .qz-side th:first-child{text-align:left;padding-left:0;font-weight:400;white-space:normal}
+#quiz .qz-side thead th{font-weight:600}
+#quiz fieldset{border:0;padding:0;margin:0;min-width:0}
+#quiz .qz-mode{margin:20px 0 24px}
+#quiz .qz-mode legend{font-weight:600;padding:0;margin-bottom:4px}
+#quiz .qz-mode label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:24px;cursor:pointer}
+#quiz input[type=radio],#quiz input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+#quiz .qz-part{border-top:1px solid var(--line);padding:24px 0}
+#quiz .qz-part:first-child{border-top:0;padding-top:0}
+#quiz .qz-part h2{font:500 1.15rem/1.4 var(--display);margin:0 0 12px}
+#quiz .qz-marks{color:var(--muted);font:400 14px var(--body);white-space:nowrap}
+#quiz .qz-opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:6px;margin-top:8px;cursor:pointer}
+#quiz .qz-opt:has(input:checked){border-color:var(--ink)}
+#quiz .qz-opt:has(input:disabled){cursor:default}
+#quiz .qz-opt input{margin-top:2px}
+#quiz .qz-hint{font-size:14px;color:var(--muted);margin:8px 0 0;min-height:1.5em}
+#quiz select{display:block;width:100%;min-height:44px;margin:10px 0;padding:8px;font:16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:6px}
+#quiz .qz-tf{border-top:1px solid var(--line);padding:12px 0}
+#quiz .qz-tf p{margin:0}
+#quiz .qz-tf label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-right:28px;cursor:pointer}
+#quiz .qz-why{margin:6px 0 16px;padding:0 0 0 12px;border-left:1px solid var(--line);font-size:15px}
+#quiz .qz-why b{display:block}
+#quiz .qz-ok{color:var(--good)}
+#quiz .qz-no{color:var(--bad)}
+#quiz .qz-sum{margin:16px 0 0;padding:14px 16px;background:var(--mist);border-radius:6px}
+#quiz .qz-check{margin-top:14px}
+#quiz .qz-end{border-top:1px solid var(--line);padding-top:24px}
+#quiz .qz-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+#quiz .qz-res{background:var(--mist);border-radius:6px;padding:20px;margin:0 0 24px}
+#quiz .qz-res h2{font:500 2rem/1.1 var(--display);margin:0}
+#quiz .qz-res ul{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+#quiz .qz-res li button{width:100%}
+@media(min-width:900px){#quiz .qz-grid{grid-template-columns:minmax(0,1fr) 340px;gap:48px}#quiz .qz-side{order:2;position:sticky;top:88px}}
+</style>
+<section id="quiz" class="view">
+<h1>Why did the ratios change?</h1>
+<p class="qz-top">An exam-style task in eight parts, worth 12 marks. Choose the reasons that fit the figures, then read why each answer is right or wrong.</p>
+<fieldset class="qz-mode"><legend>When do you want your marks?</legend>
+<label><input type="radio" name="qz-mode" id="qz-mode-end" value="end" checked>All at the end</label>
+<label><input type="radio" name="qz-mode" id="qz-mode-each" value="each">After each part</label></fieldset>
+<div id="qz-res" class="qz-res" tabindex="-1" hidden></div>
+<div class="qz-grid">
+<aside class="qz-side" aria-label="Ratios for this task">
+<h2>The company's ratios</h2>
+<table><thead><tr><th scope="col">Ratio</th><th scope="col">20X1</th><th scope="col">20X0</th></tr></thead><tbody>
+<tr><th scope="row">Gross profit margin</th><td>36.2%</td><td>41.5%</td></tr>
+<tr><th scope="row">Return on capital employed</th><td>15.1%</td><td>12.4%</td></tr>
+<tr><th scope="row">Current ratio</th><td>1.4:1</td><td>2.1:1</td></tr>
+<tr><th scope="row">Trade receivables collection period</th><td>58 days</td><td>41 days</td></tr>
+</tbody></table>
+<p>Return on capital employed is profit before financing and income taxes ÷ (total equity + non-current liabilities).</p>
+<p>The company and its figures are made up for practice.</p>
+</aside>
+<div><div id="qz-parts"></div>
+<div class="qz-end"><p id="qz-warn" role="status"></p><div class="qz-row"><button type="button" id="qz-mark">Mark my answers</button><button type="button" class="quiet" id="qz-reset">Clear and start again</button></div></div>
+</div></div>
+</section>
+<script>
+{
+// ok:1 marks a correct option. Each option carries its own explanation (why).
+const Q=[
+{id:'a',type:'drop',marks:1,link:['recdays','Trade receivables collection period'],
+ q:'Complete the statement.',
+ before:'The change in the trade receivables collection period from 20X0 to 20X1 is',after:'',
+ opts:[
+ {t:'better, because cash is being collected sooner',why:'The period rose from 41 to 58 days, so cash is arriving later, not sooner.'},
+ {t:'better, because customers owe the company more',why:'Being owed more is not an improvement in itself. The money cannot be spent until customers pay, and the risk of some never paying rises.'},
+ {t:'worse, because cash is being collected later',ok:1,why:'Customers now take 58 days on average instead of 41. The company waits 17 days longer for its cash, which puts pressure on its liquidity.'},
+ {t:'worse, because customers are paying sooner',why:'"Worse" is right but the reason is not. If customers paid sooner, the number of days would have fallen.'}],
+ sum:'Say whether a ratio is better or worse, and then give the reason. "Higher" on its own does not earn the mark.'},
+{id:'b',type:'two',marks:2,link:['recdays','Trade receivables collection period'],
+ q:'Which TWO statements could explain the change in the trade receivables collection period?',
+ opts:[
+ {t:'A large irrecoverable debt was written off just before the end of 20X1.',why:'A write-off removes the debt from trade receivables while revenue stays the same. That shortens the period, and this one got longer.'},
+ {t:'Several new customers were won during 20X1 by giving them 90 days to pay.',ok:1,why:'Longer terms for some customers raise the average time taken to pay, so more is owed at the year end for the same level of sales.'},
+ {t:'Selling prices were reduced by 10% throughout 20X1, with no other changes.',why:'Lower prices reduce revenue and trade receivables in the same proportion. With revenue of £3,650,000 and receivables of £410,000 the period is 41 days. Take 10% off both and it is still 41 days.'},
+ {t:'An unusually large share of the credit sales for 20X1 was made in December, the last month of the year.',ok:1,why:'Those invoices are not yet due, so they are all in the year-end balance. The ratio compares that high balance with revenue for the whole year, so the period looks longer even if every customer pays on time.'}],
+ sum:'Test each statement on both halves of the ratio: receivables on top, revenue underneath. If both move in the same proportion, the ratio stays where it was.'},
+{id:'c',type:'drop',marks:1,link:['roce','Return on capital employed'],
+ q:'Complete the statement.',
+ before:'The company has always carried its freehold land at cost. If it adopts the revaluation model and the land is revalued upwards on the last day of the year, the revaluation will',after:'',
+ opts:[
+ {t:'reduce return on capital employed and leave the current ratio unchanged',ok:1,why:'The gain goes to other comprehensive income and builds up in the revaluation surplus, so equity rises but profit does not. The same profit over more capital gives a lower return. With profit of £151,000, capital employed rising from £1,000,000 to £1,200,000 takes the return from 15.1% to 12.6%. Land is a non-current asset, so the current ratio does not move.'},
+ {t:'reduce both return on capital employed and the current ratio',why:'The first half is right. The current ratio uses only current assets and current liabilities, and revaluing land changes neither.'},
+ {t:'increase return on capital employed and leave the current ratio unchanged',why:'This would need the gain to be counted in profit. Under IAS 16 a first upward revaluation goes to other comprehensive income, so only capital employed rises.'},
+ {t:'leave both return on capital employed and the current ratio unchanged',why:'It is easy to think that nothing changes because no cash moves. The revaluation surplus is part of equity, so capital employed goes up and the return goes down.'}],
+ sum:'An accounting policy can change a ratio when nothing about the trading has changed.'},
+{id:'d',type:'tf',marks:2,link:['current','Current ratio'],
+ q:'Are the statements true or false?',
+ opts:[
+ {t:'A higher current ratio always means that working capital is being managed better.',ok:0,
+  why:{T:'A high ratio can come from slow-moving inventory, customers who pay late or cash sitting idle. None of those is good management. Watch for the word "always".',
+       F:'A rise can be a bad sign. Inventory that will not sell and customers who pay late both increase current assets, and so does cash left idle.'}},
+ {t:'Return on capital employed can rise in a year when the gross profit margin falls.',ok:1,
+  why:{T:'This company shows it. If lower prices bring in enough extra sales, total profit can grow even though each sale earns less. Lower overheads or a smaller capital employed could have the same effect.',
+       F:'The margin measures profit on each £1 of sales. Return on capital employed measures total profit against long-term finance, so higher sales volume or lower overheads can lift it while the margin falls. That is the pattern in this company’s figures.'}}],
+ sum:'Each ratio answers a different question, so two of them can move in opposite directions in the same year.'},
+{id:'e',type:'one',marks:1,link:['roce','Return on capital employed'],
+ q:'Which statement could explain BOTH the fall in the current ratio and the rise in return on capital employed?',
+ opts:[
+ {t:'New ordinary shares were issued for cash shortly before the end of 20X1.',why:'Both ratios would move the other way. Extra cash raises the current ratio, and extra equity raises capital employed, which lowers the return.'},
+ {t:'Slow-moving inventory was written down to its net realisable value at the end of 20X1.',why:'This explains only the first half. Lower inventory reduces the current ratio, but the write-down is an expense, so profit and the return fall too.'},
+ {t:'Machinery was bought at the end of 20X1 with a loan that is repayable in full after five years.',why:'The loan adds to non-current liabilities, so capital employed rises and the return falls. No current asset or current liability changes, so the current ratio stays the same.'},
+ {t:'A long-term bank loan became repayable within 12 months and is now shown as a current liability.',ok:1,why:'Current liabilities rise, so the current ratio falls. Non-current liabilities fall, so capital employed is smaller and the same profit gives a higher return. For example, with current assets of £210,000 and current liabilities of £100,000, moving £50,000 of loan takes the current ratio from 2.1:1 to 1.4:1.'}],
+ sum:'When a question names two ratios, check each option against both. Most wrong answers fit only one.'},
+{id:'f',type:'two',marks:2,link:['current','Current ratio'],
+ q:"Which TWO actions would directly increase the company's current ratio from 1.4:1?",
+ opts:[
+ {t:'Use cash in the bank to pay some of the trade payables.',ok:1,why:'Both sides fall by the same amount, and when the ratio is above 1:1 that pushes it up. With current assets of £140,000 and current liabilities of £100,000, paying £20,000 gives £120,000 to £80,000, which is 1.5:1.'},
+ {t:'Collect overdue amounts from credit customers.',why:'Trade receivables fall and cash rises by the same amount. Both are current assets, so the total does not change. It helps cash flow but not this ratio.'},
+ {t:'Issue new ordinary shares for cash.',ok:1,why:'Cash, a current asset, rises. The other side of the entry is equity, so current liabilities do not change and the ratio goes up.'},
+ {t:'Buy extra inventory on 30 days’ credit.',why:'Both sides rise by the same amount, which pulls a ratio above 1:1 down. Buying £20,000 of inventory turns £140,000 to £100,000 into £160,000 to £120,000, which is 1.3:1.'}],
+ sum:'Write out the double entry and ask whether each side is current. If both sides are current, check whether the ratio starts above or below 1:1.'},
+{id:'g',type:'two',marks:2,link:['gpm','Gross profit margin'],
+ q:'Which TWO statements could explain the change in the gross profit margin?',
+ opts:[
+ {t:'Suppliers raised their prices during 20X1 and the company did not pass the increase on to its customers.',ok:1,why:'Cost of sales rises while revenue does not. In 20X0 each £100 of sales cost £58.50. A rise in costs of about 9% takes that to £63.80, which leaves the 36.2% margin.'},
+ {t:'Fewer units were sold in 20X1, while the selling price and cost of each unit stayed the same.',why:'Gross profit in pounds falls, but the percentage does not. Selling 10% fewer units cuts revenue and cost of sales by 10% each, so the margin stays at 41.5%.'},
+ {t:'More of the sales in 20X1 came from product lines with a low mark-up.',ok:1,why:'The overall margin is an average across everything sold. Moving towards low mark-up lines pulls that average down, even if no single price or cost has changed.'},
+ {t:'Drivers who deliver goods to customers were given a pay rise in 20X1.',why:'Delivery to customers is a distribution cost, charged after gross profit. It would reduce the operating profit margin but not the gross profit margin.'}],
+ sum:'Only the selling price, the cost of sales and the mix of products can move this margin. Overheads come later.'},
+{id:'h',type:'one',marks:1,link:['roce','Return on capital employed'],
+ q:'Which statement about return on capital employed is true?',
+ opts:[
+ {t:'It shows the dividends that shareholders received as a percentage of what they invested.',why:'The ratio uses the profit that the company made, whether or not any of it was paid out. Dividends are not in the formula.'},
+ {t:'It measures the profit made from all long-term finance, whether shareholders or lenders provided it.',ok:1,why:'Capital employed is total equity plus non-current liabilities. That is also why the profit is taken before financing costs, so it covers the return to both groups.'},
+ {t:'A fall in the ratio proves that the company made less profit than in the previous year.',why:'Profit is only half of the ratio. If capital employed grows faster than profit, the ratio falls even though profit has gone up.'},
+ {t:'It shows whether the company can pay its debts as they fall due.',why:'That is liquidity, which the current ratio and the quick ratio measure. A company can earn a high return and still run short of cash.'}],
+ sum:'Know both halves of this ratio. Many wrong answers confuse it with dividends or with liquidity.'}
+];
+const TOTAL=Q.reduce((n,p)=>n+p.marks,0),KEY='qz-state-1';
+const $=i=>document.getElementById(i);
+// ans[part]: array of chosen option indexes; for true/false, 'T' or 'F' at each index
+let S={mode:'end',ans:{},done:{},best:null,finished:false};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.ans&&o.done)S={...S,...o}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const A=p=>S.ans[p.id]||[];
+const need=p=>p.type==='two'||p.type==='tf'?2:1;
+const count=p=>A(p).filter(x=>x!=null).length;
+const score=p=>p.type==='tf'?p.opts.filter((o,i)=>A(p)[i]===(o.ok?'T':'F')).length:A(p).filter(i=>p.opts[i].ok).length;
+const plural=n=>n+(n===1?' mark':' marks');
+
+function why(p,o,i){
+ if(!S.done[p.id])return'';
+ if(p.type==='tf'){
+  const pick=A(p)[i],right=o.ok?'T':'F',good=pick===right,word=o.ok?'True':'False';
+  return `<div class="qz-why"><b class="${good?'qz-ok':'qz-no'}">${good?`Right. The statement is ${word.toLowerCase()}.`:`${pick?'Wrong':'Not answered'}. The statement is ${word.toLowerCase()}.`}</b>${good?o.why[right]:o.why[pick||right]}</div>`;
+ }
+ const mine=A(p).includes(i);
+ const [c,t]=o.ok?(mine?['qz-ok','Right, and you chose it']:['qz-no','Right answer, but you did not choose it']):(mine?['qz-no','Wrong, and you chose it']:['','Wrong answer']);
+ return `<div class="qz-why"><b class="${c}">${t}</b>${o.why}</div>`;
+}
+function body(p){
+ const off=S.done[p.id]?'disabled':'',a=A(p);
+ if(p.type==='drop')return `<label for="qz-${p.id}">${p.before}</label><select id="qz-${p.id}" data-p="${p.id}" ${off}><option value="">Select</option>${p.opts.map((o,i)=>`<option value="${i}" ${a[0]===i?'selected':''}>${o.t}</option>`).join('')}</select>`+
+  (S.done[p.id]?p.opts.map((o,i)=>`<p style="margin:14px 0 0">${o.t[0].toUpperCase()+o.t.slice(1)}</p>${why(p,o,i)}`).join(''):'');
+ if(p.type==='tf')return p.opts.map((o,i)=>`<div class="qz-tf" role="radiogroup" aria-labelledby="qz-${p.id}${i}t"><p id="qz-${p.id}${i}t">${o.t}</p>${['T','F'].map(v=>`<label><input type="radio" id="qz-${p.id}${i}${v}" name="qz-${p.id}${i}" data-p="${p.id}" data-i="${i}" value="${v}" ${a[i]===v?'checked':''} ${off}>${v==='T'?'True':'False'}</label>`).join('')}${why(p,o,i)}</div>`).join('');
+ const two=p.type==='two';
+ return p.opts.map((o,i)=>`<label class="qz-opt"><input type="${two?'checkbox':'radio'}" id="qz-${p.id}${i}" name="qz-${p.id}" data-p="${p.id}" value="${i}" ${a.includes(i)?'checked':''} ${off}><span>${o.t}</span></label>${why(p,o,i)}`).join('')+(two&&!S.done[p.id]?`<p class="qz-hint" id="qz-${p.id}-hint" role="status"></p>`:'');
+}
+function drawPart(p){
+ const done=S.done[p.id];
+ $('qz-part-'+p.id).innerHTML=`<fieldset><legend style="padding:0"><h2 id="qz-h-${p.id}" tabindex="-1">(${p.id}) ${p.q} <span class="qz-marks">${done?`${score(p)} out of ${plural(p.marks)}`:plural(p.marks)}</span></h2></legend>${body(p)}</fieldset>`+
+ (done?`<p class="qz-sum">${p.sum} <a href="#${p.link[0]}">Read about ${p.link[1].toLowerCase()}</a></p>`:S.mode==='each'?`<button type="button" class="quiet qz-check" id="qz-check-${p.id}" data-check="${p.id}">Check part (${p.id})</button>`:'');
+ hint(p);
+}
+function hint(p){
+ if(p.type==='two'&&!S.done[p.id]){
+  const n=count(p),h=$(`qz-${p.id}-hint`);
+  h.textContent=n===2?'You have chosen two. Untick one to change your answer.':n===1?'Choose one more.':'';
+  $('qz-part-'+p.id).querySelectorAll('input').forEach(e=>e.disabled=n===2&&!e.checked);
+ }
+ const c=$('qz-check-'+p.id);if(c)c.disabled=count(p)<need(p);
+}
+function result(){
+ const all=Q.every(p=>S.done[p.id]),r=$('qz-res');
+ r.hidden=!all;$('qz-mark').hidden=all;
+ if(!all)return;
+ const n=Q.reduce((t,p)=>t+score(p),0),missed=Q.filter(p=>score(p)<p.marks);
+ if(S.best==null||n>S.best)S.best=n;
+ S.finished=true;save();
+ r.innerHTML=`<h2>You scored ${n} out of ${TOTAL}</h2><p>${missed.length?`That is ${Math.round(n/TOTAL*100)}%. You dropped marks in ${missed.length===1?'one part':missed.length+' parts'}. The reasons are under each answer below.`:'That is full marks. The reason for every answer is below.'}${S.best>n?` Your best so far is ${S.best}.`:''}</p>
+ <ul>${Q.map(p=>`<li><button type="button" class="quiet" data-go="${p.id}" aria-label="Go to part ${p.id}, ${score(p)} out of ${plural(p.marks)}">(${p.id}) <span class="${score(p)===p.marks?'qz-ok':'qz-no'}">${score(p)} of ${p.marks}</span></button></li>`).join('')}</ul>
+ <div class="qz-row">${missed.length?'<button type="button" id="qz-retry">Try the missed parts again</button>':''}<button type="button" class="quiet" data-restart>Start again</button></div>`;
+}
+function draw(){
+ $('qz-parts').innerHTML=Q.map(p=>`<div class="qz-part" id="qz-part-${p.id}"></div>`).join('');
+ Q.forEach(drawPart);
+ $('qz-mode-'+S.mode).checked=true;
+ $('qz-warn').textContent='';$('qz-mark').textContent='Mark my answers';warned=false;
+ result();
+}
+let warned=false;
+const go=e=>{e.scrollIntoView({block:'start'});e.focus({preventScroll:true})};
+function reset(){S.ans={};S.done={};S.finished=false;save();draw();go($('qz-h-a'))}
+const root=$('quiz');
+root.addEventListener('change',ev=>{
+ const e=ev.target;
+ if(e.name==='qz-mode'){S.mode=e.value;save();Q.forEach(drawPart);return}
+ const p=Q.find(p=>p.id===e.dataset.p);if(!p)return;
+ if(p.type==='tf'){const a=[...A(p)];a[+e.dataset.i]=e.value;S.ans[p.id]=a}
+ else if(p.type==='two')S.ans[p.id]=[...$('qz-part-'+p.id).querySelectorAll('input:checked')].map(x=>+x.value);
+ else S.ans[p.id]=e.value===''?[]:[+e.value];
+ save();hint(p);
+ if(warned){warned=false;$('qz-warn').textContent='';$('qz-mark').textContent='Mark my answers'}
+});
+root.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.check){
+  const p=Q.find(p=>p.id===b.dataset.check);S.done[p.id]=true;save();drawPart(p);result();
+  go(Q.every(x=>S.done[x.id])?$('qz-res'):$('qz-h-'+p.id));
+ }else if(b.dataset.go)go($('qz-h-'+b.dataset.go));
+ else if(b.id==='qz-mark'){
+  const gaps=Q.filter(p=>!S.done[p.id]&&count(p)<need(p));
+  if(gaps.length&&!warned){
+   warned=true;b.textContent='Mark anyway';
+   $('qz-warn').textContent=`Not finished yet: ${gaps.map(p=>`(${p.id})`).join(', ')}. Go back and answer, or mark anyway and score nothing for the gaps.`;return;
+  }
+  Q.forEach(p=>S.done[p.id]=true);save();draw();go($('qz-res'));
+ }else if(b.id==='qz-retry'){
+  const m=Q.filter(p=>score(p)<p.marks);m.forEach(p=>{delete S.done[p.id];delete S.ans[p.id]});
+  S.finished=false;save();draw();go($('qz-h-'+m[0].id));
+ }else if(b.id==='qz-reset'||'restart' in b.dataset)reset();
+});
+draw();
+}
+</script>

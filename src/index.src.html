@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AAT financial statements</title>
+<meta name="claude:search" content="A study website for AAT Level 4 Financial Accounting (FNAC). Pick any of the 16 accounting ratios to see its formula, which lines of the statements feed it, what better or worse looks like, a worked example and a place to try your own figures. White page with a bold green band, plus a formula sheet, a calculation drill, an exam-style quiz on why ratios change and a spot-the-mistake trainer. Also called ratio analysis revision guide.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#07130d);--surface:light-dark(#fff,#0e2017);--ink:light-dark(#0b0b10,#eef7f1);--muted:light-dark(#50555c,#a3b8ac);--line:light-dark(#d5dad7,#28402f);
+--accent:light-dark(#00a862,#1fc27e);--on-accent:#07130d;--mist:light-dark(#eafaf2,#10291c);--good:light-dark(#00703f,#4fdb9d);--bad:light-dark(#b3261e,#ff9d92);
+--display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.5vw,44px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+button,select,input{font:inherit;min-height:44px;border-radius:6px}
+button{background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:8px 16px;cursor:pointer}
+button.quiet{background:transparent;color:inherit;border-color:currentColor}
+select,input{background:var(--surface);color:var(--ink);border:1px solid var(--muted);padding:8px 10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+.view:not(#guide){padding-block:clamp(24px,3.5vw,52px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+.view[hidden]{display:none!important}
+#top{padding-block:12px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-bottom:1px solid var(--line)}
+#top b{font:700 18px var(--display);margin-right:auto}
+#top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+#top nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:3px solid transparent}
+#top nav a[aria-current]{border-color:var(--accent);font-weight:600}
+.g-intro{display:grid;gap:12px;padding-bottom:20px}
+.g-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;padding-top:0}
+.g-pick h3{font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.g-pick a{display:flex;gap:8px;align-items:center;min-height:38px;padding:4px 8px;margin-inline:-8px;text-decoration:none;border-radius:6px;line-height:1.25;font-size:15px}
+.g-pick a:hover{background:var(--mist)}.g-pick a[aria-current]{background:var(--ink);color:var(--bg)}
+.g-pick a i{margin-left:auto;font-style:normal;font-size:13px;color:var(--good)}.g-pick a[aria-current] i{color:inherit}
+#g-sel{display:none;width:100%}label[for=g-sel]{display:none}
+.g-stage{background:var(--accent);color:var(--on-accent);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start;scroll-margin-top:0}
+.g-stage :focus-visible{outline-color:var(--on-accent)}
+.g-stage .left{display:grid;gap:18px}
+.g-aka{font-size:15px}#g-h:focus{outline:0}
+.view:not(#guide)>h1{margin-bottom:12px}
+.frac{display:inline-grid;font-size:18px;font-weight:500;line-height:1.35}
+.frac>span{padding:6px 0}.frac>span+span{border-top:2px solid currentColor}
+.eq{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.chip{display:inline-block;border-radius:4px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.chip.t{background:#fff;color:#0b0b10}.chip.b{background:#0b0b10;color:#fff}
+.ans{font:700 clamp(52px,8vw,92px)/1 var(--display);font-variant-numeric:tabular-nums}
+.seg{display:flex}.seg button{border:1px solid var(--on-accent);background:transparent;color:var(--on-accent);border-radius:0}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg button[aria-pressed=true]{background:var(--on-accent);color:#fff}
+.paper{background:#fff;color:#0b0b10;padding:16px clamp(10px,2vw,22px);border-radius:6px}
+.paper table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
+.paper caption{text-align:left;font:500 16px var(--display);padding-bottom:4px}
+.paper table+table{margin-top:14px}
+.paper th{font-weight:400;text-align:left}.paper td,.paper thead th+th{text-align:right;width:76px}
+.paper td,.paper th{padding:3px 6px}.paper thead th{color:#50555c;font-size:13px}
+.paper .tot>*{border-top:1px solid #0b0b10;font-weight:600}
+.paper .t>*{background:#a9ecca;font-weight:600}.paper .b>*{background:#0b0b10;color:#fff;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:10px;color:#50555c}.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:#a9ecca}.key span+span::before{background:#0b0b10}
+.g-less{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.g-less>div{display:grid;gap:8px;align-content:start}
+.g-less .note{grid-column:1/-1;background:var(--mist);padding:20px;border-radius:6px}
+.move{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font:500 24px var(--display)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.g-try{background:var(--mist);display:grid;gap:18px}
+.g-try form{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.g-try label{display:grid;gap:4px;font-size:15px;flex:1 1 190px;max-width:290px}
+.g-try input{width:100%}
+#g-out{font:500 22px/1.35 var(--display);min-height:30px}
+.g-next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.g-sheet table{width:100%;border-collapse:collapse;margin-top:16px}
+.g-sheet th,.g-sheet td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.g-sheet thead th{border-color:var(--ink)}
+.g-sheet .grp th{font:500 18px var(--display);padding-top:22px;border-color:var(--ink)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:grid;gap:8px}
+@media(max-width:860px){.g-stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.g-pick{display:block;padding-block:0 20px}.g-pick>div{display:none}#g-sel{display:block}label[for=g-sel]{display:block;margin-bottom:4px}.g-less{grid-template-columns:minmax(0,1fr)}
+.g-sheet thead{display:none}.g-sheet tr{display:block;padding-block:8px;border-bottom:1px solid var(--line)}.g-sheet th,.g-sheet td{display:block;border:0;padding:2px 0}.g-sheet .grp{border-color:var(--ink)}.g-sheet td:last-child::before{content:"Better when: "}}
+</style></head><body>
+<header id="top" class="band"><b>AAT financial statements</b><nav aria-label="Sections"><a href="#guide">Ratio guide</a><a href="#formulas">Formula sheet</a><!--NAV--></nav></header>
+<main>
+<section id="guide" class="view">
+<div class="band g-intro"><h1>The 16 ratios in FNAC</h1><p>Pick a ratio to see its formula, the lines it uses and whether the result got better or worse. Every example uses the same invented furniture company.</p></div>
+<div class="band g-pick" id="g-pick"><label for="g-sel">Choose a ratio</label><select id="g-sel"></select></div>
+<div class="band g-stage" id="g-stage"></div>
+<div class="band g-less" id="g-less"></div>
+<div class="band g-try"><h3>Try your own figures</h3><form id="g-form"></form><div id="g-out" role="status"></div></div>
+<div class="band g-next"><button class="quiet" id="g-prev"></button><button id="g-nextb"></button></div>
+<div class="band g-sheet" id="formulas"><h2>Formula sheet</h2><table><thead><tr><th>Ratio</th><th>Formula</th><th>Better when</th></tr></thead><tbody id="g-rows"></tbody></table></div>
+</section>
+<!--SECTIONS-->
+</main>
+<footer class="band"><p>Formulas follow section 6.1 of the FNAC unit in AAT's <a href="https://www.aat.org.uk/files/aat-level-4-diploma-for-professional-accounting-technicians-qualification-specification.pdf">Level 4 qualification specification</a>, version 3.2, December 2026. All use year-end balances and a 365-day year.</p><p>The company and its figures are invented. This is a personal study site, not an AAT publication.</p></footer>
+<script>{
+// Figures in £000. Index 0 = 20X2, 1 = 20X1.
+const F={rev:[4800,4200],cos:[3120,2604],gp:[1680,1596],dist:[480,462],adm:[624,567],op:[576,567],inc:[24,10],pbf:[600,577],int:[80,60],pbt:[520,517],tax:[104,103],pat:[416,414],
+nca:[3450,2700],inv:[520,372],rec:[640,460],cash:[140,368],ca:[1300,1200],ta:[4750,3900],sc:[1000,1000],re:[1700,1434],eq:[2700,2434],ncl:[1250,750],tp:[480,392],oth:[320,324],cl:[800,716],tel:[4750,3900]};
+const PL=[['rev','Revenue'],['cos','Cost of sales',1],['gp','Gross profit',0,1],['dist','Distribution costs',1],['adm','Administrative expenses',1],['op','Operating profit',0,1],['inc','Interest income'],['pbf','Profit before financing and income taxes',0,1],['int','Interest expense',1],['pbt','Profit before income taxes',0,1],['tax','Income tax expense',1],['pat','Profit',0,1]];
+const FP=[['nca','Non-current assets'],['inv','Inventories'],['rec','Trade receivables'],['cash','Cash and cash equivalents'],['ca','Total current assets',0,1],['ta','Total assets',0,1],['sc','Share capital'],['re','Retained earnings'],['eq','Total equity',0,1],['ncl','Non-current liabilities (bank loans)'],['tp','Trade payables'],['oth','Tax and other payables'],['cl','Total current liabilities',0,1],['tel','Total equity and liabilities',0,1]];
+const L=Object.fromEntries([...PL,...FP].map(r=>[r[0],r[1]]));L.ncl='Non-current liabilities';L.ca='Current assets';L.cl='Current liabilities';L.pat='Profit after tax';
+const G=['Profitability','Liquidity','Efficiency','Financial position'];
+// top / bot: signed terms. m: multiplier. dir: 1 higher is better, -1 lower is better.
+const R=[
+{id:'gpm',g:0,n:'Gross profit margin',top:['gp'],bot:['rev'],m:100,u:'%',dir:1,
+ what:'How many pence of each £1 of sales are left after paying for the goods themselves. At 35%, 35p is left and 65p went on cost of sales.',
+ better:'Higher is better. The business keeps more from each sale to cover its overheads.',
+ why:'It moves with selling prices, the price paid to suppliers, and the mix of products sold. Selling more units at the same price and unit cost raises gross profit but leaves the margin where it was.',
+ trap:'Do not explain a change with office rent or marketing. Those costs come after gross profit.',
+ say:'The margin is worse. It may be that supplier prices rose and the company did not pass the increase on to customers.'},
+{id:'opm',g:0,n:'Operating profit margin',top:['op'],bot:['rev'],m:100,u:'%',dir:1,
+ what:'How much of each £1 of sales is left after cost of sales, distribution costs and administrative expenses.',
+ better:'Higher is better. The whole operation turns sales into profit more effectively.',
+ why:'Anything that moves gross margin moves this too, and so does control of overheads. Compare it with gross margin: if gross margin falls further, overheads have been held back.',
+ trap:'Loan interest and tax come below operating profit, so they cannot explain a change.',
+ say:'The margin is worse, but by less than gross margin fell. Overheads took a smaller share of revenue and softened the drop.'},
+{id:'expense',g:0,n:'Expense as a percentage of revenue',short:'Expense / revenue %',top:['adm'],bot:['rev'],m:100,u:'%',dir:-1,
+ what:'What share of each £1 of sales one chosen cost uses up. This example uses administrative expenses, but any expense line works.',
+ better:'Lower is usually better. The cost is taking a smaller bite out of sales.',
+ why:'Fixed costs such as office rent shrink as a share when revenue grows. The share rises if a cost grows faster than sales.',
+ trap:'The cost can rise in pounds while the percentage improves. Here it rose by £57,000 and the ratio still got better.',
+ say:'The ratio is better. Administrative expenses rose, but revenue rose faster, perhaps because many of these costs are fixed.'},
+{id:'roce',g:0,n:'Return on capital employed',aka:'Often shortened to ROCE',top:['pbf'],bot:['eq','ncl'],m:100,u:'%',dir:1,
+ what:'How much profit the business earns for every £100 of long-term money invested in it, whether that money came from shareholders or lenders.',
+ better:'Higher is better. The long-term funding is working harder.',
+ why:'It improves when profit rises, or when the same profit is earned with less capital. A new loan or share issue adds to the bottom straight away, while the extra profit may take longer to arrive.',
+ trap:'It measures profit generated, not dividends paid. Avoid claiming that new assets must be the cause without evidence in the scenario.',
+ say:'The return is worse. Profit rose slightly, but capital employed grew much faster after £500,000 of extra long-term borrowing.',
+ note:'<h3>Which profit figure to use</h3><p>This site follows AAT’s FNAC specification: <b>profit before financing and income taxes</b>. Your slides use operating profit. The two differ whenever there is interest income. Here AAT’s basis gives 600 ÷ 3,950 = <b>15.2%</b>, while operating profit gives 576 ÷ 3,950 = <b>14.6%</b>.</p>'},
+{id:'roe',g:0,n:'Return on equity',aka:'Also called return on shareholders’ funds',top:['pat'],bot:['eq'],m:100,u:'%',dir:1,
+ what:'How much profit is left for the shareholders for every £100 of equity. Equity includes profits kept in the business as well as share capital.',
+ better:'Higher is better. The shareholders’ stake is earning more.',
+ why:'It moves with everything down to the tax line, including interest. Keeping profits in the business increases equity, so profit has to grow just to keep the ratio level.',
+ trap:'Use profit after tax and equity only. Loans belong in capital employed, not here.',
+ say:'The return is worse. Profit was almost flat while retained earnings increased equity, so each £1 of equity earned less.'},
+{id:'current',g:1,n:'Current ratio',top:['ca'],bot:['cl'],m:1,u:':1',dir:1,
+ what:'How many pounds of current assets there are for each £1 due to be paid within a year.',
+ better:'Higher is generally better, as short-term bills are easier to cover. A very high figure can mean too much cash or inventory is sitting idle.',
+ why:'Compare how fast each side moved. Taking out a long-term loan and holding the cash improves it. Buying equipment with cash makes it worse.',
+ trap:'Say “current assets” and “current liabilities” in full. Long-term loans have no place in this ratio.',
+ say:'The ratio is worse. Current liabilities grew proportionately more than current assets, partly because cash fell.'},
+{id:'quick',g:1,n:'Quick ratio',aka:'Also called the acid test ratio',top:['ca','-inv'],bot:['cl'],m:1,u:':1',dir:1,
+ what:'The same test as the current ratio without inventories, because goods must be sold and paid for before they become cash.',
+ better:'Higher is generally better. The company depends less on selling inventory to pay its bills.',
+ why:'Look at receivables, cash and current liabilities. Collecting from customers swaps receivables for cash, so on its own it changes nothing here.',
+ trap:'Never give inventory levels alone as the reason, because the ratio excludes them. Paying cash for inventory does lower it, as the cash has gone.',
+ say:'The ratio is worse. Cash fell sharply while current liabilities rose, so there is less cover without selling inventory.'},
+{id:'invturn',g:2,n:'Inventory turnover',top:['cos'],bot:['inv'],m:1,u:' times',dir:1,
+ what:'How many times in the year the company sells through its inventory and replaces it.',
+ better:'Higher is usually better. Goods sell faster and less cash is tied up. Too high can mean the company risks running out.',
+ why:'It falls when inventory builds up, for example from slowing demand or stocking up for a large order. It rises with stronger sales volumes or tighter ordering.',
+ trap:'Use cost of sales, not revenue. It is the inventory holding period turned upside down, so the two always tell the same story.',
+ say:'Turnover is worse. Inventory grew faster than cost of sales, which could mean slow-moving lines or stocking up for a future order.'},
+{id:'invdays',g:2,n:'Inventory holding period',aka:'Also called inventory days',top:['inv'],bot:['cos'],m:365,u:' days',dir:-1,
+ what:'The average number of days goods wait before they are sold.',
+ better:'Lower is usually better. Cash is released sooner and goods are less likely to become out of date. Too low can mean lost sales.',
+ why:'It lengthens when goods sell slowly or the company buys ahead. It shortens with just-in-time ordering or clearance sales.',
+ trap:'The year-end figure is a snapshot. A large delivery on the last day of the year makes the period look longer than it usually is.',
+ say:'The period is worse. Goods are held for longer, so more cash is tied up in inventory.'},
+{id:'recdays',g:2,n:'Trade receivables collection period',short:'Receivables collection period',aka:'Also called receivables days',top:['rec'],bot:['rev'],m:365,u:' days',dir:-1,
+ what:'The average number of days credit customers take to pay.',
+ better:'Lower is better for cash, and a figure near the agreed credit terms is healthy. Terms that are too strict can drive customers away.',
+ why:'It lengthens with weaker credit control, customers in difficulty, or longer terms offered to win sales.',
+ trap:'Pair receivables with revenue. Only payables and inventory use cost of sales.',
+ say:'The period is worse. Customers are taking longer to pay, perhaps because longer credit terms were offered to increase sales.'},
+{id:'paydays',g:2,n:'Trade payables payment period',short:'Payables payment period',aka:'Also called payables days',top:['tp'],bot:['cos'],m:365,u:' days',dir:1,
+ what:'The average number of days the company takes to pay its suppliers.',
+ better:'Longer is better for cash, as the company holds its money for longer. Paying beyond the agreed terms can damage supplier relationships and lose discounts.',
+ why:'It lengthens when better terms are negotiated or when the company is struggling to pay. It shortens when prompt payment discounts are taken.',
+ trap:'This one runs the opposite way to receivables. A longer period shortens the working capital cycle.',
+ say:'The period is slightly better for cash flow. Suppliers are being paid a little later, though the company should check it is within terms.'},
+{id:'wcc',g:2,n:'Working capital cycle',aka:'Also called the cash operating cycle',top:['inv','rec','tp'],bot:['cos','rev'],cyc:1,u:' days',dir:-1,
+ what:'The number of days between paying suppliers and collecting cash from customers. The company must fund this gap itself.',
+ better:'Shorter is better. Cash comes back sooner. A negative cycle means customers pay before suppliers are due.',
+ why:'Holding inventory for less time or collecting sooner shortens it. So does paying suppliers later.',
+ trap:'Make the reason match the verdict. Paying suppliers more slowly makes the cycle better, so it cannot explain a worse one.',
+ say:'The cycle is worse. Inventory is held for longer and customers pay later, and slower payment to suppliers only offset a little of this.'},
+{id:'atnet',g:2,n:'Asset turnover (net assets)',top:['rev'],bot:['ta','-cl'],m:1,u:' times',dir:1,
+ what:'How many pounds of sales each £1 of net assets produces. Here, net assets means total assets less current liabilities.',
+ better:'Higher is better. The company makes more sales from the same resources.',
+ why:'It rises when sales grow faster than the asset base. It dips after a large investment that has not yet produced extra sales.',
+ trap:'Take off current liabilities only. The result equals capital employed, so you can check it against equity plus non-current liabilities.',
+ say:'Turnover is slightly worse. Net assets grew faster than revenue, perhaps because new investment has not yet had its full effect.'},
+{id:'atnca',g:2,n:'Asset turnover (non-current assets)',top:['rev'],bot:['nca'],m:1,u:' times',dir:1,
+ what:'How many pounds of sales each £1 of non-current assets, such as buildings and machinery, produces.',
+ better:'Higher is better. Long-term assets are being used more fully.',
+ why:'New assets or an upward revaluation lower it. Older, heavily depreciated assets can make it look good without any real gain in efficiency.',
+ trap:'It measures sales, not profit. A company can have high asset turnover and still make a loss.',
+ say:'Turnover is worse. Non-current assets grew more quickly than revenue, possibly because assets were bought late in the year.'},
+{id:'cover',g:3,n:'Interest cover',top:['pbf'],bot:['int'],m:1,u:' times',dir:1,
+ what:'How many times over the company could pay its interest bill out of its profit.',
+ better:'Higher is better. Profit could fall further before interest became hard to pay, so lenders face less risk.',
+ why:'It falls when profits drop, borrowing rises or interest rates go up.',
+ trap:'Use the profit before interest is taken off. This is the same profit figure as return on capital employed.',
+ say:'Cover is worse, although still comfortable. Interest rose by a third after the new borrowing, while profit rose by only 4%.'},
+{id:'gearing',g:3,n:'Gearing',top:['ncl'],bot:['ncl','eq'],m:100,u:'%',dir:-1,
+ what:'The share of long-term funding that comes from debt instead of shareholders.',
+ better:'Lower means less financial risk, which is the usual test for “better”. Some borrowing is normal and can be cheaper than equity.',
+ why:'New loans raise it. Repaying loans, issuing shares or keeping more profit lowers it.',
+ trap:'Debt here means non-current liabilities only, so leave out trade payables. Compare in your answer: “riskier than last year”, not just “risky”.',
+ say:'Gearing is worse. New long-term loans outweighed the growth in equity, so the company is riskier than it was in 20X1.'}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=n=>n.toLocaleString('en-GB',{maximumFractionDigits:1}),key=t=>t.replace('-',''),sg=t=>t[0]=='-'?-1:1;
+const sum=(ts,v)=>ts.reduce((a,t)=>a+sg(t)*v[key(t)],0);
+const yr=y=>Object.fromEntries(Object.keys(F).map(k=>[k,F[k][y]]));
+const days=v=>[v.inv/v.cos*365,v.rec/v.rev*365,v.tp/v.cos*365];
+const calc=(r,v)=>{if(r.cyc){const d=days(v);return d[0]+d[1]-d[2]}return sum(r.top,v)/sum(r.bot,v)*r.m};
+const show=(r,x)=>x.toFixed(1)+(r.u==':1'?' : 1':r.u);
+const words=ts=>ts.map((t,i)=>(sg(t)<0?' − ':i?' + ':'')+(i?L[key(t)].toLowerCase():L[key(t)])).join('');
+const formula=r=>r.cyc?'Inventory holding period + receivables collection period − payables payment period':`${r.id=='expense'?'Chosen expense':r.top.length>1?'('+words(r.top)+')':words(r.top)} ÷ ${r.bot.length>1?'('+words(r.bot).toLowerCase()+')':words(r.bot).toLowerCase()}${r.m>1?' × '+r.m:''}`;
+const nums=(ts,v)=>ts.map((t,i)=>(sg(t)<0?' − ':i?' + ':'')+nf(v[key(t)])).join('');
+const verdict=(r,a,b)=>{const x=+a.toFixed(1),y=+b.toFixed(1);return x==y?['the same as','']:(x-y)*r.dir>0?['better than','good']:['worse than','bad']};
+let cur=0,y=0,inp=null,seen=[];
+try{seen=JSON.parse(localStorage.getItem('g-seen'))||[]}catch{}
+if(!Array.isArray(seen))seen=[];
+$('g-pick').insertAdjacentHTML('beforeend',G.map((g,i)=>`<div><h3>${g}</h3>${R.filter(r=>r.g==i).map(r=>`<a href="#${r.id}" data-r="${r.id}">${r.short||r.n}<i></i></a>`).join('')}</div>`).join(''));
+$('g-sel').innerHTML=G.map((g,i)=>`<optgroup label="${g}">${R.filter(r=>r.g==i).map(r=>`<option value="${r.id}">${r.n}</option>`).join('')}</optgroup>`).join('');
+$('g-rows').innerHTML=G.map((g,i)=>`<tr class="grp"><th colspan="3">${g}</th></tr>`+R.filter(r=>r.g==i).map(r=>`<tr><th scope="row"><a href="#${r.id}">${r.n}</a></th><td>${formula(r)}</td><td>${r.id=='paydays'?'Longer, for cash flow':r.u==' days'?'Shorter':r.dir>0?'Higher':'Lower'}</td></tr>`).join('')).join('');
+const table=(cap,rows,r)=>`<table><caption>${cap}</caption><thead><tr><th>£000</th><th>20X2</th><th>20X1</th></tr></thead><tbody>${rows.map(([k,l,neg,tot])=>{const t=r.top.some(q=>key(q)==k),b=r.bot.some(q=>key(q)==k);return`<tr class="${tot?'tot ':''}${t?'t':b?'b':''}"><th scope="row">${l}</th>${F[k].map(n=>`<td>${neg?`(${nf(n)})`:nf(n)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+function stage(){const r=R[cur],v=yr(y),d=r.cyc&&days(v),x=calc(r,v);
+$('g-stage').innerHTML=`<div class="left"><div><h2 id="g-h" tabindex="-1">${r.n}</h2>${r.aka?`<p class="g-aka">${r.aka}</p>`:''}</div>
+${r.cyc?`<p style="font-size:18px;font-weight:500">${formula(r)}</p>`:`<div class="eq"><div class="frac"><span>${r.id=='expense'?'Chosen expense (here, administrative expenses)':words(r.top)}</span><span>${words(r.bot)}</span></div>${r.m>1?`<span style="font-size:18px">× ${r.m}</span>`:''}</div>`}
+<div class="ans">${show(r,x)}</div>
+<div class="eq">${r.cyc?`<span class="chip t">${d[0].toFixed(1)} + ${d[1].toFixed(1)} − ${d[2].toFixed(1)}</span>`:`<span class="chip t">${nums(r.top,v)}</span> ÷ <span class="chip b">${r.bot.length>1?`(${nums(r.bot,v)})`:nums(r.bot,v)}</span>${r.m>1?` × ${r.m}`:''}`}</div>
+<div class="seg" role="group" aria-label="Year to work out">${['20X2','20X1'].map((t,i)=>`<button data-y="${i}" aria-pressed="${i==y}">${t}</button>`).join('')}</div></div>
+<div class="paper">${table('Statement of profit or loss',PL,r)}${table('Statement of financial position',FP,r)}<div class="key"><span>${r.cyc?'Balances':'Top of the formula'}</span><span>${r.cyc?'Yearly totals they are divided by':'Bottom of the formula'}</span></div></div>`;
+if(r.id=='gearing')$('g-stage').querySelector('.key').insertAdjacentHTML('beforeend','<div>Non-current liabilities are on the bottom too.</div>')}
+function lesson(){const r=R[cur],a=calc(r,yr(0)),b=calc(r,yr(1)),[w,c]=verdict(r,a,b);
+$('g-less').innerHTML=`<div><h3>What it tells you</h3><p>${r.what}</p></div><div><h3>Better or worse</h3><p>${r.better}</p></div><div><h3>What moves it</h3><p>${r.why}</p></div><div><h3>Watch out for</h3><p>${r.trap}</p></div>
+<div style="grid-column:1/-1"><h3>From 20X1 to 20X2</h3><div class="move"><span>${show(r,b)}</span>to<span>${show(r,a)}</span><span class="${c}">${w=='the same as'?'No change':c=='good'?'Better':'Worse'}</span></div><p>${r.say}</p></div>${r.note?`<div class="note">${r.note}</div>`:''}`}
+const parts=r=>r.cyc?[['d0','Inventory holding period (days)'],['d1','Receivables collection period (days)'],['d2','Payables payment period (days)']]:[...new Set([...r.top,...r.bot].map(key))].map(k=>[k,L[k]+' (£000)']);
+const start=r=>{const v=yr(0);if(r.cyc)days(v).forEach((d,i)=>v['d'+i]=+d.toFixed(1));return Object.fromEntries(parts(r).map(([k])=>[k,String(v[k])]))};
+function out(){const r=R[cur],o=$('g-out'),v={};for(const[k]of parts(r))v[k]=inp[k].trim()===''?NaN:+inp[k];
+const x=r.cyc?v.d0+v.d1-v.d2:sum(r.top,v)/sum(r.bot,v)*r.m;
+if(!isFinite(x)){o.textContent='Enter a number in every box. The bottom of the formula cannot be zero.';return}
+const b=calc(r,yr(1)),[w,c]=verdict(r,x,b);o.innerHTML=`${show(r,x)} is <span class="${c}">${w}</span> the 20X1 result of ${show(r,b)}`}
+function form(){const r=R[cur];$('g-form').innerHTML=parts(r).map(([k,l])=>`<label for="g-in-${k}">${l}<input id="g-in-${k}" data-k="${k}" type="number" step="any" inputmode="decimal" value="${esc(inp[k])}"></label>`).join('')+'<button type="button" class="quiet" id="g-reset">Reset</button>';out()}
+function ticks(){document.querySelectorAll('#g-pick a').forEach(a=>{const on=a.dataset.r==R[cur].id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');{const i=a.lastChild,s=seen.includes(a.dataset.r);i.textContent=s?'✓':'';s&&i.setAttribute('aria-label','opened')}});$('g-sel').value=R[cur].id}
+function pick(i,keep){cur=i;inp=keep||start(R[i]);if(!seen.includes(R[i].id)){seen.push(R[i].id);try{localStorage.setItem('g-seen',JSON.stringify(seen))}catch{}}
+stage();lesson();form();ticks();const p=R[i-1],n=R[i+1];$('g-prev').style.visibility=p?'':'hidden';$('g-prev').textContent=p?'Back: '+(p.short||p.n):'Back';$('g-nextb').textContent=n?'Next: '+(n.short||n.n):'See the formula sheet'}
+const go=i=>{location.hash=R[i].id};
+function route(ev){const h=location.hash.slice(1),ri=R.findIndex(r=>r.id==h),views=[...document.querySelectorAll('.view')];
+let v=views.find(s=>s.id==h)||$('guide');views.forEach(s=>s.hidden=s!=v);
+document.querySelectorAll('#top nav a').forEach(a=>{const t=a.hash.slice(1);(t==h||(t=='guide'&&v.id=='guide'&&h!='formulas'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+if(ri>=0&&ri!=cur)pick(ri);
+if(ri>=0&&ev){$('g-stage').scrollIntoView();$('g-h').focus({preventScroll:true})}else if(h=='formulas')$('formulas').scrollIntoView();else if(ev||ri<0)scrollTo(0,0)}
+$('g-sel').addEventListener('change',e=>go(R.findIndex(r=>r.id==e.target.value)));
+$('g-prev').addEventListener('click',()=>cur&&go(cur-1));
+$('g-nextb').addEventListener('click',()=>R[cur+1]?go(cur+1):location.hash='formulas');
+$('g-stage').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){y=+b.dataset.y;stage();$('g-stage').querySelector(`[data-y="${y}"]`).focus()}});
+$('g-form').addEventListener('submit',e=>e.preventDefault());
+$('g-form').addEventListener('input',e=>{inp[e.target.dataset.k]=e.target.value;out()});
+$('g-form').addEventListener('click',e=>{if(e.target.id=='g-reset'){inp=start(R[cur]);form()}});
+addEventListener('hashchange',route);
+const boot=d=>{const s=d&&d.guide,i=s?R.findIndex(r=>r.id==s.id):-1;y=s&&s.y==1?1:0;const h=R.findIndex(r=>r.id==location.hash.slice(1)),c=h>=0?h:i>=0?i:0;pick(c,i==c&&s.inp?s.inp:null);route()};
+addEventListener('load',()=>{const h=location.hash.slice(1);if(h!='formulas'&&!R.some(r=>r.id==h))scrollTo(0,0)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({guide:{id:R[cur].id,y,inp}}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}</script>
+</body></html>

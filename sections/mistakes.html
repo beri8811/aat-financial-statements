@@ -1,0 +1,197 @@
+<style>
+#mistakes{--smbg:var(--bg,light-dark(#fff,#120d0b));--smin:var(--ink,light-dark(#111,#f6efec));--smmu:var(--muted,light-dark(#595552,#b5aaa5));--smli:var(--line,light-dark(#cfcac6,#4a3f3a));--smac:var(--accent,light-dark(#0b6b3a,#6fd39b));--smok:var(--good,light-dark(#0b6b3a,#6fd39b));--smno:var(--bad,light-dark(#b3200a,#ff9a80));
+ background:var(--smbg);color:var(--smin);padding:clamp(28px,4vw,64px) max(5vw,16px);font:inherit;line-height:1.55}
+#mistakes *{box-sizing:border-box;min-width:0}
+#mistakes .sm-wrap{max-width:1080px;margin:auto}
+#mistakes h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}
+#mistakes h1,#mistakes h3{font-family:var(--display,inherit);font-weight:500}
+#mistakes h3{font-size:22px;line-height:1.25;margin:0 0 4px}
+#mistakes p{margin:0 0 12px;max-width:66ch}
+#mistakes button{font:inherit;color:inherit;background:transparent;border:1px solid var(--smli);border-radius:6px;min-height:44px;padding:9px 14px;cursor:pointer;text-align:start}
+#mistakes button:hover:not(:disabled){border-color:var(--smin)}
+#mistakes button:focus-visible{outline:3px solid var(--smac);outline-offset:2px}
+#mistakes button:disabled{cursor:default;opacity:1}
+#mistakes .sm-main{background:var(--smac);color:var(--on-accent,light-dark(#fff,#111));border-color:var(--smac)}
+#mistakes .sm-pick{display:grid;gap:8px;margin:20px 0 28px}
+#mistakes .sm-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 12px;align-items:center}
+#mistakes .sm-row span:first-child{font-weight:600}
+#mistakes .sm-nums{display:flex;flex-wrap:wrap;gap:6px}
+#mistakes .sm-nums button{width:44px;padding:0;text-align:center}
+#mistakes .sm-nums .sm-y{border:2px solid var(--smok);color:var(--smok);font-weight:700}
+#mistakes .sm-nums .sm-n{border:2px dashed var(--smno);color:var(--smno);font-weight:700}
+#mistakes .sm-nums [aria-current]{background:var(--smin);color:var(--smbg)}
+#mistakes .sm-ex{border-top:6px solid var(--smin);padding-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px}
+#mistakes table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+#mistakes th,#mistakes td{padding:7px 0 7px 8px;border-bottom:1px solid var(--smli);text-align:end;font-weight:400}
+#mistakes th:first-child{text-align:start;padding-left:0}
+#mistakes thead th{color:var(--smmu);font-size:14px}
+#mistakes .sm-note{color:var(--smmu);font-size:14px}
+#mistakes .sm-lines,#mistakes .sm-opts{display:grid;gap:8px;margin:12px 0}
+#mistakes .sm-lines button,#mistakes .sm-opts button{width:100%}
+#mistakes button.sm-good{border:2px solid var(--smok)}
+#mistakes button.sm-wrong{border:2px dashed var(--smno)}
+#mistakes .sm-tag{display:block;font-size:14px;font-weight:700}
+#mistakes .sm-good .sm-tag{color:var(--smok)}#mistakes .sm-wrong .sm-tag{color:var(--smno)}
+#mistakes .sm-why{border-top:1px solid var(--smli);margin-top:16px;padding-top:14px}
+#mistakes .sm-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#mistakes .sm-list{padding-left:20px}#mistakes .sm-list li{margin-bottom:8px}
+@media(max-width:760px){#mistakes .sm-wrap{display:grid;grid-template-columns:minmax(0,1fr)}#mistakes .sm-pick{order:1;border-top:1px solid var(--smli);padding-top:20px}#mistakes .sm-note{order:2}#mistakes .sm-ex{grid-template-columns:minmax(0,1fr)}#mistakes .sm-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mistakes" class="view" aria-labelledby="sm-h">
+<div class="sm-wrap">
+<h1 id="sm-h">Spot the mistake</h1>
+<p>Each exercise shows a student’s working or comment. Choose the first line that goes wrong, then choose the correction. Some answers have nothing wrong with them.</p>
+<div class="sm-pick" id="sm-pick"></div>
+<div id="sm-body"></div>
+<p class="sm-note" style="margin-top:28px">All companies and figures are invented for practice, in £000 unless shown otherwise. Formulas follow AAT’s Financial Accounting specification, version 3.2. Return on capital employed uses profit before financing and income taxes. No company here has interest income, so operating profit is the same figure.</p>
+</div>
+</section>
+<script>
+{
+const T=(h,...r)=>({h,r});
+/* bad: index of the wrong line, or -1 when the answer is sound. fix: first option is the right one; order is shuffled on screen. */
+const EX=[
+{id:'better-worse',g:'Better or worse',t:'Current ratio',slide:27,name:'Saying higher or lower instead of better or worse',
+ d:T(['','20X1','20X2'],['Cash','60','210'],['Other current assets','360','360'],['Current liabilities','300','300'],['Current ratio','1.4:1','1.9:1']),
+ l:['The current ratio has moved from 1.4:1 to 1.9:1.','This means that the ratio is higher.','The cause is a £150,000 rise in cash while current liabilities did not change.'],bad:1,
+ fix:['The ratio is better, because current liabilities are covered more times.','The ratio is much higher than it was in 20X1.','The ratio is worse, because more cash is always a bad sign.'],
+ w:'“Higher” only repeats the numbers. The question asks whether the ratio is better or worse, so use one of those words. It matters because higher is not always better: higher gearing or a longer working capital cycle is normally worse.'},
+{id:'no-reason',g:'Better or worse',t:'Gross profit margin',slide:27,name:'Restating the movement instead of giving a reason',
+ d:T(['','20X1','20X2'],['Gross profit margin','38.0%','33.7%'],['Change in supplier prices','','+7%'],['Change in selling prices','','None']),
+ l:['The gross profit margin is worse in 20X2.','This is because it has fallen from 38.0% to 33.7%.','The company keeps less gross profit from each £1 of revenue.'],bad:1,
+ fix:['This is because supplier prices rose by 7% and selling prices did not change.','This is because 33.7% is 4.3 percentage points below 38.0%.','This is because gross profit margin is a profitability ratio.'],
+ w:'A fall in the ratio cannot be the reason for the fall. A reason names something that happened in the business and changed the top or the bottom of the formula. Here cost of sales rose and revenue per unit did not.'},
+{id:'roce-assets',g:'Return on capital employed',t:'Return on capital employed (ROCE)',slide:28,name:'Assuming that a lower ROCE means new assets were bought',
+ d:T(['','20X1','20X2'],['Revenue','4,500','4,500'],['Gross profit','1,150','1,150'],['Operating expenses','610','760'],['Profit before financing and income taxes','540','390'],['Non-current assets','2,900','2,880'],['Capital employed','3,600','3,600'],['ROCE','15.0%','10.8%']),
+ l:['ROCE is worse, at 10.8% compared with 15.0%.','The company must have just bought new assets that are not producing results yet.','The company could improve ROCE by earning more profit from the same capital.'],bad:1,
+ fix:['Operating expenses rose, so the company earned less profit from the same capital employed.','Revenue fell, so the company used its assets less efficiently.','The company raised new long-term loans, so capital employed went up.'],
+ w:'Nothing here shows a purchase: non-current assets fell slightly and capital employed did not change. New assets can lower ROCE, if new finance pays for them before profit follows, but that needs evidence. Look at both parts of the ratio first: profit, then capital employed.'},
+{id:'roce-turnover',g:'Return on capital employed',t:'Return on capital employed (ROCE)',slide:28,name:'Confusing ROCE with asset turnover',
+ d:T(['','Company','Industry average'],['ROCE','14.0%','16.5%'],['Operating profit margin','7.0%','8.3%'],['Asset turnover (net assets)','2.0 times','2.0 times']),
+ l:['The company’s ROCE is worse than the industry average.','ROCE of 14.0% means that each £1 of capital employed generated 14p of revenue.','A lower operating profit margin than the industry average could explain this.'],bad:1,
+ fix:['Each £1 of capital employed generated 14p of profit before financing and income taxes.','Each £1 of revenue generated 14p of profit before financing and income taxes.','Each £1 of capital employed generated 14p of dividends.'],
+ w:'Revenue from each £1 of capital is asset turnover, which is £2.00 here. ROCE measures profit. The two are linked: operating profit margin × asset turnover (net assets) = ROCE, so 7.0% × 2.0 = 14.0%. (This link is exact here because there is no interest income.) That is why ROCE can fall even when the assets are used just as hard.'},
+{id:'roce-dividends',g:'Return on capital employed',t:'Return on capital employed (ROCE)',slide:28,name:'Explaining ROCE by dividends instead of profit',
+ d:T(['','20X1','20X2'],['Profit before financing and income taxes','360','480'],['Capital employed','4,000','4,000'],['Dividends paid','80','140'],['ROCE','9.0%','12.0%']),
+ l:['ROCE is better, at 12.0% compared with 9.0%.','The return went up because shareholders received a bigger dividend.','Capital employed includes finance from lenders as well as shareholders.'],bad:1,
+ fix:['The return went up because profit before financing and income taxes rose by £120,000 on the same capital employed.','The return went up because shareholders invested more capital.','The return went up because less profit was kept in the business.'],
+ w:'The “return” in ROCE is the profit that the business generates, before any of it goes to lenders, tax or shareholders. A dividend shares out profit that has already been earned. It is not the return that this ratio measures.'},
+{id:'roce-equity',g:'Return on capital employed',t:'Calculate ROCE',slide:28,name:'Leaving non-current liabilities out of capital employed',
+ d:T(['','£000'],['Profit before financing and income taxes','630'],['Total equity','2,800'],['Non-current liabilities','1,400'],['Current liabilities','500']),
+ l:['Profit to use = profit before financing and income taxes = 630','Capital employed = total equity = 2,800','ROCE = 630 ÷ 2,800 × 100 = 22.5%'],bad:1,
+ fix:['Capital employed = 2,800 + 1,400 = 4,200, so ROCE = 15.0%','Capital employed = 2,800 + 1,400 + 500 = 4,700, so ROCE = 13.4%','Capital employed = 2,800 − 1,400 = 1,400, so ROCE = 45.0%'],
+ w:'Capital employed is all the long-term finance: total equity plus non-current liabilities. It equals total assets less current liabilities. Using equity alone mixes a profit earned for every provider of finance with the capital of only one of them.'},
+{id:'current-total',g:'Current ratio',t:'Calculate the current ratio',slide:29,name:'Using total assets and total liabilities',
+ d:T(['','£000'],['Non-current assets','1,800'],['Current assets','600'],['Total assets','2,400'],['Current liabilities','400'],['Non-current liabilities','1,100'],['Total liabilities','1,500']),
+ l:['Current ratio = assets ÷ liabilities','= 2,400 ÷ 1,500','= 1.6:1'],bad:0,
+ fix:['Current ratio = current assets ÷ current liabilities = 600 ÷ 400 = 1.5:1','Current ratio = current assets ÷ total liabilities = 600 ÷ 1,500 = 0.4:1','Current ratio = total assets ÷ current liabilities = 2,400 ÷ 400 = 6.0:1'],
+ w:'The word “current” belongs in both halves. The ratio asks whether assets that turn into cash soon can cover debts due soon. A factory in non-current assets cannot pay next month’s suppliers. Write “current assets” and “current liabilities” in full in comments too.'},
+{id:'current-ncl',g:'Current ratio',t:'Calculate the current ratio',slide:29,name:'Adding non-current liabilities to the current ratio',
+ d:T(['','£000'],['Current assets','720'],['Current liabilities','480'],['Non-current liabilities (bank loan)','960']),
+ l:['Current assets = 720','Liabilities = 480 + 960 = 1,440','Current ratio = 720 ÷ 1,440 = 0.5:1'],bad:1,
+ fix:['Use current liabilities only: 720 ÷ 480 = 1.5:1','Use the bank loan only: 720 ÷ 960 = 0.8:1','Turn the ratio over: 1,440 ÷ 720 = 2.0:1'],
+ w:'Only amounts due within 12 months count. A long-term loan belongs in the gearing ratio. Including it here makes a company that can cover its short-term debts look as if it cannot.'},
+{id:'current-loan',g:'Current ratio',t:'Current ratio',slide:29,name:'Explaining the current ratio with long-term loans or gearing',
+ d:T(['','20X1','20X2'],['Current assets','540','546'],['Current liabilities','300','420'],['Bank loan due in 10 years','500','900'],['Current ratio','1.8:1','1.3:1']),
+ l:['The current ratio is worse, at 1.3:1 compared with 1.8:1.','This is because the company increased its long-term bank loan.','The company has less cover for the debts it must pay within a year.'],bad:1,
+ fix:['This is because current liabilities rose by £120,000 while current assets hardly changed.','This is because gearing rose, so lenders see more risk.','This is because current assets fell sharply.'],
+ w:'A loan due in 10 years is not in this formula, so it cannot be the direct cause. Any cash it brought in would raise current assets. Explain a current ratio only with current items, such as receivables, cash, payables or an overdraft.'},
+{id:'acid-calc',g:'Acid test ratio',t:'Calculate the acid test (quick) ratio',slide:30,name:'Forgetting to remove inventories',
+ d:T(['','£000'],['Inventories','290'],['Trade receivables','310'],['Cash','80'],['Total current assets','680'],['Current liabilities','300']),
+ l:['Acid test ratio = current assets ÷ current liabilities','= 680 ÷ 300','= 2.3:1'],bad:0,
+ fix:['Take inventories out first: (680 − 290) ÷ 300 = 1.3:1','Take receivables out first: (680 − 310) ÷ 300 = 1.2:1','Use cash only: 80 ÷ 300 = 0.3:1'],
+ w:'The working shown is the current ratio. The acid test leaves out inventories because they usually take longest to turn into cash: they must be sold, and then the customer must pay.'},
+{id:'acid-current-assets',g:'Acid test ratio',t:'Acid test ratio',slide:30,name:'Saying “current assets” when the ratio excludes inventories',
+ d:T(['','20X1','20X2'],['Inventories','250','250'],['Trade receivables','180','260'],['Cash','60','70'],['Current liabilities','300','300'],['Acid test ratio','0.8:1','1.1:1']),
+ l:['The acid test ratio is better, at 1.1:1 compared with 0.8:1.','It improved because of an increase in current assets.','Current liabilities did not change, so they are not a cause.'],bad:1,
+ fix:['It improved because trade receivables and cash both increased.','It improved because inventories increased.','It improved because total assets increased.'],
+ w:'“Current assets” includes inventories, and a rise in inventories alone would not improve this ratio. Name the items that count: trade and other receivables, or cash and cash equivalents.'},
+{id:'acid-inventory',g:'Acid test ratio',t:'Acid test ratio',slide:30,name:'Blaming inventory levels for the acid test',
+ d:T(['','20X1','20X2'],['Inventories','310','420'],['Trade receivables','240','240'],['Cash','120','30'],['Current liabilities','300','300'],['Acid test ratio','1.2:1','0.9:1']),
+ l:['The acid test ratio is worse, at 0.9:1 compared with 1.2:1.','This ratio leaves inventories out of current assets.','The ratio fell because the company is holding too many inventories.'],bad:2,
+ fix:['The ratio fell because cash dropped by £90,000.','The ratio fell because the company is holding too few inventories.','The ratio fell because trade receivables dropped.'],
+ w:'The second line is right, and the third contradicts it. The level of inventories is not in the formula. If the company spent cash on inventories, say that cash fell and that this was the use of it. The fall in cash is what moves the ratio.'},
+{id:'acid-liabilities',g:'Acid test ratio',t:'Acid test ratio',slide:30,name:'Overlooking current liabilities as a cause',
+ d:T(['','20X1','20X2'],['Trade receivables','280','280'],['Cash','70','70'],['Current liabilities','350','500'],['Acid test ratio','1.0:1','0.7:1']),
+ l:['The acid test ratio is worse, at 0.7:1 compared with 1.0:1.','Only a fall in trade receivables or cash can cause this.','The company is less able to pay its short-term debts from liquid assets.'],bad:1,
+ fix:['A rise in current liabilities can also cause this, and here they rose from 350 to 500.','A rise in non-current liabilities caused this.','A rise in inventories caused this.'],
+ w:'A ratio has two halves. Receivables and cash did not move, so the change came from the bottom. Check current liabilities every time: higher trade payables, a tax bill or an overdraft all lower the acid test.'},
+{id:'wcc-direction',g:'Working capital cycle',t:'Working capital cycle',slide:31,name:'Reading the cycle the wrong way round',
+ d:T(['Days','20X1','20X2'],['Inventory holding period','45','38'],['Receivables collection period','40','41'],['Payables payment period','35','39'],['Working capital cycle','50','40']),
+ l:['The working capital cycle has moved from 50 days to 40 days.','This is worse, because the figure has fallen.','The biggest change is that inventories are held for 7 fewer days.'],bad:1,
+ fix:['This is better, because cash is tied up for 10 fewer days.','This is worse, because the company is selling less.','This is neither better nor worse, because the cycle is only a number of days.'],
+ w:'The cycle counts the days between paying suppliers and receiving cash from customers. Fewer days normally means that cash comes back sooner, so shorter is better. Picture the cash rather than the number.'},
+{id:'wcc-opposite',g:'Working capital cycle',t:'Working capital cycle',slide:31,name:'Giving a reason that supports the opposite conclusion',
+ d:T(['Days','20X1','20X2'],['Inventory holding period','50','52'],['Receivables collection period','42','45'],['Payables payment period','44','36'],['Working capital cycle','48','61']),
+ l:['The cycle is worse, at 61 days compared with 48 days.','One reason is that suppliers are being paid more slowly.','Cash is tied up for 13 days longer than in 20X1.'],bad:1,
+ fix:['One reason is that suppliers are being paid more quickly, after 36 days rather than 44.','One reason is that customers are paying more quickly.','One reason is that inventories are being sold more quickly.'],
+ w:'Payables days are subtracted. Paying suppliers more slowly shortens the cycle and would make it better, which contradicts the first line. Test each reason: does it make the cycle longer or shorter, and does that match your conclusion?'},
+{id:'wcc-sound',g:'Working capital cycle',t:'Working capital cycle',slide:31,name:'A sound answer: conclusion and reason agree',
+ d:T(['Days','20X1','20X2'],['Inventory holding period','44','44'],['Receivables collection period','50','38'],['Payables payment period','30','30'],['Working capital cycle','64','52']),
+ l:['The cycle is better, at 52 days compared with 64 days.','Customers are paying sooner, after 38 days rather than 50.','Cash is tied up for 12 fewer days.'],bad:-1,
+ w:'It says better, compares both years, gives a reason that shortens the cycle, and says what this means for cash. All four parts point the same way.'},
+{id:'gearing-compare',g:'Gearing ratio',t:'Gearing ratio',slide:32,name:'Describing debt as high instead of higher',
+ d:T(['','20X1','20X2'],['Total debt','700','1,200'],['Total equity','1,300','1,200'],['Gearing','35.0%','50.0%']),
+ l:['Gearing is worse, at 50.0% compared with 35.0%.','This is because the company has high debt.','Lenders now provide half of the company’s long-term finance.'],bad:1,
+ fix:['This is because the company has higher debt than in 20X1: £1,200,000 compared with £700,000.','This is because the company has a very large amount of debt.','This is because the company has higher current liabilities than in 20X1.'],
+ w:'“High” describes one year and cannot explain a change between two. “Higher than in 20X1” does. The fall in equity from 1,300 to 1,200 also pushed gearing up, so you could mention that too.'},
+{id:'gearing-risk',g:'Gearing ratio',t:'Gearing ratio',slide:32,name:'Calling a company high risk instead of riskier',
+ d:T(['','Company','Industry average'],['Gearing','42.0%','30.0%']),
+ l:['The company’s gearing is worse than the industry average.','It relies more on debt, compared with equity, than the average company does.','This shows that it is a high-risk company.'],bad:2,
+ fix:['This suggests that it is riskier than the average company in the industry.','This shows that it will not be able to repay its loans.','This suggests that it is less risky, because lenders trust it.'],
+ w:'The ratio is being compared with a benchmark, so the conclusion must be a comparison. 42.0% is riskier than 30.0%, but it does not prove that the company is high risk in itself.'},
+{id:'gearing-sound',g:'Gearing ratio',t:'Gearing ratio',slide:32,name:'A sound answer: every point is a comparison',
+ d:T(['','20X1','20X2'],['Total debt','960','720'],['Total equity','1,040','1,080'],['Gearing','48.0%','40.0%']),
+ l:['Gearing is better, at 40.0% compared with 48.0%.','The company has lower debt than in 20X1, which could be because it repaid part of a loan.','It is less risky than it was in 20X1.'],bad:-1,
+ w:'Lower debt than last year and less risky than last year are both comparisons. “Could be” is right too, because the figures show that debt fell but not why.'}
+];
+const LINK={'Return on capital employed':'roce','Current ratio':'current','Acid test ratio':'quick','Working capital cycle':'wcc','Gearing ratio':'gearing'};
+const $=i=>document.getElementById(i),KEY='aat-mistakes-v1',GS=[...new Set(EX.map(e=>e.g))];
+let S={at:EX[0].id,done:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.done)S=o}catch(e){}
+if(!EX.some(e=>e.id===S.at)&&S.at!=='end')S.at=EX[0].id;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* done[id]={line,opt}: line chosen (-1 = nothing wrong), opt = index in fix */
+const ok=e=>{const d=S.done[e.id];return !!d&&d.line===e.bad&&(e.bad<0||d.opt===0)};
+const fin=e=>{const d=S.done[e.id];return !!d&&(e.bad<0||d.opt!=null)};
+const order=e=>{const n=EX.indexOf(e)%3;return[[1,0,2],[0,2,1],[2,1,0]][n]};
+const pick=()=>{$('sm-pick').innerHTML=GS.map(g=>`<div class="sm-row"><span>${g}</span><span class="sm-nums">${EX.map((e,i)=>e.g!==g?'':`<button type="button" data-go="${e.id}" class="${fin(e)?ok(e)?'sm-y':'sm-n':''}" ${S.at===e.id?'aria-current="true"':''} aria-label="Exercise ${i+1}${fin(e)?ok(e)?', correct':', to review':''}">${i+1}</button>`).join('')}</span></div>`).join('')};
+const table=d=>`<table><thead><tr>${d.h.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${d.r.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const mark=(k,t)=>`<span class="sm-tag">${t}</span>`;
+function show(focus){
+ pick();save();
+ if(S.at==='end')return end(focus);
+ const e=EX.find(x=>x.id===S.at),i=EX.indexOf(e),d=S.done[e.id],f=fin(e);
+ const line=(t,n)=>{let c='',m='';if(d){if(n===e.bad){c='sm-good';m=mark(1,d.line===n?'You found the mistake':'The mistake is here')}else if(n===d.line){c='sm-wrong';m=mark(0,'Your choice: this line is not where it goes wrong')}}
+  return`<button type="button" class="${c}" data-line="${n}" ${d?'disabled':''}>${m}${t}</button>`};
+ const none=(()=>{let c='',m='';if(d&&(d.line===-1||e.bad===-1)){c=e.bad===-1?'sm-good':'sm-wrong';m=mark(0,e.bad===-1?d.line===-1?'Correct':'This was the answer':'Your choice: there is a mistake')}
+  return`<button type="button" class="${c}" data-line="-1" ${d?'disabled':''}>${m}Nothing is wrong</button>`})();
+ let h=`<div class="sm-ex"><div><h3 id="sm-t" tabindex="-1">${i+1}. ${e.t}</h3>${table(e.d)}</div><div><h3>Which line goes wrong first?</h3><div class="sm-lines">${e.l.map(line).join('')}${none}</div><div aria-live="polite">`;
+ if(d&&e.bad>=0)h+=`<h3 id="sm-c" tabindex="-1">Which correction is right?</h3><div class="sm-opts">${order(e).map(n=>{let c='',m='';if(f){if(n===0){c='sm-good';m=mark(1,d.opt===0?'Correct':'The right correction')}else if(n===d.opt){c='sm-wrong';m=mark(0,'Your choice')}}return`<button type="button" class="${c}" data-opt="${n}" ${f?'disabled':''}>${m}${e.fix[n]}</button>`}).join('')}</div>`;
+ if(f)h+=`<div class="sm-why"><h3 id="sm-w" tabindex="-1">${e.name}</h3><p>${e.w}</p>${e.id==='no-reason'||e.id==='better-worse'?`<p><a href="#${e.id==='no-reason'?'gpm':'current'}">How this ratio works</a></p>`:`<p><a href="#${LINK[e.g]}">How this ratio works</a></p>`}<div class="sm-foot"><button type="button" class="sm-main" data-next>${i<EX.length-1?'Next exercise':'See your results'}</button><button type="button" data-again>Try this one again</button></div></div>`;
+ $('sm-body').innerHTML=h+'</div></div></div>';
+ if(focus)$(focus)?.focus({preventScroll:focus!=='sm-t'});
+}
+function end(focus){
+ const y=EX.filter(ok),n=EX.filter(e=>fin(e)&&!ok(e)),u=EX.filter(e=>!fin(e));
+ $('sm-body').innerHTML=`<div class="sm-ex" style="grid-template-columns:minmax(0,1fr)"><div><h3 id="sm-t" tabindex="-1">${y.length} of ${EX.length} right</h3>
+ ${n.length?`<p>Look at these mistakes again:</p><ul class="sm-list">${n.map(e=>`<li>${e.name} (exercise ${EX.indexOf(e)+1})</li>`).join('')}</ul>`:u.length?'':'<p>You found and corrected every mistake.</p>'}
+ ${u.length?`<p>${u.length} ${u.length===1?'exercise is':'exercises are'} still to do.</p>`:''}
+ <div class="sm-foot">${n.length?'<button type="button" class="sm-main" data-retry>Retry the ones I missed</button>':''}${u.length?`<button type="button" data-go="${u[0].id}">Go to the next unanswered one</button>`:''}<button type="button" data-reset>Start all again</button></div></div></div>`;
+ if(focus)$(focus)?.focus();
+}
+$('mistakes').addEventListener('click',v=>{
+ const b=v.target.closest('button');if(!b||b.disabled)return;const D=b.dataset;
+ if('line' in D){S.done[S.at]={line:+D.line};return show(EX.find(e=>e.id===S.at).bad<0?'sm-w':'sm-c')}
+ if('opt' in D){S.done[S.at].opt=+D.opt;return show('sm-w')}
+ if('go' in D)S.at=D.go;
+ else if('next' in D){const i=EX.findIndex(e=>e.id===S.at);S.at=i<EX.length-1?EX[i+1].id:'end'}
+ else if('again' in D)delete S.done[S.at];
+ else if('retry' in D){const n=EX.filter(e=>fin(e)&&!ok(e));n.forEach(e=>delete S.done[e.id]);S.at=n[0].id}
+ else if('reset' in D)S={at:EX[0].id,done:{}};
+ else return;
+ show('sm-t');
+});
+show();
+}
+</script>

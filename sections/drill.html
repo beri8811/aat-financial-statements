@@ -1,0 +1,250 @@
+<style>
+#drill .dr-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+#drill .dr-top p{margin:6px 0 0;max-width:62ch;color:var(--muted)}
+#drill .dr-new{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+#drill label.dr-sel{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+#drill select{font:16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;max-width:100%}
+#drill .dr-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding:20px 0 28px;border-block:1px solid var(--line)}
+#drill table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#drill caption{text-align:left;font-family:var(--display);font-weight:500;font-size:17px;padding-bottom:8px}
+#drill .dr-acc td,#drill .dr-acc th{padding:4px 6px;font-size:15px;text-align:left;font-weight:400}
+#drill .dr-acc .dr-n{text-align:right;white-space:nowrap}
+#drill .dr-acc .dr-tot th,#drill .dr-acc .dr-tot td{font-weight:600}
+#drill .dr-acc .dr-tot .dr-n{border-top:1px solid var(--ink)}
+#drill .dr-acc .dr-head th{font-weight:600;padding-top:12px}
+#drill .dr-acc tr.dr-lit>*{background:var(--accent);color:var(--on-accent)}
+#drill h2{margin:32px 0 4px}
+#drill .dr-note{color:var(--muted);margin:0 0 14px;max-width:70ch;font-size:15px}
+#drill .dr-row{border-top:1px solid var(--line);padding:12px 0}
+#drill .dr-row:last-child{border-bottom:1px solid var(--line)}
+#drill .dr-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+#drill .dr-q label{font-weight:600}
+#drill .dr-in{display:flex;align-items:center;gap:8px}
+#drill .dr-in input{width:7.5em;min-height:44px;font:16px var(--body);text-align:right;padding:0 10px;border:1px solid var(--muted);border-radius:6px;background:var(--surface);color:var(--ink)}
+#drill .dr-in span{width:3.2em;color:var(--muted)}
+#drill .dr-hint summary{cursor:pointer;color:var(--muted);font-size:15px;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline}
+#drill .dr-hint p{margin:4px 0}
+#drill .dr-verdict{font-weight:600;margin:10px 0 6px}
+#drill .dr-good{color:var(--good)}#drill .dr-bad{color:var(--bad)}
+#drill .dr-work{background:var(--mist);border-radius:6px;padding:14px 16px;margin-top:8px}
+#drill .dr-work ol{margin:0;padding-left:1.3em}
+#drill .dr-work li{margin:4px 0}
+#drill .dr-work .dr-fine{margin:10px 0 0;font-size:15px}
+#drill .dr-work button{margin-top:10px}
+#drill .dr-cmp{max-width:760px}
+#drill .dr-cmp th,#drill .dr-cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+#drill .dr-pick{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+#drill .dr-pick legend{font-weight:600;padding:0 0 4px}
+#drill .dr-pick label,#drill .dr-st{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#drill .dr-st{align-items:flex-start;padding:10px 0}
+#drill input[type=radio],#drill input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
+#drill .dr-st input{margin-top:3px}
+#drill .dr-why{margin:0 0 6px 30px;font-size:15px}
+#drill .dr-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+#drill .dr-score{background:var(--accent);color:var(--on-accent);border-radius:6px;padding:20px 22px;margin:24px 0 0}
+#drill .dr-score strong{display:block;font:500 40px/1.05 var(--display)}
+#drill .dr-score p{margin:8px 0 0;max-width:70ch}
+#drill .dr-score a{color:inherit}
+#drill :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#drill .dr-score:focus{outline:none}
+@media(max-width:760px){#drill .dr-cols{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:480px){#drill .dr-q{grid-template-columns:minmax(0,1fr)}#drill .dr-cmp th,#drill .dr-cmp td{font-size:14px}}
+</style>
+<section id="drill" class="view">
+<div class="dr-top">
+<div><h1>Ratio calculation drill</h1>
+<p>Laid out like task 8 of the practice exam: four ratios from a set of accounts, then a comparison with the industry. 12 marks, with new figures every time.</p></div>
+<div class="dr-new">
+<label class="dr-sel" for="dr-mode">Which ratios<select id="dr-mode"><option value="exam">The practice exam's four</option><option value="mix">One of each type</option><option value="weak">Ones I get wrong most</option></select></label>
+<button type="button" class="quiet" id="dr-fresh">New figures</button></div>
+</div>
+<div id="dr-body"></div>
+</section>
+<script>
+{
+/*ENGINE*/
+const fmt=n=>n.toLocaleString('en-GB');
+const r1=v=>Math.round(v*10+1e-7)/10;
+const f1=v=>r1(v).toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+const rng=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// Line names as they appear in the accounts
+const NAME={rev:'Revenue',cos:'Cost of sales',gp:'Gross profit',dist:'Distribution costs',adm:'Administrative expenses',op:'Operating profit',ii:'Interest income',pbf:'Profit before financing and income taxes',ie:'Interest expense',pat:'Profit for the year',nca:'Non-current assets',inv:'Inventories',rec:'Trade receivables',ca:'Current assets',ta:'Total assets',eq:'Total equity',ncl:'Non-current liabilities',pay:'Trade payables',cl:'Current liabilities'};
+// higher: is a higher result better? null = not clear-cut, so never used in part (b)
+// steps: [text, value] pairs worked out before the division; wrong: [what went wrong, value]
+const pc=(a,b)=>a/b*100,dy=(a,b)=>a/b*365;
+const simple=(a,b,k)=>x=>({top:x[a],bot:x[b],use:[a,b],v:k(x[a],x[b])});
+const R={
+gpm:{n:'Gross profit margin',g:'p',u:'%',higher:true,f:'Gross profit ÷ revenue × 100',w:simple('gp','rev',pc),wrong:x=>[['You used operating profit instead of gross profit.',pc(x.op,x.rev)],['You divided by cost of sales, which gives mark-up. Margin divides by revenue.',pc(x.gp,x.cos)],['You used cost of sales instead of gross profit.',pc(x.cos,x.rev)]]},
+opm:{n:'Operating profit margin',g:'p',u:'%',higher:true,f:'Operating profit ÷ revenue × 100',w:simple('op','rev',pc),wrong:x=>[['You used profit before financing and income taxes, which includes interest income.',pc(x.pbf,x.rev)],['You used gross profit instead of operating profit.',pc(x.gp,x.rev)],['You used the final profit after tax instead of operating profit.',pc(x.pat,x.rev)]]},
+expense:{n:'Administrative expenses as a percentage of revenue',g:'p',u:'%',higher:false,f:'Administrative expenses ÷ revenue × 100',w:simple('adm','rev',pc),wrong:x=>[['You used distribution costs instead of administrative expenses.',pc(x.dist,x.rev)],['You added distribution costs. The question asks for administrative expenses only.',pc(x.adm+x.dist,x.rev)],['You divided by cost of sales instead of revenue.',pc(x.adm,x.cos)]]},
+roce:{n:'Return on capital employed',g:'p',u:'%',higher:true,f:'Profit before financing and income taxes ÷ capital employed × 100, where capital employed is total equity + non-current liabilities',
+ w:x=>({pre:['Capital employed = total equity + non-current liabilities',x.eq,'+',x.ncl,x.eq+x.ncl],top:x.pbf,bot:x.eq+x.ncl,use:['pbf','eq','ncl'],v:pc(x.pbf,x.eq+x.ncl)}),
+ wrong:x=>[['You used operating profit. AAT uses profit before financing and income taxes, which includes interest income.',pc(x.op,x.eq+x.ncl)],['You used the final profit after tax. Use profit before financing and income taxes.',pc(x.pat,x.eq+x.ncl)],['You left non-current liabilities out of capital employed.',pc(x.pbf,x.eq)],['You divided by total assets. Capital employed is total equity + non-current liabilities.',pc(x.pbf,x.ta)]]},
+roe:{n:'Return on equity',g:'p',u:'%',higher:true,f:'Profit after income taxes ÷ total equity × 100',w:simple('pat','eq',pc),wrong:x=>[['You used profit before tax. Return on equity uses profit after income taxes.',pc(x.pbt,x.eq)],['You used profit before financing and income taxes. Return on equity uses profit after income taxes.',pc(x.pbf,x.eq)],['You divided by share capital only. Total equity includes retained earnings.',pc(x.pat,x.sc)],['You divided by capital employed instead of total equity.',pc(x.pat,x.eq+x.ncl)]]},
+current:{n:'Current ratio',g:'l',u:': 1',higher:true,f:'Current assets ÷ current liabilities',w:simple('ca','cl',(a,b)=>a/b),wrong:x=>[['You left inventories out, which gives the quick ratio.',(x.ca-x.inv)/x.cl],['You used total liabilities. Use current liabilities only.',x.ca/(x.cl+x.ncl)],['You used total assets. Use current assets only.',x.ta/x.cl],['You used trade payables only. Current liabilities also include tax.',x.ca/x.pay],['You turned the ratio upside down.',x.cl/x.ca]]},
+quick:{n:"Quick ('acid test') ratio",g:'l',u:': 1',higher:true,f:'(Current assets − inventories) ÷ current liabilities',
+ w:x=>({pre:['Current assets − inventories',x.ca,'−',x.inv,x.ca-x.inv],top:x.ca-x.inv,bot:x.cl,use:['ca','inv','cl'],v:(x.ca-x.inv)/x.cl}),wrong:x=>[['You forgot to take off inventories, so you have the current ratio.',x.ca/x.cl],['You used trade receivables only. Cash counts too.',x.rec/x.cl],['You used trade payables only. Current liabilities also include tax.',(x.ca-x.inv)/x.pay]]},
+invturn:{n:'Inventory turnover',g:'e',u:'times',higher:true,f:'Cost of sales ÷ inventories',w:simple('cos','inv',(a,b)=>a/b),wrong:x=>[['You used revenue. Inventory ratios use cost of sales.',x.rev/x.inv],['You worked out the inventory holding period in days instead.',dy(x.inv,x.cos)],['You turned the ratio upside down.',x.inv/x.cos]]},
+invdays:{n:'Inventory holding period',g:'e',u:'days',higher:false,f:'Inventories ÷ cost of sales × 365',w:simple('inv','cos',dy),wrong:x=>[['You used revenue. Inventory ratios use cost of sales.',dy(x.inv,x.rev)],['You worked out inventory turnover instead.',x.cos/x.inv],['You multiplied by 100 instead of 365.',pc(x.inv,x.cos)]]},
+recdays:{n:'Trade receivables collection period',g:'e',u:'days',higher:false,f:'Trade receivables ÷ revenue × 365',w:simple('rec','rev',dy),wrong:x=>[['You used cost of sales. Receivables come from sales, so use revenue.',dy(x.rec,x.cos)],['You multiplied by 100 instead of 365.',pc(x.rec,x.rev)],['You used trade payables instead of trade receivables.',dy(x.pay,x.rev)]]},
+paydays:{n:'Trade payables payment period',g:'e',u:'days',higher:null,f:'Trade payables ÷ cost of sales × 365',w:simple('pay','cos',dy),wrong:x=>[['You used revenue. Payables come from purchases, so use cost of sales.',dy(x.pay,x.rev)],['You used total current liabilities. Use trade payables only.',dy(x.cl,x.cos)],['You multiplied by 100 instead of 365.',pc(x.pay,x.cos)]]},
+wcc:{n:'Working capital cycle',g:'e',u:'days',higher:false,f:'Inventory holding period + trade receivables collection period − trade payables payment period',
+ w:x=>{const a=dy(x.inv,x.cos),b=dy(x.rec,x.rev),c=dy(x.pay,x.cos);return{days:[a,b,c],use:['inv','cos','rec','rev','pay'],v:a+b-c}},
+ wrong:x=>{const a=dy(x.inv,x.cos),b=dy(x.rec,x.rev),c=dy(x.pay,x.cos);return[['You added payables days. They must be taken off.',a+b+c],['You left out payables days.',a+b],['You left out receivables days.',a-c],['You used revenue for every part. Inventories and payables use cost of sales.',dy(x.inv+x.rec-x.pay,x.rev)]]}},
+atnet:{n:'Asset turnover (net assets)',g:'e',u:'times',higher:true,f:'Revenue ÷ (total assets − current liabilities)',
+ w:x=>({pre:['Total assets − current liabilities',x.ta,'−',x.cl,x.ta-x.cl],top:x.rev,bot:x.ta-x.cl,use:['rev','ta','cl'],v:x.rev/(x.ta-x.cl)}),wrong:x=>[['You forgot to take current liabilities off total assets.',x.rev/x.ta],['You divided by non-current assets, which is the other version of asset turnover.',x.rev/x.nca],['You divided by total equity, so you took off non-current liabilities as well.',x.rev/x.eq]]},
+atnca:{n:'Asset turnover (non-current assets)',g:'e',u:'times',higher:true,f:'Revenue ÷ non-current assets',w:simple('rev','nca',(a,b)=>a/b),wrong:x=>[['You divided by total assets. Use non-current assets only.',x.rev/x.ta],['You divided by total assets less current liabilities, which is the other version of asset turnover.',x.rev/(x.ta-x.cl)]]},
+cover:{n:'Interest cover',g:'f',u:'times',higher:true,f:'Profit before financing and income taxes ÷ interest expense',w:simple('pbf','ie',(a,b)=>a/b),wrong:x=>[['You used operating profit. AAT uses profit before financing and income taxes, which includes interest income.',x.op/x.ie],['You used profit before income taxes, which already has interest taken off.',x.pbt/x.ie],['You used the final profit after tax. Use profit before financing and income taxes.',x.pat/x.ie]]},
+gearing:{n:'Gearing',g:'f',u:'%',higher:false,f:'Total debt ÷ (total debt + total equity) × 100, where total debt is non-current liabilities only',
+ w:x=>({pre:['Total debt + total equity',x.ncl,'+',x.eq,x.ncl+x.eq],top:x.ncl,bot:x.ncl+x.eq,use:['ncl','eq'],v:pc(x.ncl,x.ncl+x.eq)}),wrong:x=>[['You divided debt by equity alone. Divide by debt + equity.',pc(x.ncl,x.eq)],['You counted current liabilities as debt. Use non-current liabilities only.',pc(x.ncl+x.cl,x.ta)],['You worked out equity as a share of the total instead of debt.',pc(x.eq,x.ncl+x.eq)]]}
+};
+function accounts(rand){
+ const u=(a,b)=>a+rand()*(b-a),i=(a,b)=>Math.round(u(a,b));
+ for(;;){const x={};
+  x.rev=i(12000,90000);x.cos=Math.round(x.rev*u(.48,.7));x.gp=x.rev-x.cos;
+  x.dist=Math.round(x.rev*u(.05,.12));x.adm=Math.round(x.rev*u(.09,.18));x.op=x.gp-x.dist-x.adm;
+  x.ii=Math.round(x.op*u(.02,.07));x.pbf=x.op+x.ii;
+  x.nca=Math.round(x.rev*u(.5,1.6));x.inv=Math.round(x.cos*u(25,85)/365);x.rec=Math.round(x.rev*u(24,70)/365);x.cash=Math.round(x.rev*u(.01,.07));
+  x.ca=x.inv+x.rec+x.cash;x.ta=x.nca+x.ca;
+  x.pay=Math.round(x.cos*u(28,80)/365);
+  x.ncl=Math.round((x.ta-x.pay)*u(.15,.5));x.ie=Math.round(x.ncl*u(.04,.075));
+  x.pbt=x.pbf-x.ie;x.tax=Math.round(x.pbt*u(.18,.25));x.pat=x.pbt-x.tax;
+  x.cl=x.pay+x.tax;x.tl=x.cl+x.ncl;x.eq=x.ta-x.tl;
+  x.sc=Math.round(x.eq*u(.3,.7)/500)*500;x.re=x.eq-x.sc;
+  if(x.op<x.rev*.05||x.op>x.rev*.28||x.pbt<x.rev*.02||x.pbf/x.ie<1.5||x.pbf/x.ie>15||x.sc<=0||x.re<=0)continue;
+  if(x.ca/x.cl<.9||x.ca/x.cl>3.2)continue;
+  // Every known mistake must give a different answer to one decimal place, or the drill couldn't tell them apart
+  let ok=true;for(const k in R){const v=R[k].w(x).v;if(R[k].wrong(x).some(([,w])=>r1(w)===r1(v)))ok=false;
+   if(Math.abs((v*10)%1-.5)<.02)ok=false}
+  const d=R.wcc.w(x).days;if(r1(d.reduce((s,v,n)=>s+(n<2?1:-1)*r1(v),0))!==r1(R.wcc.w(x).v))ok=false;
+  if(ok)return x}
+}
+// Part (b)(ii): [statement, why, effects]. 1 raises, -1 lowers, 0 leaves alone. A ratio that isn't listed is unclear, so the statement is never used for it.
+const z=(s,o)=>{const e={};s.split(' ').forEach(k=>e[k]=0);return{...e,...o}};
+const WC='invturn invdays recdays wcc',MG='gpm opm expense';
+const EV=[
+['The company buys materials at lower prices than its competitors and sells at similar prices.','Lower cost of sales means more profit from the same revenue.',z('expense recdays atnca',{gpm:1,opm:1,roce:1,roe:1,cover:1})],
+["The company's suppliers charge more than the suppliers its competitors use. It has not passed this on to customers.",'Higher cost of sales means less profit from the same revenue.',z('expense recdays atnca',{gpm:-1,opm:-1,roce:-1,roe:-1,cover:-1})],
+['The company runs its head office with fewer administrative staff than its competitors.','Lower administrative expenses raise every profit figure below gross profit.',z('gpm atnca '+WC,{expense:-1,opm:1,roce:1,roe:1,cover:1})],
+['The company paid for a large consultancy project during the year and charged it to administrative expenses.','Higher administrative expenses reduce every profit figure below gross profit.',z('gpm atnca '+WC,{expense:1,opm:-1,roce:-1,roe:-1,cover:-1})],
+['The company rents a head office in an expensive city centre. Its competitors use cheaper sites.','Extra rent is an administrative expense, so it reduces every profit figure below gross profit.',z('gpm atnca '+WC,{expense:1,opm:-1,roce:-1,roe:-1,cover:-1})],
+['The company charges higher prices than its competitors but has similar costs.','Higher prices bring in more revenue and profit without raising costs.',z('invturn invdays recdays',{gpm:1,opm:1,expense:-1,roce:1,roe:1,cover:1,atnca:1,atnet:1})],
+['The company cut its selling prices to win customers. Its cost per item did not change.','Each sale brings in less revenue but costs the same, so the margin falls.',z('recdays',{gpm:-1,opm:-1})],
+['The company uses just-in-time deliveries. Most companies in the industry hold large inventories.','Less inventory is held, so it is used up and replaced faster.',z('gpm recdays atnca',{invdays:-1,invturn:1,wcc:-1})],
+['The company reviews its range often and stops stocking lines that sell slowly.','Without slow lines, inventory is sold faster on average.',z('recdays atnca',{invdays:-1,invturn:1,wcc:-1})],
+['The company is holding old product lines that have not sold.','Unsold lines raise inventories without adding to cost of sales.',z('recdays',{invdays:1,invturn:-1,wcc:1})],
+['The company received a very large delivery of inventory on credit just before the year end.','Inventories and trade payables both rise by the same amount. Profit, equity and long-term debt do not change.',z('recdays roce roe gearing cover atnca atnet '+MG,{invdays:1,invturn:-1,quick:-1})],
+['The company gives its customers 60 days to pay. Most companies in the industry give 30 days.','Customers take longer to pay, so trade receivables are higher for the same revenue.',z('invturn invdays atnca '+MG,{recdays:1,wcc:1})],
+['The company does not check the credit history of new customers, and many of them pay late.','Late payers keep trade receivables high.',z('invturn invdays gpm atnca',{recdays:1,wcc:1})],
+['The company has a credit control team that chases every overdue invoice.','Customers pay sooner, so trade receivables are lower for the same revenue.',z('invturn invdays gpm atnca',{recdays:-1,wcc:-1})],
+['The company collects most customer payments by direct debit on the due date.','Customers cannot pay late, so trade receivables are lower for the same revenue.',z('invturn invdays gpm atnca',{recdays:-1,wcc:-1})],
+['The company takes 60 days to pay its suppliers. Most companies in the industry take 30 days.','Paying later lengthens payables days, which are taken off in the working capital cycle.',z('invturn invdays recdays atnca '+MG,{wcc:-1})],
+['The company pays its suppliers as soon as it receives their invoices.','Paying sooner shortens payables days, which are taken off in the working capital cycle.',z('invturn invdays recdays atnca '+MG,{wcc:1})],
+['The company issued new shares for cash in the last week of the year and still held the cash at the year end.','Cash and equity both rise, but there has been no time to earn a profit from the money.',z('cover atnca '+WC+' '+MG,{gearing:-1,current:1,quick:1,roce:-1,roe:-1,atnet:-1})],
+['The company took out a ten-year bank loan on the last day of the year and still held the cash.','Cash and long-term debt both rise, but there has been no time to earn a profit from the money.',z('cover roe atnca '+WC+' '+MG,{gearing:1,current:1,quick:1,roce:-1,atnet:-1})],
+['The company used spare cash to repay part of its long-term loan on the last day of the year.','Cash and long-term debt both fall. Profit for the year does not change.',z('cover roe atnca '+WC+' '+MG,{gearing:-1,current:-1,quick:-1,roce:1,atnet:1})],
+['The company paid cash for new equipment on the last day of the year.','Cash is swapped for a non-current asset, so current assets fall but total assets do not change.',z('roce roe gearing cover atnet '+WC+' '+MG,{current:-1,quick:-1,atnca:-1})],
+['The company relies on long-term loans for much more of its finance than its competitors do.','More borrowing means more long-term debt and more interest to pay. The total capital employed is the same.',z('roce recdays invturn invdays atnca atnet '+MG,{gearing:1,cover:-1})],
+['The company pays a lower rate of interest on its loans than its competitors do.','A smaller interest expense is easier to cover and leaves more profit after tax.',z('roce atnca atnet '+WC+' '+MG,{cover:1,roe:1})],
+['The company used a new long-term loan to buy a production line on the last day of the year. It has not been used yet.','Non-current assets and long-term debt both rise, but the new line has not added any sales or profit.',z('current quick roe cover '+WC+' '+MG,{atnca:-1,atnet:-1,roce:-1,gearing:1})],
+['The company revalued its property upwards on the last day of the year. Its competitors have not revalued theirs.','Revaluing raises non-current assets and equity. Revenue and profit do not change.',z('current quick cover '+WC+' '+MG,{atnca:-1,atnet:-1,roce:-1,roe:-1,gearing:-1})],
+['The company runs its machines day and night, so it makes more sales from the same equipment.','More revenue is earned from the same non-current assets.',z('recdays',{atnca:1,atnet:1})],
+["The company's equipment is old and has a low carrying amount, but it still works as well as its competitors' newer equipment.",'The same revenue is divided by a smaller asset figure.',z('current quick recdays',{atnca:1,atnet:1})]
+];
+const shuffle=(a,rand)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function makeDrill(seed,mode,weak=[]){
+ const rand=rng(seed),x=accounts(rand),keys=Object.keys(R);let ks;
+ if(mode==='mix')ks=['p','l','e','f'].map(g=>shuffle(keys.filter(k=>R[k].g===g),rand)[0]);
+ else if(mode==='weak')ks=[...weak,...shuffle(keys.filter(k=>!weak.includes(k)),rand)].slice(0,4);
+ else ks=['roce','current','invdays','cover'];
+ const cmp=shuffle(ks.filter(k=>R[k].higher!==null),rand).slice(0,2);
+ // Part (b) is about a different company, so its figures can't give away part (a)
+ let y;do y=accounts(rand);while(cmp.some(k=>r1(R[k].w(y).v)===r1(R[k].w(x).v)));
+ const c=cmp.map(k=>{const co=r1(R[k].w(y).v);let ind,t=0;do ind=r1(co*(rand()<.5?.62+rand()*.24:1.16+rand()*.4));while(Math.abs(ind-co)<.2&&++t<50||ind===co);
+  return{k,co,ind,better:(co>ind)===R[k].higher}});
+ const q=c[1],dir=q.co>q.ind?1:-1,right=shuffle(EV.filter(e=>e[2][q.k]===dir),rand).slice(0,2),
+  other=shuffle(EV.filter(e=>q.k in e[2]&&e[2][q.k]!==dir),rand).slice(0,2);
+ return{x,ks,c,dir,st:shuffle([...right,...other],rand).map(e=>({t:e[0],why:e[1],eff:e[2][q.k],ok:right.includes(e)}))};
+}
+const parse=s=>{s=String(s).trim().replace(/[,\s£]/g,'').replace(/(%|days?|times|x|:1)$/i,'').replace(/^\((.+)\)$/,'-$1');return/^-?(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
+function markRatio(k,x,s){
+ const v=R[k].w(x).v,a=parse(s);
+ if(!String(s).trim())return{ok:false,msg:'No answer given.'};
+ if(isNaN(a))return{ok:false,msg:'That is not a number, so it cannot be marked.'};
+ if(Math.abs(a-r1(v))<1e-9)return{ok:true,msg:'Correct.'};
+ const dp=(String(s).match(/\.(\d+)/)?.[1]||'').length;
+ if(dp>1&&Math.abs(a-v)<.006||dp===0&&a===Math.round(v))return{ok:false,msg:'Your method looks right, but the answer must be to one decimal place.'};
+ if(R[k].u==='%'&&Math.abs(a*100-v)<.51)return{ok:false,msg:'You need to multiply by 100 to get a percentage.'};
+ const m=R[k].wrong(x).find(([,w])=>Math.abs(a-r1(w))<1e-9||Math.abs(a-w)<=.006);
+ if(!m&&dp===1&&Math.abs(a-v)<.16)return{ok:false,msg:'Very close. Check your rounding.'};
+ return{ok:false,msg:m?m[0]:'Not right. Compare your working with the steps below.'}}
+/*END*/
+const $=id=>document.getElementById(id),body=$('dr-body'),KEY='dr-state',HK='dr-history';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let S,D,H=load(HK,{scores:[],r:{}});
+if(!Array.isArray(H.scores)||!H.r)H={scores:[],r:{}};
+const weakest=()=>Object.keys(R).filter(k=>H.r[k]&&H.r[k][0]<H.r[k][1]).sort((a,b)=>H.r[a][0]/H.r[a][1]-H.r[b][0]/H.r[b][1]).slice(0,4);
+const row=(k,label,v,c='')=>`<tr${c||k?` class="${c}"`:''}${k?` data-k="${k}"`:''}><th scope="row">${label}</th><td class="dr-n">${v===''?'':v<0?`(${fmt(-v)})`:fmt(v)}</td></tr>`;
+const acc=(t,rows)=>`<table class="dr-acc"><caption>${t}</caption><thead><tr><th></th><th class="dr-n">£000</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+const unit=(k,v)=>`${f1(v)}${R[k].u==='%'?'%':' '+R[k].u}`;
+function working(k){
+ const w=R[k].w(D.x),x=D.x,L=[`<li>Formula: ${R[k].f}.</li>`],raw=v=>v.toLocaleString('en-GB',{minimumFractionDigits:4,maximumFractionDigits:4});
+ if(w.days){const[a,b,c]=w.days;
+  L.push(`<li>Inventory holding period: ${fmt(x.inv)} ÷ ${fmt(x.cos)} × 365 = ${f1(a)} days</li><li>Trade receivables collection period: ${fmt(x.rec)} ÷ ${fmt(x.rev)} × 365 = ${f1(b)} days</li><li>Trade payables payment period: ${fmt(x.pay)} ÷ ${fmt(x.cos)} × 365 = ${f1(c)} days</li><li>${f1(a)} + ${f1(b)} − ${f1(c)} = <b>${unit(k,w.v)}</b></li>`)}
+ else{L.push(`<li>From the accounts (£000): ${w.use.map(u=>`${NAME[u].toLowerCase()} ${fmt(x[u])}`).join(', ')}.</li>`);
+  if(w.pre)L.push(`<li>${w.pre[0]}: ${fmt(w.pre[1])} ${w.pre[2]} ${fmt(w.pre[3])} = ${fmt(w.pre[4])}</li>`);
+  const m=R[k].u==='%'?' × 100':R[k].u==='days'?' × 365':'';
+  L.push(`<li>${fmt(w.top)} ÷ ${fmt(w.bot)}${m} = ${raw(w.v)}</li><li>To one decimal place: <b>${unit(k,w.v)}</b></li>`)}
+ return`<div class="dr-work"><ol>${L.join('')}</ol><button type="button" class="quiet" data-show="${k}">Show these lines in the accounts</button> <a href="#${k}">Read about this ratio</a></div>`}
+function render(){
+ const x=D.x,m=S.marked,dis=m?' disabled':'',q=D.c[1],res=m?grade():null;
+ body.innerHTML=`<div class="dr-cols">${acc('Statement of financial position as at 31 December 20X1',[
+ row('','Assets','','dr-head'),row('nca','Non-current assets: property, plant and equipment',x.nca),
+ row('','Current assets','','dr-head'),row('inv','Inventories',x.inv),row('rec','Trade receivables',x.rec),row('','Cash and cash equivalents',x.cash),row('ca','Total current assets',x.ca,'dr-tot'),row('ta','Total assets',x.ta,'dr-tot'),
+ row('','Equity and liabilities','','dr-head'),row('','Ordinary share capital (£1 shares)',x.sc),row('','Retained earnings',x.re),row('eq','Total equity',x.eq,'dr-tot'),
+ row('ncl','Non-current liabilities: bank loans',x.ncl),
+ row('','Current liabilities','','dr-head'),row('pay','Trade payables',x.pay),row('','Tax liabilities',x.tax),row('cl','Total current liabilities',x.cl,'dr-tot'),row('','Total liabilities',x.tl,'dr-tot'),row('','Total equity and liabilities',x.ta,'dr-tot')])}
+ ${acc('Statement of profit or loss for the year ended 31 December 20X1',[
+ row('rev','Revenue',x.rev),row('cos','Cost of sales',-x.cos),row('gp','Gross profit',x.gp,'dr-tot'),row('dist','Distribution costs',-x.dist),row('adm','Administrative expenses',-x.adm),row('op','Operating profit',x.op,'dr-tot'),row('','Interest income',x.ii),row('pbf','Profit before financing and income taxes',x.pbf,'dr-tot'),row('ie','Interest expense',-x.ie),row('','Profit before income taxes',x.pbt,'dr-tot'),row('','Income tax expense',-x.tax),row('pat','Profit for the year',x.pat,'dr-tot')])}</div>
+ <h2>(a) Calculate the ratios to one decimal place</h2><p class="dr-note">8 marks, 2 for each ratio.</p>
+ <div>${D.ks.map((k,i)=>`<div class="dr-row"><div class="dr-q"><label for="dr-a${i}">${R[k].n}</label><div class="dr-in"><input id="dr-a${i}" inputmode="decimal" autocomplete="off"${dis}><span>${R[k].u}</span></div></div>
+ ${m?`<p class="dr-verdict ${res.a[i].ok?'dr-good':'dr-bad'}">${res.a[i].ok?'2 out of 2.':'0 out of 2.'} ${res.a[i].msg}</p>${working(k)}`:`<details class="dr-hint"><summary>Show formula</summary><p>${R[k].f}</p></details>`}</div>`).join('')}</div>
+ <h2>(b) Compare a company with its industry</h2><p class="dr-note">This is a different company from part (a). Assume it matches the industry average in every way that a statement does not mention.</p>
+ <table class="dr-cmp"><thead><tr><th>Ratio</th><th>Company</th><th>Industry average</th></tr></thead><tbody>${D.c.map(c=>`<tr><td>${R[c.k].n}</td><td>${unit(c.k,c.co)}</td><td>${unit(c.k,c.ind)}</td></tr>`).join('')}</tbody></table>
+ <h3>(i) Is each ratio better or worse than the industry average?</h3><p class="dr-note">2 marks</p>
+ ${D.c.map((c,i)=>`<div class="dr-row"><fieldset class="dr-pick"><legend>${R[c.k].n}</legend>${['Better','Worse'].map((t,j)=>`<label for="dr-b${i}${j}"><input type="radio" name="dr-b${i}" id="dr-b${i}${j}" value="${j}"${dis}>${t}</label>`).join('')}</fieldset>${m?`<p class="dr-verdict ${res.b[i]?'dr-good':'dr-bad'}">${res.b[i]?'1 out of 1. Correct.':S.b[i]==null?'0 out of 1. No answer given.':'0 out of 1. Not right.'}</p><div class="dr-work">It is ${c.better?'better':'worse'}. The company's figure is ${c.co>c.ind?'higher':'lower'}, and for this ratio a ${R[c.k].higher?'higher':'lower'} figure is better.</div>`:''}</div>`).join('')}
+ <h3>(ii) Which TWO statements could explain why the company's ${R[q.k].n.replace(/^./,c=>c.toLowerCase())} is ${D.dir>0?'higher':'lower'} than the industry average?</h3><p class="dr-note">2 marks. Choose two.</p>
+ ${D.st.map((s,i)=>`<div class="dr-row"><label class="dr-st" for="dr-c${i}"><input type="checkbox" id="dr-c${i}"${dis}><span>${s.t}</span></label>${m?`<p class="dr-why"><b class="${s.ok===!!S.c[i]?'dr-good':'dr-bad'}">${s.ok?(S.c[i]?'Correct choice.':'You missed this one.'):(S.c[i]?'Wrong choice.':'Rightly left out.')}</b> ${s.why} This ${s.eff>0?'raises':s.eff<0?'lowers':'does not change'} the ratio.</p>`:''}</div>`).join('')}
+ ${m?`<div class="dr-score" id="dr-score" tabindex="-1"><strong>${res.total} out of 12</strong><p>Part (a) ${res.pa} out of 8, part (b) ${res.pb} out of 4.${H.scores.length>1?` Your last ${Math.min(5,H.scores.length)} scores: ${H.scores.slice(-5).join(', ')}.`:''}</p>${res.a.some(r=>!r.ok)?`<p>Go over: ${D.ks.filter((k,i)=>!res.a[i].ok).map(k=>`<a href="#${k}">${R[k].n}</a>`).join(', ')}.</p>`:''}</div>
+ <div class="dr-act"><button type="button" id="dr-next">Start a new drill</button><button type="button" class="quiet" id="dr-again">Try these figures again</button></div>`
+ :`<div class="dr-act"><button type="button" id="dr-mark">Mark my answers</button><span id="dr-msg" role="status"></span></div>`}
+ <p class="dr-note" style="margin-top:20px">The accounts, companies and statements are made up for practice. Giving 2 or 0 for each ratio is this drill's own rule and may not match how AAT awards marks.</p>`;
+ S.a.forEach((v,i)=>{$('dr-a'+i).value=v});S.b.forEach((v,i)=>{if(v!=null)$(`dr-b${i}${v}`).checked=true});S.c.forEach((v,i)=>{$('dr-c'+i).checked=!!v});
+}
+function grade(){
+ const a=D.ks.map((k,i)=>markRatio(k,D.x,S.a[i])),b=D.c.map((c,i)=>S.b[i]!=null&&(S.b[i]===0)===c.better);
+ const pa=a.filter(r=>r.ok).length*2,pb=b.filter(Boolean).length+D.st.filter((s,i)=>s.ok&&S.c[i]).length;
+ return{a,b,pa,pb,total:pa+pb}}
+const blank=()=>({a:['','','',''],b:[null,null],c:[false,false,false,false],marked:false});
+function start(s){S=s;D=makeDrill(S.seed,S.mode,S.weak);$('dr-mode').value=S.mode;render();save(KEY,S)}
+function fresh(focus){start({seed:Math.floor(Math.random()*2**31),mode:$('dr-mode').value,weak:weakest(),...blank()});if(focus){$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}}
+$('dr-fresh').addEventListener('click',()=>fresh());
+$('dr-mode').addEventListener('change',()=>fresh());
+body.addEventListener('input',e=>{const id=e.target.id;let m;
+ if(m=id.match(/^dr-a(\d)$/))S.a[m[1]]=e.target.value;
+ else if(m=id.match(/^dr-b(\d)(\d)$/))S.b[m[1]]=+m[2];
+ else if(m=id.match(/^dr-c(\d)$/)){if(e.target.checked&&S.c.filter(Boolean).length>1){e.target.checked=false;$('dr-msg').textContent='Choose only two statements. Untick one to change your answer.';return}S.c[m[1]]=e.target.checked}
+ $('dr-msg').textContent='';save(KEY,S)});
+body.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='dr-mark'){
+  if(!S.a.some(v=>v.trim())&&S.b.every(v=>v==null)&&!S.c.some(Boolean)){$('dr-msg').textContent='Answer at least one question first.';return}
+  S.marked=true;const g=grade();
+  if(!S.retry){H.scores=[...H.scores,g.total].slice(-20);D.ks.forEach((k,i)=>{const r=H.r[k]||[0,0];H.r[k]=[r[0]+(g.a[i].ok?1:0),r[1]+1]});save(HK,H)}
+  save(KEY,S);render();$('dr-score').focus({preventScroll:true});$('dr-score').scrollIntoView({block:'center'})}
+ else if(t.id==='dr-next')fresh(true);
+ else if(t.id==='dr-again'){start({...S,...blank(),retry:true});$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}
+ else if(t.dataset.show){const use=R[t.dataset.show].w(D.x).use;body.querySelectorAll('[data-k]').forEach(r=>r.classList.toggle('dr-lit',use.includes(r.dataset.k)));body.querySelector('.dr-lit').scrollIntoView({block:'center'})}});
+const old=load(KEY,null);
+if(old&&Number.isInteger(old.seed)&&Array.isArray(old.a)&&Array.isArray(old.b)&&Array.isArray(old.c)&&Array.isArray(old.weak))start(old);else fresh();
+}
+</script>
