@@ -16,7 +16,7 @@
 #drill h2{margin:32px 0 4px}
 #drill .dr-note{color:var(--muted);margin:0 0 14px;max-width:70ch;font-size:15px}
 #drill .dr-row{border-top:1px solid var(--line);padding:12px 0}
-#drill .dr-row:last-child{border-bottom:1px solid var(--line)}
+#drill .dr-row:last-of-type{border-bottom:1px solid var(--line)}
 #drill .dr-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
 #drill .dr-q label{font-weight:600}
 #drill .dr-in{display:flex;align-items:center;gap:8px}
@@ -47,15 +47,19 @@
 #drill .dr-score a{color:inherit}
 #drill :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #drill .dr-score:focus{outline:none}
+#drill .dr-type{margin:28px 0 8px;font-size:20px}
+#drill .dr-dock{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--accent);z-index:1}
+#drill .dr-dock summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--good)}
+#drill .dr-dock[open] .dr-cols{max-height:42vh;overflow:auto;border:0;padding:0 0 12px}
 @media(max-width:760px){#drill .dr-cols{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(max-width:480px){#drill .dr-q{grid-template-columns:minmax(0,1fr)}#drill .dr-cmp th,#drill .dr-cmp td{font-size:14px}}
 </style>
 <section id="drill" class="view">
 <div class="dr-top">
 <div><h1>Ratio calculation drill</h1>
-<p>Laid out like task 8 of the practice exam: four ratios from a set of accounts, then a comparison with the industry. 12 marks, with new figures every time.</p></div>
+<p>Laid out like task 8 of the practice exam: work out ratios from a set of accounts, then compare a company with its industry. Practise all 16 ratios or choose fewer, with new figures every time.</p></div>
 <div class="dr-new">
-<label class="dr-sel" for="dr-mode">Which ratios<select id="dr-mode"><option value="exam">The practice exam's four</option><option value="mix">One of each type</option><option value="weak">Ones I get wrong most</option></select></label>
+<label class="dr-sel" for="dr-mode">Which ratios<select id="dr-mode"><option value="all">All 16 ratios</option><option value="exam">The practice exam's four</option><option value="mix">One of each type</option><option value="weak">Ones I get wrong most</option><optgroup label="One type" id="dr-types"></optgroup><optgroup label="A single ratio" id="dr-ones"></optgroup></select></label>
 <button type="button" class="quiet" id="dr-fresh">New figures</button></div>
 </div>
 <div id="dr-body"></div>
@@ -98,6 +102,7 @@ cover:{n:'Interest cover',g:'f',u:'times',higher:true,f:'Profit before financing
 gearing:{n:'Gearing',g:'f',u:'%',higher:false,f:'Total debt ÷ (total debt + total equity) × 100, where total debt is non-current liabilities only',
  w:x=>({pre:['Total debt + total equity',x.ncl,'+',x.eq,x.ncl+x.eq],top:x.ncl,bot:x.ncl+x.eq,use:['ncl','eq'],v:pc(x.ncl,x.ncl+x.eq)}),wrong:x=>[['You divided debt by equity alone. Divide by debt + equity.',pc(x.ncl,x.eq)],['You counted current liabilities as debt. Use non-current liabilities only.',pc(x.ncl+x.cl,x.ta)],['You worked out equity as a share of the total instead of debt.',pc(x.eq,x.ncl+x.eq)]]}
 };
+const TYPE={p:'Profitability',l:'Liquidity',e:'Efficiency',f:'Financial position'};
 function accounts(rand){
  const u=(a,b)=>a+rand()*(b-a),i=(a,b)=>Math.round(u(a,b));
  for(;;){const x={};
@@ -156,8 +161,13 @@ function makeDrill(seed,mode,weak=[]){
  const rand=rng(seed),x=accounts(rand),keys=Object.keys(R);let ks;
  if(mode==='mix')ks=['p','l','e','f'].map(g=>shuffle(keys.filter(k=>R[k].g===g),rand)[0]);
  else if(mode==='weak')ks=[...weak,...shuffle(keys.filter(k=>!weak.includes(k)),rand)].slice(0,4);
- else ks=['roce','current','invdays','cover'];
+ else if(mode==='exam')ks=['roce','current','invdays','cover'];
+ else if(mode.startsWith('type-'))ks=keys.filter(k=>R[k].g===mode.slice(5));
+ else if(mode.startsWith('one-'))ks=[mode.slice(4)];
+ else ks=keys;
  const cmp=shuffle(ks.filter(k=>R[k].higher!==null),rand).slice(0,2);
+ // With fewer than two to compare, add others in front so that the chosen ratio still gets the (ii) question
+ while(cmp.length<2)cmp.unshift(shuffle(keys.filter(k=>R[k].higher!==null&&!cmp.includes(k)),rand)[0]);
  // Part (b) is about a different company, so its figures can't give away part (a)
  let y;do y=accounts(rand);while(cmp.some(k=>r1(R[k].w(y).v)===r1(R[k].w(x).v)));
  const c=cmp.map(k=>{const co=r1(R[k].w(y).v);let ind,t=0;do ind=r1(co*(rand()<.5?.62+rand()*.24:1.16+rand()*.4));while(Math.abs(ind-co)<.2&&++t<50||ind===co);
@@ -198,24 +208,26 @@ function working(k){
  return`<div class="dr-work"><ol>${L.join('')}</ol><button type="button" class="quiet" data-show="${k}">Show these lines in the accounts</button> <a href="#${k}">Read about this ratio</a></div>`}
 function render(){
  const x=D.x,m=S.marked,dis=m?' disabled':'',q=D.c[1],res=m?grade():null;
- body.innerHTML=`<div class="dr-cols">${acc('Statement of financial position as at 31 December 20X1',[
+ const tables=`${acc('Statement of financial position as at 31 December 20X1',[
  row('','Assets','','dr-head'),row('nca','Non-current assets: property, plant and equipment',x.nca),
  row('','Current assets','','dr-head'),row('inv','Inventories',x.inv),row('rec','Trade receivables',x.rec),row('','Cash and cash equivalents',x.cash),row('ca','Total current assets',x.ca,'dr-tot'),row('ta','Total assets',x.ta,'dr-tot'),
  row('','Equity and liabilities','','dr-head'),row('','Ordinary share capital (£1 shares)',x.sc),row('','Retained earnings',x.re),row('eq','Total equity',x.eq,'dr-tot'),
  row('ncl','Non-current liabilities: bank loans',x.ncl),
  row('','Current liabilities','','dr-head'),row('pay','Trade payables',x.pay),row('','Tax liabilities',x.tax),row('cl','Total current liabilities',x.cl,'dr-tot'),row('','Total liabilities',x.tl,'dr-tot'),row('','Total equity and liabilities',x.ta,'dr-tot')])}
  ${acc('Statement of profit or loss for the year ended 31 December 20X1',[
- row('rev','Revenue',x.rev),row('cos','Cost of sales',-x.cos),row('gp','Gross profit',x.gp,'dr-tot'),row('dist','Distribution costs',-x.dist),row('adm','Administrative expenses',-x.adm),row('op','Operating profit',x.op,'dr-tot'),row('','Interest income',x.ii),row('pbf','Profit before financing and income taxes',x.pbf,'dr-tot'),row('ie','Interest expense',-x.ie),row('','Profit before income taxes',x.pbt,'dr-tot'),row('','Income tax expense',-x.tax),row('pat','Profit for the year',x.pat,'dr-tot')])}</div>
- <h2>(a) Calculate the ratios to one decimal place</h2><p class="dr-note">8 marks, 2 for each ratio.</p>
- <div>${D.ks.map((k,i)=>`<div class="dr-row"><div class="dr-q"><label for="dr-a${i}">${R[k].n}</label><div class="dr-in"><input id="dr-a${i}" inputmode="decimal" autocomplete="off"${dis}><span>${R[k].u}</span></div></div>
- ${m?`<p class="dr-verdict ${res.a[i].ok?'dr-good':'dr-bad'}">${res.a[i].ok?'2 out of 2.':'0 out of 2.'} ${res.a[i].msg}</p>${working(k)}`:`<details class="dr-hint"><summary>Show formula</summary><p>${R[k].f}</p></details>`}</div>`).join('')}</div>
+ row('rev','Revenue',x.rev),row('cos','Cost of sales',-x.cos),row('gp','Gross profit',x.gp,'dr-tot'),row('dist','Distribution costs',-x.dist),row('adm','Administrative expenses',-x.adm),row('op','Operating profit',x.op,'dr-tot'),row('','Interest income',x.ii),row('pbf','Profit before financing and income taxes',x.pbf,'dr-tot'),row('ie','Interest expense',-x.ie),row('','Profit before income taxes',x.pbt,'dr-tot'),row('','Income tax expense',-x.tax),row('pat','Profit for the year',x.pat,'dr-tot')])}`;
+ body.innerHTML=`<div class="dr-cols">${tables}</div>
+ <h2>(a) Calculate the ratios to one decimal place</h2><p class="dr-note">${D.ks.length*2} marks, 2 for each ratio.</p>
+ <div>${D.ks.map((k,i)=>`${D.ks.length>7&&(!i||R[D.ks[i-1]].g!==R[k].g)?`<h3 class="dr-type">${TYPE[R[k].g]}</h3>`:''}<div class="dr-row"><div class="dr-q"><label for="dr-a${i}">${R[k].n}</label><div class="dr-in"><input id="dr-a${i}" inputmode="decimal" autocomplete="off"${dis}><span>${R[k].u}</span></div></div>
+ ${m?`<p class="dr-verdict ${res.a[i].ok?'dr-good':'dr-bad'}">${res.a[i].ok?'2 out of 2.':'0 out of 2.'} ${res.a[i].msg}</p>${working(k)}`:`<details class="dr-hint"><summary>Show formula</summary><p>${R[k].f}</p></details>`}</div>`).join('')}
+ ${D.ks.length>2?`<details class="dr-dock"><summary>Show or hide the accounts</summary><div class="dr-cols">${tables.replace(/ data-k="\w+"/g,'')}</div></details>`:''}</div>
  <h2>(b) Compare a company with its industry</h2><p class="dr-note">This is a different company from part (a). Assume it matches the industry average in every way that a statement does not mention.</p>
  <table class="dr-cmp"><thead><tr><th>Ratio</th><th>Company</th><th>Industry average</th></tr></thead><tbody>${D.c.map(c=>`<tr><td>${R[c.k].n}</td><td>${unit(c.k,c.co)}</td><td>${unit(c.k,c.ind)}</td></tr>`).join('')}</tbody></table>
  <h3>(i) Is each ratio better or worse than the industry average?</h3><p class="dr-note">2 marks</p>
  ${D.c.map((c,i)=>`<div class="dr-row"><fieldset class="dr-pick"><legend>${R[c.k].n}</legend>${['Better','Worse'].map((t,j)=>`<label for="dr-b${i}${j}"><input type="radio" name="dr-b${i}" id="dr-b${i}${j}" value="${j}"${dis}>${t}</label>`).join('')}</fieldset>${m?`<p class="dr-verdict ${res.b[i]?'dr-good':'dr-bad'}">${res.b[i]?'1 out of 1. Correct.':S.b[i]==null?'0 out of 1. No answer given.':'0 out of 1. Not right.'}</p><div class="dr-work">It is ${c.better?'better':'worse'}. The company's figure is ${c.co>c.ind?'higher':'lower'}, and for this ratio a ${R[c.k].higher?'higher':'lower'} figure is better.</div>`:''}</div>`).join('')}
  <h3>(ii) Which TWO statements could explain why the company's ${R[q.k].n.replace(/^./,c=>c.toLowerCase())} is ${D.dir>0?'higher':'lower'} than the industry average?</h3><p class="dr-note">2 marks. Choose two.</p>
  ${D.st.map((s,i)=>`<div class="dr-row"><label class="dr-st" for="dr-c${i}"><input type="checkbox" id="dr-c${i}"${dis}><span>${s.t}</span></label>${m?`<p class="dr-why"><b class="${s.ok===!!S.c[i]?'dr-good':'dr-bad'}">${s.ok?(S.c[i]?'Correct choice.':'You missed this one.'):(S.c[i]?'Wrong choice.':'Rightly left out.')}</b> ${s.why} This ${s.eff>0?'raises':s.eff<0?'lowers':'does not change'} the ratio.</p>`:''}</div>`).join('')}
- ${m?`<div class="dr-score" id="dr-score" tabindex="-1"><strong>${res.total} out of 12</strong><p>Part (a) ${res.pa} out of 8, part (b) ${res.pb} out of 4.${H.scores.length>1?` Your last ${Math.min(5,H.scores.length)} scores: ${H.scores.slice(-5).join(', ')}.`:''}</p>${res.a.some(r=>!r.ok)?`<p>Go over: ${D.ks.filter((k,i)=>!res.a[i].ok).map(k=>`<a href="#${k}">${R[k].n}</a>`).join(', ')}.</p>`:''}</div>
+ ${m?`<div class="dr-score" id="dr-score" tabindex="-1"><strong>${res.total} out of ${res.max}</strong><p>Part (a) ${res.pa} out of ${D.ks.length*2}, part (b) ${res.pb} out of 4.${H.scores.length>1?` Your last ${Math.min(5,H.scores.length)} scores: ${H.scores.slice(-5).map(v=>Array.isArray(v)?v.join('/'):v+'/12').join(', ')}.`:''}</p>${res.a.some(r=>!r.ok)?`<p>Go over: ${D.ks.filter((k,i)=>!res.a[i].ok).map(k=>`<a href="#${k}">${R[k].n}</a>`).join(', ')}.</p>`:''}</div>
  <div class="dr-act"><button type="button" id="dr-next">Start a new drill</button><button type="button" class="quiet" id="dr-again">Try these figures again</button></div>`
  :`<div class="dr-act"><button type="button" id="dr-mark">Mark my answers</button><span id="dr-msg" role="status"></span></div>`}
  <p class="dr-note" style="margin-top:20px">The accounts, companies and statements are made up for practice. Giving 2 or 0 for each ratio is this drill's own rule and may not match how AAT awards marks.</p>`;
@@ -224,14 +236,14 @@ function render(){
 function grade(){
  const a=D.ks.map((k,i)=>markRatio(k,D.x,S.a[i])),b=D.c.map((c,i)=>S.b[i]!=null&&(S.b[i]===0)===c.better);
  const pa=a.filter(r=>r.ok).length*2,pb=b.filter(Boolean).length+D.st.filter((s,i)=>s.ok&&S.c[i]).length;
- return{a,b,pa,pb,total:pa+pb}}
-const blank=()=>({a:['','','',''],b:[null,null],c:[false,false,false,false],marked:false});
-function start(s){S=s;D=makeDrill(S.seed,S.mode,S.weak);$('dr-mode').value=S.mode;render();save(KEY,S)}
-function fresh(focus){start({seed:Math.floor(Math.random()*2**31),mode:$('dr-mode').value,weak:weakest(),...blank()});if(focus){$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}}
+ return{a,b,pa,pb,total:pa+pb,max:D.ks.length*2+4}}
+const blank=n=>({v:2,a:Array(n).fill(''),b:[null,null],c:[false,false,false,false],marked:false});
+function start(s){S=s;D=makeDrill(S.seed,S.mode,S.weak);if(S.a.length!==D.ks.length)S.a=Array(D.ks.length).fill('');$('dr-mode').value=S.mode;render();save(KEY,S)}
+function fresh(focus){start({seed:Math.floor(Math.random()*2**31),mode:$('dr-mode').value,weak:weakest(),...blank(0)});if(focus){$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}}
 $('dr-fresh').addEventListener('click',()=>fresh());
 $('dr-mode').addEventListener('change',()=>fresh());
 body.addEventListener('input',e=>{const id=e.target.id;let m;
- if(m=id.match(/^dr-a(\d)$/))S.a[m[1]]=e.target.value;
+ if(m=id.match(/^dr-a(\d+)$/))S.a[m[1]]=e.target.value;
  else if(m=id.match(/^dr-b(\d)(\d)$/))S.b[m[1]]=+m[2];
  else if(m=id.match(/^dr-c(\d)$/)){if(e.target.checked&&S.c.filter(Boolean).length>1){e.target.checked=false;$('dr-msg').textContent='Choose only two statements. Untick one to change your answer.';return}S.c[m[1]]=e.target.checked}
  $('dr-msg').textContent='';save(KEY,S)});
@@ -239,12 +251,18 @@ body.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retur
  if(t.id==='dr-mark'){
   if(!S.a.some(v=>v.trim())&&S.b.every(v=>v==null)&&!S.c.some(Boolean)){$('dr-msg').textContent='Answer at least one question first.';return}
   S.marked=true;const g=grade();
-  if(!S.retry){H.scores=[...H.scores,g.total].slice(-20);D.ks.forEach((k,i)=>{const r=H.r[k]||[0,0];H.r[k]=[r[0]+(g.a[i].ok?1:0),r[1]+1]});save(HK,H)}
+  if(!S.retry){H.scores=[...H.scores,[g.total,g.max]].slice(-20);D.ks.forEach((k,i)=>{if(!S.a[i].trim())return;const r=H.r[k]||[0,0];H.r[k]=[r[0]+(g.a[i].ok?1:0),r[1]+1]});save(HK,H)}
   save(KEY,S);render();$('dr-score').focus({preventScroll:true});$('dr-score').scrollIntoView({block:'center'})}
  else if(t.id==='dr-next')fresh(true);
- else if(t.id==='dr-again'){start({...S,...blank(),retry:true});$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}
+ else if(t.id==='dr-again'){start({...S,...blank(S.a.length),retry:true});$('drill').scrollIntoView();$('dr-a0').focus({preventScroll:true})}
  else if(t.dataset.show){const use=R[t.dataset.show].w(D.x).use;body.querySelectorAll('[data-k]').forEach(r=>r.classList.toggle('dr-lit',use.includes(r.dataset.k)));body.querySelector('.dr-lit').scrollIntoView({block:'center'})}});
-const old=load(KEY,null);
+$('dr-types').innerHTML=Object.keys(TYPE).map(g=>`<option value="type-${g}">${TYPE[g]} (${Object.keys(R).filter(k=>R[k].g===g).length})</option>`).join('');
+$('dr-ones').innerHTML=Object.keys(R).map(k=>`<option value="one-${k}">${R[k].n}</option>`).join('');
+let old=load(KEY,null);
+// A drill saved before all 16 were offered: keep its figures and part (a) answers, and add the other ratios
+if(old&&!old.v&&Number.isInteger(old.seed)&&Array.isArray(old.a)&&Array.isArray(old.weak)){
+ const ks=makeDrill(old.seed,old.mode,old.weak).ks,all=Object.keys(R);
+ old=old.marked?null:{seed:old.seed,mode:'all',weak:old.weak,...blank(0),a:all.map(k=>old.a[ks.indexOf(k)]||'')}}
 if(old&&Number.isInteger(old.seed)&&Array.isArray(old.a)&&Array.isArray(old.b)&&Array.isArray(old.c)&&Array.isArray(old.weak))start(old);else fresh();
 }
 </script>
