@@ -4,6 +4,7 @@
 #quiz .qz-side{background:var(--mist);border-radius:6px;padding:16px 20px;align-self:start}
 #quiz .qz-side h2{font-size:1.1rem;margin:0 0 8px}
 #quiz .qz-side p{font-size:14px;color:var(--muted);margin:12px 0 0}
+#quiz .qz-side .qz-kind{margin:0 0 4px;font-size:15px;color:var(--ink)}
 #quiz .qz-side table{width:100%;border-collapse:collapse;font-size:15px}
 #quiz .qz-side th,#quiz .qz-side td{padding:8px 0 8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap;font-variant-numeric:tabular-nums}
 #quiz .qz-side th:first-child{text-align:left;padding-left:0;font-weight:400;white-space:normal}
@@ -42,7 +43,7 @@
 </style>
 <section id="quiz" class="view">
 <h1>Why did the ratios change?</h1>
-<p class="qz-top">An exam-style task in eight parts, worth 12 marks. Choose the reasons that fit the figures, then read why each answer is right or wrong.</p>
+<p class="qz-top">An exam-style task in eight parts, worth 12 marks. Every test has a new company, new ratios and new questions.</p>
 <fieldset class="qz-mode"><legend>When do you want your marks?</legend>
 <label><input type="radio" name="qz-mode" id="qz-mode-end" value="end" checked>All at the end</label>
 <label><input type="radio" name="qz-mode" id="qz-mode-each" value="each">After each part</label></fieldset>
@@ -50,98 +51,266 @@
 <div class="qz-grid">
 <aside class="qz-side" aria-label="Ratios for this task">
 <h2>The company's ratios</h2>
-<table><thead><tr><th scope="col">Ratio</th><th scope="col">20X1</th><th scope="col">20X0</th></tr></thead><tbody>
-<tr><th scope="row">Gross profit margin</th><td>36.2%</td><td>41.5%</td></tr>
-<tr><th scope="row">Return on capital employed</th><td>15.1%</td><td>12.4%</td></tr>
-<tr><th scope="row">Current ratio</th><td>1.4:1</td><td>2.1:1</td></tr>
-<tr><th scope="row">Trade receivables collection period</th><td>58 days</td><td>41 days</td></tr>
-</tbody></table>
-<p>Return on capital employed is profit before financing and income taxes ÷ (total equity + non-current liabilities).</p>
-<p>The company and its figures are made up for practice.</p>
+<p id="qz-kind" class="qz-kind"></p>
+<table><thead><tr><th scope="col">Ratio</th><th scope="col">20X1</th><th scope="col">20X0</th></tr></thead><tbody id="qz-ratios"></tbody></table>
+<p>Take each statement on its own and ignore any effect on tax. Return on capital employed and interest cover use profit before financing and income taxes. Gearing counts only non-current liabilities as debt.</p>
+<p>The company is made up for practice.</p>
 </aside>
 <div><div id="qz-parts"></div>
-<div class="qz-end"><p id="qz-warn" role="status"></p><div class="qz-row"><button type="button" id="qz-mark">Mark my answers</button><button type="button" class="quiet" id="qz-reset">Clear and start again</button></div></div>
+<div class="qz-end"><p id="qz-warn" role="status"></p><div class="qz-row"><button type="button" id="qz-mark">Mark my answers</button><button type="button" class="quiet" id="qz-reset">Skip to a new test</button></div></div>
 </div></div>
 </section>
 <script>
 {
-// ok:1 marks a correct option. Each option carries its own explanation (why).
-const Q=[
-{id:'a',type:'drop',marks:1,link:['recdays','Trade receivables collection period'],
- q:'Complete the statement.',
- before:'The change in the trade receivables collection period from 20X0 to 20X1 is',after:'',
- opts:[
- {t:'better, because cash is being collected sooner',why:'The period rose from 41 to 58 days, so cash is arriving later, not sooner.'},
- {t:'better, because customers owe the company more',why:'Being owed more is not an improvement in itself. The money cannot be spent until customers pay, and the risk of some never paying rises.'},
- {t:'worse, because cash is being collected later',ok:1,why:'Customers now take 58 days on average instead of 41. The company waits 17 days longer for its cash, which puts pressure on its liquidity.'},
- {t:'worse, because customers are paying sooner',why:'"Worse" is right but the reason is not. If customers paid sooner, the number of days would have fallen.'}],
- sum:'Say whether a ratio is better or worse, and then give the reason. "Higher" on its own does not earn the mark.'},
-{id:'b',type:'two',marks:2,link:['recdays','Trade receivables collection period'],
- q:'Which TWO statements could explain the change in the trade receivables collection period?',
- opts:[
- {t:'A large irrecoverable debt was written off just before the end of 20X1.',why:'A write-off removes the debt from trade receivables while revenue stays the same. That shortens the period, and this one got longer.'},
- {t:'Several new customers were won during 20X1 by giving them 90 days to pay.',ok:1,why:'Longer terms for some customers raise the average time taken to pay, so more is owed at the year end for the same level of sales.'},
- {t:'Selling prices were reduced by 10% throughout 20X1, with no other changes.',why:'Lower prices reduce revenue and trade receivables in the same proportion. With revenue of £3,650,000 and receivables of £410,000 the period is 41 days. Take 10% off both and it is still 41 days.'},
- {t:'An unusually large share of the credit sales for 20X1 was made in December, the last month of the year.',ok:1,why:'Those invoices are not yet due, so they are all in the year-end balance. The ratio compares that high balance with revenue for the whole year, so the period looks longer even if every customer pays on time.'}],
- sum:'Test each statement on both halves of the ratio: receivables on top, revenue underneath. If both move in the same proportion, the ratio stays where it was.'},
-{id:'c',type:'drop',marks:1,link:['roce','Return on capital employed'],
- q:'Complete the statement.',
- before:'The company has always carried its freehold land at cost. If it adopts the revaluation model and the land is revalued upwards on the last day of the year, the revaluation will',after:'',
- opts:[
- {t:'reduce return on capital employed and leave the current ratio unchanged',ok:1,why:'The gain goes to other comprehensive income and builds up in the revaluation surplus, so equity rises but profit does not. The same profit over more capital gives a lower return. With profit of £151,000, capital employed rising from £1,000,000 to £1,200,000 takes the return from 15.1% to 12.6%. Land is a non-current asset, so the current ratio does not move.'},
- {t:'reduce both return on capital employed and the current ratio',why:'The first half is right. The current ratio uses only current assets and current liabilities, and revaluing land changes neither.'},
- {t:'increase return on capital employed and leave the current ratio unchanged',why:'This would need the gain to be counted in profit. Under IAS 16 a first upward revaluation goes to other comprehensive income, so only capital employed rises.'},
- {t:'leave both return on capital employed and the current ratio unchanged',why:'It is easy to think that nothing changes because no cash moves. The revaluation surplus is part of equity, so capital employed goes up and the return goes down.'}],
- sum:'An accounting policy can change a ratio when nothing about the trading has changed.'},
-{id:'d',type:'tf',marks:2,link:['current','Current ratio'],
- q:'Are the statements true or false?',
- opts:[
- {t:'A higher current ratio always means that working capital is being managed better.',ok:0,
-  why:{T:'A high ratio can come from slow-moving inventory, customers who pay late or cash sitting idle. None of those is good management. Watch for the word "always".',
-       F:'A rise can be a bad sign. Inventory that will not sell and customers who pay late both increase current assets, and so does cash left idle.'}},
- {t:'Return on capital employed can rise in a year when the gross profit margin falls.',ok:1,
-  why:{T:'This company shows it. If lower prices bring in enough extra sales, total profit can grow even though each sale earns less. Lower overheads or a smaller capital employed could have the same effect.',
-       F:'The margin measures profit on each £1 of sales. Return on capital employed measures total profit against long-term finance, so higher sales volume or lower overheads can lift it while the margin falls. That is the pattern in this company’s figures.'}}],
- sum:'Each ratio answers a different question, so two of them can move in opposite directions in the same year.'},
-{id:'e',type:'one',marks:1,link:['roce','Return on capital employed'],
- q:'Which statement could explain BOTH the fall in the current ratio and the rise in return on capital employed?',
- opts:[
- {t:'New ordinary shares were issued for cash shortly before the end of 20X1.',why:'Both ratios would move the other way. Extra cash raises the current ratio, and extra equity raises capital employed, which lowers the return.'},
- {t:'Slow-moving inventory was written down to its net realisable value at the end of 20X1.',why:'This explains only the first half. Lower inventory reduces the current ratio, but the write-down is an expense, so profit and the return fall too.'},
- {t:'Machinery was bought at the end of 20X1 with a loan that is repayable in full after five years.',why:'The loan adds to non-current liabilities, so capital employed rises and the return falls. No current asset or current liability changes, so the current ratio stays the same.'},
- {t:'A long-term bank loan became repayable within 12 months and is now shown as a current liability.',ok:1,why:'Current liabilities rise, so the current ratio falls. Non-current liabilities fall, so capital employed is smaller and the same profit gives a higher return. For example, with current assets of £210,000 and current liabilities of £100,000, moving £50,000 of loan takes the current ratio from 2.1:1 to 1.4:1.'}],
- sum:'When a question names two ratios, check each option against both. Most wrong answers fit only one.'},
-{id:'f',type:'two',marks:2,link:['current','Current ratio'],
- q:"Which TWO actions would directly increase the company's current ratio from 1.4:1?",
- opts:[
- {t:'Use cash in the bank to pay some of the trade payables.',ok:1,why:'Both sides fall by the same amount, and when the ratio is above 1:1 that pushes it up. With current assets of £140,000 and current liabilities of £100,000, paying £20,000 gives £120,000 to £80,000, which is 1.5:1.'},
- {t:'Collect overdue amounts from credit customers.',why:'Trade receivables fall and cash rises by the same amount. Both are current assets, so the total does not change. It helps cash flow but not this ratio.'},
- {t:'Issue new ordinary shares for cash.',ok:1,why:'Cash, a current asset, rises. The other side of the entry is equity, so current liabilities do not change and the ratio goes up.'},
- {t:'Buy extra inventory on 30 days’ credit.',why:'Both sides rise by the same amount, which pulls a ratio above 1:1 down. Buying £20,000 of inventory turns £140,000 to £100,000 into £160,000 to £120,000, which is 1.3:1.'}],
- sum:'Write out the double entry and ask whether each side is current. If both sides are current, check whether the ratio starts above or below 1:1.'},
-{id:'g',type:'two',marks:2,link:['gpm','Gross profit margin'],
- q:'Which TWO statements could explain the change in the gross profit margin?',
- opts:[
- {t:'Suppliers raised their prices during 20X1 and the company did not pass the increase on to its customers.',ok:1,why:'Cost of sales rises while revenue does not. In 20X0 each £100 of sales cost £58.50. A rise in costs of about 9% takes that to £63.80, which leaves the 36.2% margin.'},
- {t:'Fewer units were sold in 20X1, while the selling price and cost of each unit stayed the same.',why:'Gross profit in pounds falls, but the percentage does not. Selling 10% fewer units cuts revenue and cost of sales by 10% each, so the margin stays at 41.5%.'},
- {t:'More of the sales in 20X1 came from product lines with a low mark-up.',ok:1,why:'The overall margin is an average across everything sold. Moving towards low mark-up lines pulls that average down, even if no single price or cost has changed.'},
- {t:'Drivers who deliver goods to customers were given a pay rise in 20X1.',why:'Delivery to customers is a distribution cost, charged after gross profit. It would reduce the operating profit margin but not the gross profit margin.'}],
- sum:'Only the selling price, the cost of sales and the mix of products can move this margin. Overheads come later.'},
-{id:'h',type:'one',marks:1,link:['roce','Return on capital employed'],
- q:'Which statement about return on capital employed is true?',
- opts:[
- {t:'It shows the dividends that shareholders received as a percentage of what they invested.',why:'The ratio uses the profit that the company made, whether or not any of it was paid out. Dividends are not in the formula.'},
- {t:'It measures the profit made from all long-term finance, whether shareholders or lenders provided it.',ok:1,why:'Capital employed is total equity plus non-current liabilities. That is also why the profit is taken before financing costs, so it covers the return to both groups.'},
- {t:'A fall in the ratio proves that the company made less profit than in the previous year.',why:'Profit is only half of the ratio. If capital employed grows faster than profit, the ratio falls even though profit has gone up.'},
- {t:'It shows whether the company can pay its debts as they fall due.',why:'That is liquidity, which the current ratio and the quick ratio measure. A company can earn a high return and still run short of cash.'}],
- sum:'Know both halves of this ratio. Many wrong answers confuse it with dividends or with liquidity.'}
+// ENGINE: builds a new test each time. Each event changes a small set of accounts, and
+// the answers come from recalculating the ratios, so they always match the figures shown.
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ten=x=>Math.max(10,Math.round(x/10)*10),gbp=k=>'£'+(k*1000).toLocaleString('en-GB');
+const cap=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1);
+const op=c=>c.rev-c.cos-c.dist-c.admin,pbf=c=>op(c)+c.inc;
+const ca=c=>c.inv+c.rec+c.cash,cl=c=>c.pay+c.ocl;
+const pc=x=>x.toFixed(1)+'%',to1=x=>x.toFixed(1)+':1',dy=x=>Math.round(x)+(Math.round(x)===1?' day':' days'),tm=x=>x.toFixed(1)+' times';
+// good: the direction that counts as better. up/dn: what a rise or a fall tells you. so: why it matters.
+const R={
+gpm:{g:0,n:'gross profit margin',f:c=>(c.rev-c.cos)/c.rev*100,s:pc,good:1,min:2,up:'more gross profit is being made on each £1 of sales',dn:'less gross profit is being made on each £1 of sales',so:'This is what is left to cover overheads, interest and tax.'},
+opm:{g:0,n:'operating profit margin',f:c=>op(c)/c.rev*100,s:pc,good:1,min:1.5,up:'more of each £1 of sales is left after operating costs',dn:'less of each £1 of sales is left after operating costs',so:'It reflects both the gross margin and how well overheads are controlled.'},
+roce:{g:0,n:'return on capital employed',f:c=>pbf(c)/(c.eq+c.loan)*100,s:pc,good:1,min:1.5,up:'more profit is being earned from each £1 of long-term finance',dn:'less profit is being earned from each £1 of long-term finance',so:'It shows how well the company uses the money that shareholders and lenders have put in.'},
+current:{g:1,n:'current ratio',f:c=>ca(c)/cl(c),s:to1,good:1,min:.3,up:'current assets cover current liabilities more times over',dn:'current assets cover current liabilities fewer times over',so:'It indicates how easily the company can meet its short-term debts.'},
+quick:{g:1,n:"quick / 'acid test' ratio",f:c=>(ca(c)-c.inv)/cl(c),s:to1,good:1,min:.3,up:'there is more cover for current liabilities without relying on inventory',dn:'there is less cover for current liabilities without relying on inventory',so:'It indicates whether short-term debts could be met from cash and receivables alone.'},
+invdays:{g:2,n:'inventory holding period',f:c=>c.inv/c.cos*365,s:dy,good:-1,min:8,up:'goods are being held for longer before they are sold',dn:'goods are being sold more quickly',so:'Inventory ties up cash, costs money to store and can go out of date.'},
+invturn:{g:2,n:'inventory turnover',f:c=>c.cos/c.inv,s:tm,good:1,min:.8,up:'inventory is being sold and replaced more often',dn:'inventory is being sold and replaced less often',so:'Inventory ties up cash, costs money to store and can go out of date.'},
+recdays:{g:2,n:'trade receivables collection period',f:c=>c.rec/c.rev*365,s:dy,good:-1,min:8,up:'customers are taking longer to pay',dn:'customers are paying sooner',so:'Cash cannot be used until customers pay, and older debts are more likely to go unpaid.'},
+paydays:{g:2,n:'trade payables payment period',f:c=>c.pay/c.cos*365,s:dy,good:0,min:8},
+atnca:{g:2,n:'asset turnover (non-current assets)',f:c=>c.rev/c.nca,s:tm,good:1,min:.2,up:'each £1 of non-current assets is generating more revenue',dn:'each £1 of non-current assets is generating less revenue',so:'It shows how efficiently the non-current assets are being used to make sales.'},
+cover:{g:3,n:'interest cover',f:c=>pbf(c)/c.int,s:tm,good:1,min:1,up:'profit covers the interest expense more times over',dn:'profit covers the interest expense fewer times over',so:'It shows how far profit could fall before the company struggled to pay its interest.'},
+gearing:{g:3,n:'gearing ratio',f:c=>c.loan/(c.loan+c.eq)*100,s:pc,good:-1,min:4,up:'the company relies more heavily on long-term debt',dn:'the company relies less heavily on long-term debt',so:'Interest has to be paid whatever the profit, so more debt means more financial risk.'}};
+const KEYS=Object.keys(R),val=(r,c)=>R[r].s(R[r].f(c));
+const KINDS=['makes garden furniture','sells kitchen equipment','makes outdoor clothing','supplies bathroom fittings','makes children’s toys','sells camping equipment','makes office chairs','supplies electrical parts','makes picture frames','sells cycling accessories','makes ceramic tiles','supplies cleaning products','makes musical instruments','sells pet products'];
+function accounts(){
+ const c={rev:ten(rnd(4000,16000))};
+ c.cos=ten(c.rev*rnd(.5,.68));c.dist=ten(c.rev*rnd(.06,.11));c.admin=ten(c.rev*rnd(.07,.12));c.inc=ten(c.rev*.004);
+ return balance(c);
+}
+function balance(c){
+ c.nca=ten(c.rev*rnd(.45,.95));c.inv=ten(c.cos*rnd(28,85)/365);c.rec=ten(c.rev*rnd(28,70)/365);c.cash=ten(c.rev*rnd(.04,.1));
+ c.pay=ten(c.cos*rnd(28,70)/365);c.ocl=ten(c.rev*rnd(.02,.07));
+ const ce=c.nca+ca(c)-cl(c);c.loan=ten(ce*rnd(.18,.5));c.eq=ce-c.loan;c.int=ten(c.loan*rnd(.06,.09));return c;
+}
+// past: explains a change in 20X1. plan: the same thing as an action (absent if not a decision).
+// reason: what moves in the accounts. use: the ratios it may be tested on.
+const BAL='roce current quick invdays invturn recdays paydays cover gearing atnca opm';
+const EV=[
+{id:'shares',past:'New ordinary shares were issued for cash on the last day of 20X1.',plan:'Issue new ordinary shares for cash.',reason:'Cash and equity rise by the same amount. Profit, inventory and liabilities do not change.',use:'roce current quick gearing cover atnca invdays invturn',do:c=>{const k=ten(c.eq*.18);c.cash+=k;c.eq+=k;return k}},
+{id:'repay',past:'Cash was used to repay part of a long-term bank loan on the last day of 20X1.',plan:'Use cash in the bank to repay part of a long-term loan.',reason:'Cash and non-current liabilities fall by the same amount. Profit for the year does not change.',use:'roce current quick gearing opm atnca invdays',do:c=>{const k=ten(Math.min(c.cash*.7,c.loan*.6));c.cash-=k;c.loan-=k;return k}},
+{id:'newloan',past:'A bank loan, repayable in full after five years, was received on the last day of 20X1 and was still in the bank at the year end.',plan:'Borrow cash from the bank, repayable in full after five years, and keep it in the bank.',reason:'Cash and non-current liabilities rise by the same amount. None of the loan is due within a year, so current liabilities do not change.',use:'roce current quick gearing opm recdays paydays invturn',do:c=>{const k=ten(c.loan*.5);c.cash+=k;c.loan+=k;return k}},
+{id:'machloan',past:'Machinery was bought on the last day of 20X1 with a loan repayable in full after five years.',plan:'Buy machinery with a loan repayable in full after five years.',reason:'Non-current assets and non-current liabilities rise by the same amount. Current assets and current liabilities do not change.',use:'roce current quick gearing atnca gpm',do:c=>{const k=ten(c.nca*.25);c.nca+=k;c.loan+=k;return k}},
+{id:'reclass',past:'Part of a long-term bank loan became repayable within 12 months, so it moved to current liabilities at the end of 20X1.',reason:'Current liabilities rise and non-current liabilities fall by the same amount. Profit and assets do not change.',use:'roce current quick gearing paydays atnca',do:c=>{const k=ten(c.loan*.35);c.ocl+=k;c.loan-=k;return k}},
+{id:'revalue',past:'Freehold land was revalued upwards for the first time on the last day of 20X1.',plan:'Adopt the revaluation model for freehold land, which is worth more than its cost.',reason:'Non-current assets and equity rise by the same amount. The gain goes to other comprehensive income, not to profit.',use:'roce current quick gearing opm cover atnca',do:c=>{const k=ten(c.nca*.25);c.nca+=k;c.eq+=k;return k}},
+{id:'buycredit',past:'A large amount of inventory was bought on credit in the last week of 20X1 and was still unsold and unpaid for at the year end.',plan:'Buy extra inventory on 30 days’ credit.',reason:'Inventory and trade payables rise by the same amount. Nothing reaches cost of sales until the goods are sold.',use:'current quick invdays invturn paydays roce gpm gearing recdays',do:c=>{const k=ten(c.inv*.45);c.inv+=k;c.pay+=k;return k}},
+{id:'buycash',past:'Extra inventory was bought for cash in the last week of 20X1, ready for a promotion early in 20X2.',plan:'Use cash in the bank to buy extra inventory.',reason:'Inventory rises and cash falls by the same amount. Total current assets, payables and cost of sales do not change.',use:'current quick invdays invturn paydays gpm roce gearing',do:c=>{const k=ten(Math.min(c.inv*.4,c.cash*.7));c.inv+=k;c.cash-=k;return k}},
+{id:'paybills',past:'Cash was used to pay a large number of supplier invoices just before the end of 20X1.',plan:'Use cash in the bank to pay some of the trade payables.',reason:'Cash and trade payables fall by the same amount. Inventory, profit and long-term finance do not change.',use:'current quick paydays invdays invturn roce gearing',do:c=>{const k=ten(Math.min(c.pay*.4,c.cash*.8));c.cash-=k;c.pay-=k;return k}},
+{id:'collect',past:'Several large overdue amounts were collected from credit customers just before the end of 20X1.',plan:'Collect overdue amounts from credit customers.',reason:'Trade receivables fall and cash rises by the same amount. Total current assets and revenue do not change.',use:'recdays current quick roce paydays gearing invdays',do:c=>{const k=ten(c.rec*.3);c.rec-=k;c.cash+=k;return k}},
+{id:'terms90',past:'Several existing customers were given 90 days to pay during 20X1, and bought the same amount as before.',plan:'Give existing customers longer to pay, without selling them any more.',reason:'Trade receivables are higher and cash is lower by the same amount, because the money is still owed. Revenue does not change.',use:'recdays current quick gpm paydays invdays atnca',do:c=>{const k=ten(Math.min(c.rec*.3,c.cash*.7));c.rec+=k;c.cash-=k;return k}},
+{id:'nochase',past:'Overdue customer invoices were not chased in the second half of 20X1 because the credit control team was short of staff.',reason:'Trade receivables are higher and cash is lower by the same amount. Revenue was recorded when the sales were made, so it does not change.',use:'recdays gpm current invturn paydays',do:c=>{const k=ten(Math.min(c.rec*.28,c.cash*.7));c.rec+=k;c.cash-=k;return k}},
+{id:'chase',past:'During 20X1 the company started to phone customers as soon as an invoice became overdue, and many paid earlier.',reason:'Trade receivables are lower and cash is higher by the same amount. Revenue does not change.',use:'recdays gpm current invdays paydays',do:c=>{const k=ten(c.rec*.25);c.rec-=k;c.cash+=k;return k}},
+{id:'latesales',past:'An unusually large share of the credit sales for 20X1 was made in the last month of the year.',reason:'Those invoices are not yet due, so year-end receivables are high and less cash has come in. The ratio compares them with revenue for the whole year, which is no higher.',use:'recdays',do:c=>{const k=ten(Math.min(c.rec*.3,c.cash*.7));c.rec+=k;c.cash-=k;return k}},
+{id:'earlysales',past:'An unusually small share of the credit sales for 20X1 was made in the last two months of the year.',reason:'Most invoices have already been paid, so year-end receivables are low. The ratio compares them with revenue for the whole year, which is no lower.',use:'recdays',do:c=>{const k=ten(c.rec*.3);c.rec-=k;c.cash+=k;return k}},
+{id:'costup',past:'Suppliers raised their prices during 20X1 and the company did not pass the increase on to its customers.',reason:'Cost of sales rises while revenue stays the same, so gross profit, operating profit and equity are all lower.',use:'gpm opm roce cover recdays',pct:1,do:c=>{const k=c.cos*.07;c.cos+=k;c.cash-=k;c.eq-=k;return'a 7% rise in cost of sales'}},
+{id:'costdown',past:'Suppliers gave bulk-buying discounts on purchases throughout 20X1, and selling prices did not change.',plan:'Negotiate lower purchase prices and keep selling prices the same.',reason:'Cost of sales falls while revenue stays the same, so gross profit, operating profit and equity are all higher.',use:'gpm opm roce cover recdays',pct:1,do:c=>{const k=c.cos*.07;c.cos-=k;c.cash+=k;c.eq+=k;return'a 7% fall in cost of sales'}},
+{id:'priceup',past:'Selling prices were raised throughout 20X1, and the same number of units was sold.',plan:'Raise selling prices in a market where customers will buy the same number of units.',reason:'Revenue rises and the cost of each unit does not, so profit is higher. Trade receivables rise in line with revenue.',use:'gpm opm roce cover recdays atnca invdays',pct:1,do:c=>{const k=c.rev*.06,d=c.rec*.06;c.rev+=k;c.rec+=d;c.cash+=k-d;c.eq+=k;return'a 6% rise in selling prices'}},
+{id:'pricecut',past:'Selling prices were cut throughout 20X1, and the same number of units was sold.',reason:'Revenue falls and the cost of each unit does not, so profit is lower. Trade receivables fall in line with revenue.',use:'gpm opm roce cover recdays atnca invdays',pct:1,do:c=>{const k=c.rev*.05,d=c.rec*.05;c.rev-=k;c.rec-=d;c.cash-=k-d;c.eq-=k;return'a 5% cut in selling prices'}},
+{id:'fewer',past:'Fewer units were sold in 20X1, while selling prices, the cost of each unit and total overheads stayed the same.',reason:'Revenue, cost of sales and trade receivables fall in the same proportion. Overheads do not fall, so they take a bigger share of each £1 of sales.',use:'gpm opm roce cover recdays atnca',pct:1,do:c=>{const a=c.rev*.1,b=c.cos*.1,d=c.rec*.1;c.rev-=a;c.cos-=b;c.rec-=d;c.eq-=a-b;c.cash-=a-b-d;return'10% fewer units sold'}},
+{id:'more',past:'More units were sold in 20X1, while selling prices, the cost of each unit and total overheads stayed the same.',reason:'Revenue, cost of sales and trade receivables rise in the same proportion. Overheads do not rise, so they take a smaller share of each £1 of sales.',use:'gpm opm roce cover recdays atnca',pct:1,do:c=>{const a=c.rev*.1,b=c.cos*.1,d=c.rec*.1;c.rev+=a;c.cos+=b;c.rec+=d;c.eq+=a-b;c.cash+=a-b-d;return'10% more units sold'}},
+{id:'mixlow',past:'More of the sales in 20X1 came from product lines with a low mark-up, while total revenue stayed the same.',reason:'The same revenue now carries a higher cost of sales, so gross profit and operating profit are lower even though no single price has changed.',use:'gpm opm roce cover recdays atnca',pct:1,do:c=>{const k=c.cos*.06;c.cos+=k;c.cash-=k;c.eq-=k;return'cost of sales 6% higher'}},
+{id:'mixhigh',past:'More of the sales in 20X1 came from product lines with a high mark-up, while total revenue stayed the same.',reason:'The same revenue now carries a lower cost of sales, so gross profit and operating profit are higher even though no single price has changed.',use:'gpm opm roce cover recdays atnca',pct:1,do:c=>{const k=c.cos*.06;c.cos-=k;c.cash+=k;c.eq+=k;return'cost of sales 6% lower'}},
+{id:'drivers',past:'Drivers who deliver goods to customers were given a pay rise in 20X1.',reason:'This is a distribution cost. It is charged after gross profit, so it reduces operating profit but not gross profit.',use:'gpm opm roce cover atnca',do:c=>{const k=ten(c.dist*.3);c.dist+=k;c.cash-=k;c.eq-=k;return k}},
+{id:'advert',past:'Spending on advertising was cut in 20X1 without any loss of sales.',plan:'Cut spending on advertising that has not been bringing in any sales.',reason:'Advertising is a distribution cost. Cutting it raises operating profit but does not touch revenue, cost of sales or gross profit.',use:'gpm opm roce cover recdays',do:c=>{const k=ten(c.dist*.3);c.dist-=k;c.cash+=k;c.eq+=k;return k}},
+{id:'premises',past:'The head office moved to cheaper rented premises at the start of 20X1.',plan:'Move the head office to cheaper rented premises.',reason:'Head office rent is an administrative expense. A lower one raises operating profit but not gross profit.',use:'gpm opm roce cover',do:c=>{const k=ten(c.admin*.25);c.admin-=k;c.cash+=k;c.eq+=k;return k}},
+{id:'officepay',past:'Extra office staff were taken on at the start of 20X1.',reason:'Office salaries are an administrative expense. They reduce operating profit but not gross profit.',use:'gpm opm roce cover atnca',do:c=>{const k=ten(c.admin*.25);c.admin+=k;c.cash-=k;c.eq-=k;return k}},
+{id:'writedown',past:'Slow-moving inventory was written down to its net realisable value at the end of 20X1.',reason:'Inventory falls and the loss is added to cost of sales, so gross profit, operating profit and equity are all lower. Cash and receivables do not change.',use:'gpm opm roce cover current quick invdays invturn gearing',do:c=>{const k=ten(c.inv*.3);c.inv-=k;c.cos+=k;c.eq-=k;return k}},
+{id:'writeoff',past:'A large irrecoverable debt was written off on the last day of 20X1.',reason:'Trade receivables fall and the loss is an operating expense charged after gross profit, so profit and equity are lower. Revenue does not change.',use:'gpm opm roce cover current quick recdays gearing paydays',do:c=>{const k=ten(c.rec*.25);c.rec-=k;c.admin+=k;c.eq-=k;return k}},
+{id:'dividend',past:'A large dividend was paid in cash on the last day of 20X1.',plan:'Pay a large dividend in cash.',reason:'Cash and equity fall by the same amount. A dividend is a share-out of profit, not an expense, so profit does not change.',use:'roce current quick gearing opm cover atnca',do:c=>{const k=ten(c.cash*.65);c.cash-=k;c.eq-=k;return k}},
+{id:'rateup',past:'The interest rate on the company’s bank loan went up at the start of 20X1.',reason:'Interest expense rises. It is charged after gross profit, operating profit and profit before financing and income taxes, so none of those change.',use:'cover opm gpm atnca',do:c=>{const k=ten(c.int*.3);c.int+=k;c.cash-=k;c.eq-=k;return k}},
+{id:'ratedown',past:'The company switched its bank loan to a lower interest rate at the start of 20X1.',plan:'Switch the existing bank loan to one with a lower interest rate.',reason:'Interest expense falls. It is charged after gross profit, operating profit and profit before financing and income taxes, so none of those change.',use:'cover opm gpm atnca',do:c=>{const k=ten(c.int*.25);c.int-=k;c.cash+=k;c.eq+=k;return k}},
+{id:'repaystart',past:'Cash was used to repay part of a long-term bank loan at the start of 20X1.',reason:'Non-current liabilities are lower, and so is the interest expense for the whole year. Operating profit is measured before interest.',use:'cover gearing opm gpm',do:c=>{const k=ten(Math.min(c.cash*.7,c.loan*.4)),i=c.int*k/c.loan;c.loan-=k;c.cash-=k-i;c.int-=i;c.eq+=i;return k}},
+{id:'loanstart',past:'A five-year loan was taken out at the start of 20X1 to buy machinery that was not yet in use at the year end.',reason:'Non-current assets, non-current liabilities and interest expense are all higher. The machinery is not in use, so it has not brought in any sales.',use:'cover gearing atnca opm gpm',do:c=>{const k=ten(c.loan*.45),i=c.int*k/c.loan;c.loan+=k;c.nca+=k;c.int+=i;c.cash-=i;c.eq-=i;return k}},
+{id:'jit',past:'The company moved to just-in-time ordering during 20X1, so it held less inventory and had more cash at the year end.',plan:'Move to just-in-time ordering, so that less cash is tied up in inventory.',reason:'Inventory falls and cash rises by the same amount. Total current assets and cost of sales do not change.',use:'invdays invturn current quick gpm paydays recdays',do:c=>{const k=ten(c.inv*.35);c.inv-=k;c.cash+=k;return k}},
+{id:'slow',past:'Demand fell in the second half of 20X1, leaving many unsold goods at the year end.',reason:'Inventory is higher and cost of sales is lower, because fewer goods were sold. The selling price and cost of each unit are the same.',use:'invdays invturn gpm atnca',pct:1,do:c=>{const a=c.rev*.08,b=c.cos*.08,d=c.rec*.08;c.rev-=a;c.cos-=b;c.rec-=d;c.inv+=b;c.eq-=a-b;c.cash-=a-d;return'8% fewer units sold'}},
+{id:'discontinue',past:'Slow-selling product lines were dropped early in 20X1, and the money was not spent on other inventory.',plan:'Stop stocking slow-selling product lines, which bring in hardly any sales.',reason:'Year-end inventory is lower and cash is higher. Cost of sales hardly changes, because those lines were not selling.',use:'invdays invturn quick',do:c=>{const k=ten(c.inv*.25);c.inv-=k;c.cash+=k;return k}},
+{id:'longercredit',past:'The main suppliers agreed to longer payment terms during 20X1, and their prices did not change.',plan:'Agree longer payment terms with suppliers, with no change in prices.',reason:'Trade payables and cash are both higher by the same amount, because bills are paid later. Cost of sales does not change.',use:'paydays current quick gpm recdays invdays',do:c=>{const k=ten(c.pay*.35);c.pay+=k;c.cash+=k;return k}},
+{id:'latepay',past:'Payments to suppliers were delayed towards the end of 20X1 to save cash.',reason:'Trade payables and cash are both higher by the same amount than they would have been. Cost of sales does not change.',use:'paydays recdays invturn gpm',do:c=>{const k=ten(c.pay*.3);c.pay+=k;c.cash+=k;return k}},
+{id:'earlypay',past:'The company agreed to pay its main suppliers within 14 days from the middle of 20X1.',reason:'Trade payables and cash are both lower by the same amount, because bills are paid earlier. Cost of sales does not change.',use:'paydays recdays invdays gpm',do:c=>{const k=ten(Math.min(c.pay*.35,c.cash*.7));c.pay-=k;c.cash-=k;return k}},
+{id:'sellnca',past:'Surplus vehicles were sold for cash at their carrying amount on the last day of 20X1.',plan:'Sell surplus vehicles for cash at their carrying amount.',reason:'Non-current assets fall and cash rises by the same amount. There is no profit or loss, so equity does not change.',use:'current quick atnca roce gearing opm',do:c=>{const k=ten(c.nca*.15);c.nca-=k;c.cash+=k;return k}},
+{id:'buynca',past:'New equipment was bought for cash on the last day of 20X1.',plan:'Use cash in the bank to buy new equipment.',reason:'Non-current assets rise and cash falls by the same amount. Equity and non-current liabilities do not change.',use:'current quick atnca roce gearing opm',do:c=>{const k=ten(c.cash*.7);c.nca+=k;c.cash-=k;return k}},
+{id:'convert',past:'A lender accepted ordinary shares in exchange for part of its long-term loan on the last day of 20X1.',plan:'Ask a lender to accept ordinary shares in exchange for part of its long-term loan.',reason:'Equity rises and non-current liabilities fall by the same amount. Total long-term finance, profit and current items do not change.',use:'gearing roce current quick opm',do:c=>{const k=ten(c.loan*.35);c.loan-=k;c.eq+=k;return k}},
+{id:'lives',past:'The useful lives of office equipment were reassessed as longer at the start of 20X1, which reduced the depreciation charge.',reason:'Administrative expenses are lower, so operating profit, equity and the carrying amount of non-current assets are all higher. No cash moves.',use:'gpm opm roce cover atnca current quick',do:c=>{const k=ten(c.admin*.18);c.admin-=k;c.nca+=k;c.eq+=k;return k}}
+,{id:'duty',past:'A new import duty was added to the cost of the goods that the company buys for resale in 20X1, and selling prices did not change.',reason:'Import duty is part of the cost of inventory, so cost of sales rises. Gross profit, operating profit and equity are all lower.',use:'gpm opm roce cover recdays',pct:1,do:c=>{const k=c.cos*.05;c.cos+=k;c.cash-=k;c.eq-=k;return'a 5% rise in cost of sales'}},
+{id:'cheaper',past:'The company switched to a cheaper supplier at the start of 20X1, and customers went on buying at the same prices.',reason:'Cost of sales falls while revenue stays the same, so gross profit, operating profit and equity are all higher.',use:'gpm opm roce cover recdays atnca',pct:1,do:c=>{const k=c.cos*.05;c.cos-=k;c.cash+=k;c.eq+=k;return'a 5% fall in cost of sales'}},
+{id:'lessbuying',past:'Much less inventory than usual was bought on credit in the last month of 20X1.',reason:'Year-end inventory and trade payables are both lower. Cost of sales covers the whole year and does not change.',use:'paydays invdays invturn recdays gpm',do:c=>{const k=ten(Math.min(c.inv,c.pay)*.35);c.inv-=k;c.pay-=k;return k}}
 ];
-const TOTAL=Q.reduce((n,p)=>n+p.marks,0),KEY='qz-state-1';
+// effect of an event on a ratio: d is -1, 0 or 1; null if it is too small to show or should not be tested
+function effect(e,r,base,shown){
+ if(!e.use.split(' ').includes(r))return null;
+ const c={...base},k=e.do(c),a=R[r].f(base),b=R[r].f(c),zero=Math.abs(b-a)<1e-9*Math.abs(a);
+ const A=val(r,base),B=val(r,c);if(!zero&&A===B)return null;
+ let note='';
+ if(r==='current'||r==='quick'){
+  const x=r==='quick'?ca(c)-c.inv-ca(base)+base.inv:ca(c)-ca(base),y=cl(c)-cl(base);
+  if(!zero&&y&&Math.abs(x-y)<1e-6){ // depends on whether the ratio starts above 1:1, so the learner must be able to see it
+   if(!shown||Math.abs(a-1)<.15)return null;
+   note=` When both sides of the ratio ${y>0?'rise':'fall'} by the same amount, a ratio ${a>1?'above':'below'} 1:1 ${b>a?'rises':'falls'}.`;
+  }
+ }
+ return{d:zero?0:b>a?1:-1,A,B,note,amt:typeof k==='number'?gbp(k):k};
+}
+const verb=d=>d>0?'rise':'fall',going=d=>d>0?'increase':d<0?'reduce':'leave unchanged';
+const num=(r,x)=>x.d?`${cap(R[r].n)}: ${x.A} to ${x.B}.`:`${cap(R[r].n)}: no change from ${x.A}.`;
+function reasonFor(e,r,x,want){
+ const ex=x.d?` For example, with ${x.amt} the ${R[r].n} would go from ${x.A} to ${x.B}`:` So the ${R[r].n} would stay at ${x.A}.`;
+ return e.reason+x.note+ex+(x.d?(x.d===want?'.':', which is the wrong direction.'):'');
+}
+let seen={},tick=0;
+const use=k=>{seen[k]=++tick},age=k=>seen[k]||0;
+// least recently used first, with some randomness so that the order never settles
+const fresh=(a,key)=>a.map(x=>[x,age(key(x))+rnd(0,12)]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);
+
+function twoPart(r,want,base,taken,plan){
+ const ev=fresh(EV.filter(e=>!taken.has(e.id)&&(!plan||e.plan)),e=>'e-'+e.id).map(e=>[e,effect(e,r,base,true)]).filter(p=>p[1]);
+ const good=ev.filter(p=>p[1].d===want).slice(0,2),opp=ev.filter(p=>p[1].d===-want),nil=ev.filter(p=>p[1].d===0);
+ const bad=[...opp.slice(0,1),...nil.slice(0,1)];
+ for(const p of [...opp.slice(1),...nil.slice(1)])if(bad.length<2)bad.push(p);
+ if(good.length<2||bad.length<2)return null;
+ const all=mix([...good,...bad]);all.forEach(p=>{taken.add(p[0].id)});
+ return all.map(([e,x])=>({id:e.id,t:plan?e.plan:e.past,ok:+(x.d===want),why:reasonFor(e,r,x,want)}));
+}
+function buildTry(){
+ const y0=accounts(),y1={...y0};
+ const g=rnd(.88,1.2);y1.rev=ten(y0.rev*g);y1.cos=ten(y1.rev*Math.min(.72,Math.max(.46,y0.cos/y0.rev+pick([-1,1])*rnd(.025,.06))));
+ y1.dist=ten(y1.rev*y0.dist/y0.rev*rnd(.8,1.2));y1.admin=ten(y1.rev*y0.admin/y0.rev*rnd(.8,1.2));balance(y1);
+ for(const c of[y0,y1]){if(op(c)/c.rev<.05||c.eq<=0)return null;const v=R.roce.f(c),i=R.cover.f(c);if(v<6||v>32||i<2||i>16||R.current.f(c)<1.1||R.current.f(c)>3||R.quick.f(c)<.5)return null}
+ const dir={};KEYS.forEach(r=>{const a=R[r].f(y0),b=R[r].f(y1);dir[r]=Math.abs(b-a)>=R[r].min?Math.sign(b-a):0});
+ const four=[0,1,2,3].map(n=>fresh(KEYS.filter(r=>R[r].g===n&&dir[r]),r=>'r-'+r)[0]);
+ if(four.some(x=>!x))return null;
+ const taken=new Set(),parts=[];
+ // both: one event that explains two of the changes
+ let both=null;
+ for(const [p,q] of mix([[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]).map(x=>x.map(i=>four[i]))){
+  const ev=fresh(EV,e=>'e-'+e.id).map(e=>[e,effect(e,p,y0,true),effect(e,q,y0,true)]).filter(x=>x[1]&&x[2]);
+  const hit=x=>(x[1].d===dir[p])+(x[2].d===dir[q]);
+  const ok=ev.find(x=>hit(x)===2),half=ev.filter(x=>hit(x)===1),none=ev.filter(x=>hit(x)===0);
+  const bad=[...half.slice(0,2),...none.slice(0,1),...half.slice(2),...none.slice(1)].slice(0,3);
+  if(!ok||half.length<1||bad.length<3)continue;
+  const opts=mix([ok,...bad]);opts.forEach(x=>taken.add(x[0].id));
+  const say=(r,x)=>x.d===dir[r];
+  both={type:'one',marks:1,r:p,q:`Which statement could explain BOTH the ${verb(dir[p])} in the ${R[p].n} and the ${verb(dir[q])} in the ${R[q].n}?`,
+   opts:opts.map(x=>{const a=say(p,x[1]),b=say(q,x[2]);return{id:x[0].id,t:x[0].past,ok:+(a&&b),
+    why:`${a&&b?'This fits both changes.':a?`This fits the ${R[p].n} but not the ${R[q].n}.`:b?`This fits the ${R[q].n} but not the ${R[p].n}.`:'This fits neither change.'} ${x[0].reason}${x[1].note}${x[2].note} ${x[1].d||x[2].d?`For example, with ${x[1].amt}: `:''}${num(p,x[1])} ${num(q,x[2])}`}}),
+   sum:'When a question names two ratios, check each option against both. Many wrong answers fit only one.'};
+  break;
+ }
+ if(!both)return null;
+ const order=mix(four),ex=[];
+ for(const r of order){if(ex.length===2)break;const o=twoPart(r,dir[r],y0,taken);
+  if(o)ex.push({type:'two',marks:2,r,q:`Which TWO statements could explain the change in the ${R[r].n}?`,opts:o,sum:'Test each statement on both halves of the ratio. If neither half moves, or both move in proportion, the ratio stays where it was.'})}
+ if(ex.length<2)return null;
+ // action: what would improve a ratio from where it is now
+ let act=null;
+ for(const r of fresh(four.filter(r=>R[r].good&&!['invturn','invdays','recdays'].includes(r)),r=>'a-'+r)){
+  const o=twoPart(r,R[r].good,y1,taken,true);if(!o)continue;
+  act={type:'two',marks:2,r,key:'a-'+r,q:`Which TWO actions would directly ${R[r].good>0?'increase':'reduce'} the ${R[r].n} from its 20X1 level of ${val(r,y1)}?`,opts:o,sum:'Work out the double entry for each action, then see which parts of the ratio it touches.'};break;
+ }
+ if(!act)return null;
+ // plan: the effect of one decision on two ratios
+ let plan=null;
+ for(const e of fresh(EV.filter(e=>e.plan&&!taken.has(e.id)),e=>'e-'+e.id)){
+  const f=mix(four).map(r=>[r,effect(e,r,y1,true)]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1].d)-Math.abs(a[1].d)).slice(0,2);
+  if(f.length<2||!f[0][1].d)continue;
+  const [[p,x],[q,z]]=mix(f),combos=[];
+  for(const a of[-1,0,1])for(const b of[-1,0,1])if((a||b)&&!(a===x.d&&b===z.d))combos.push([a,b]);
+  const near=mix(combos.filter(k=>k[0]===x.d||k[1]===z.d)),far=mix(combos.filter(k=>k[0]!==x.d&&k[1]!==z.d));
+  const P=R[p].n,Q=R[q].n,put=([a,b])=>a===b?`${going(a)} both the ${P} and the ${Q}`:`${a?`${going(a)} the ${P}`:`leave the ${P} unchanged`} and ${b?`${going(b)} the ${Q}`:`leave the ${Q} unchanged`}`;
+  const real=d=>d?`would ${verb(d)}`:'would not change';
+  const os=mix([[x.d,z.d],near[0],near[1],far[0]]);taken.add(e.id);
+  plan={type:'drop',marks:1,r:p,q:'Complete the statement.',before:`The company plans to ${low(e.plan).replace(/\.$/,'')}. On its own, this will`,ev:e.id,
+   opts:os.map(k=>{const a=k[0]===x.d,b=k[1]===z.d;return{t:put(k),ok:+(a&&b),why:a&&b?`${e.reason}${x.note}${z.note} For example, with ${x.amt}: ${num(p,x)} ${num(q,z)}`:[a?'':`The ${P} ${real(x.d)}.`,b?'':`The ${Q} ${real(z.d)}.`].filter(Boolean).join(' ')+(a?` This option is right about the ${P}.`:b?` This option is right about the ${Q}.`:'')}}),
+   sum:'Take one ratio at a time. Ruling out the options that get the first ratio wrong usually leaves only one or two.'};
+  break;
+ }
+ if(!plan)return null;
+ // verdict: better or worse, and why
+ const r=fresh(four.filter(r=>R[r].good),r=>'v-'+r)[0],m=R[r],d=dir[r],better=d===m.good,A=val(r,y0),B=val(r,y1),yes=d>0?m.up:m.dn,no=d>0?m.dn:m.up,W=b=>b?'better':'worse';
+ const verdict={type:'drop',marks:1,r,key:'v-'+r,q:'Complete the statement.',before:`The change in the ${m.n} from 20X0 to 20X1 is`,opts:mix([
+  {t:`${W(better)}, because ${yes}`,ok:1,why:`It went from ${A} to ${B}, which means that ${yes}. ${m.so}`},
+  {t:`${W(better)}, because ${no}`,why:`"${cap(W(better))}" is right but the reason is not. The ratio went from ${A} to ${B}, which means the opposite: ${yes}.`},
+  {t:`${W(!better)}, because ${yes}`,why:`The reason describes what happened, but that is a change for the ${W(better)}. ${m.so}`},
+  {t:`${W(!better)}, because ${no}`,why:`Both halves are wrong. The ratio went from ${A} to ${B}, which means that ${yes}. That is a change for the ${W(better)}.`}]),
+  sum:'Say whether a ratio is better or worse, and then give the reason. "Higher" or "lower" on its own does not explain anything.'};
+ const tf=fresh(TF,x=>'t-'+x.id).slice(0,2);
+ const truth={type:'tf',marks:2,q:'Are the statements true or false?',keys:tf.map(x=>'t-'+x.id),opts:tf.map(x=>({t:x.t,ok:x.ok,why:x.why})),sum:'Be wary of "always", "must" and "proves". One exception makes the statement false.'};
+ const fr=fresh(four.map(r=>r==='invturn'?'invdays':r),r=>'f-'+r)[0],F=FACT[fr];
+ const ft=fresh(F.filter(x=>x[0]),x=>'x-'+x[1])[0],ff=fresh(F.filter(x=>!x[0]),x=>'x-'+x[1]).slice(0,3);
+ const fact={type:'one',marks:1,r:fr,q:`Which statement about ${fr==='roce'||fr==='cover'||fr==='atnca'?'':'the '}${R[fr].n} is true?`,keys:['f-'+fr,...[ft,...ff].map(x=>'x-'+x[1])],opts:mix([ft,...ff]).map(x=>({t:x[1],ok:x[0],why:x[2]})),sum:'Know what goes into each half of the ratio. That alone rules out most wrong statements.'};
+ parts.push(verdict,...mix([...ex,act,both,plan,truth]),fact);
+ parts.forEach((p,i)=>{p.id='abcdefgh'[i];(p.keys||[]).concat(p.key||[],p.ev?'e-'+p.ev:[],p.opts.filter(o=>o.id).map(o=>'e-'+o.id)).forEach(use);p.link=p.r;delete p.keys;delete p.key;delete p.ev});
+ four.forEach(r=>use('r-'+r));
+ return{kind:pick(KINDS),ratios:four.map(r=>[cap(R[r].n),val(r,y1),val(r,y0)]),parts};
+}
+function build(){for(let i=0;i<5000;i++){const q=buildTry();if(q)return q}throw new Error('no test found')}
+// True or false statements. ok:1 means true. why reads correctly whichever answer was chosen.
+const TF=[
+['t1','current',0,'A higher current ratio always means that working capital is being managed better.','A rise can come from goods that will not sell, customers who pay late or cash left idle. None of those is good management.'],
+['t2','roce',1,'Return on capital employed can rise in a year when the gross profit margin falls.','The margin measures profit on each £1 of sales. Higher sales volume, lower overheads or less capital employed could still lift the return.'],
+['t3','quick',1,"Selling inventory for cash at cost increases the quick / 'acid test' ratio.",'Inventory is left out of this ratio and cash is included, so turning one into the other raises it.'],
+['t4','current',1,'Selling inventory on credit at a profit increases the current ratio.','Receivables rise by the selling price and inventory falls by the lower cost, so total current assets go up.'],
+['t5','gearing',0,'A company with higher gearing than its competitors must be less profitable than they are.','Gearing shows how a company is financed, not how much profit it makes. A highly geared company can be very profitable.'],
+['t6','cover',0,'If a company repays a loan, its interest cover must improve in the same year.','It depends on the timing and on profit. A loan repaid on the last day leaves the whole year’s interest in place.'],
+['t7','invdays',0,'An inventory holding period that gets shorter is always good news.','It can mean that the company is running out of goods and losing sales. It can also follow a write-down of inventory that will not sell.'],
+['t8','recdays',1,'A business that sells mostly for cash will usually have a short trade receivables collection period.','The period compares receivables with revenue. Cash sales add to revenue but leave nothing owing.'],
+['t9','paydays',0,'The longer a company takes to pay its suppliers, the better it is managed.','Late payment can hold on to cash, but it can also damage relationships, lose discounts or be a sign that the company cannot pay.'],
+['t10','gpm',0,'An increase in rent for the head office reduces the gross profit margin.','Head office rent is an administrative expense, charged after gross profit. It reduces the operating profit margin.'],
+['t11','opm',1,'The operating profit margin can fall when the gross profit margin has not changed.','Distribution costs and administrative expenses come between the two. If they grow faster than revenue, only the operating margin falls.'],
+['t12','opm',0,'A higher interest rate on borrowing reduces the operating profit margin.','Operating profit is measured before interest expense, so the interest rate does not affect it.'],
+['t13','roce',1,'Revaluing land upwards usually reduces return on capital employed.','Equity rises but the gain goes to other comprehensive income, not to profit. The same profit over more capital gives a lower return.'],
+['t14','gearing',1,'Revaluing property upwards reduces the gearing ratio.','The gain adds to equity while debt stays the same, so debt becomes a smaller share of long-term finance.'],
+['t15','gpm',0,'A company that sells more units at the same price and cost per unit will have a higher gross profit margin.','Gross profit in pounds rises, but revenue rises in the same proportion, so the percentage stays the same.'],
+['t16','atnca',1,'Asset turnover can rise when a company buys no new assets for several years.','Depreciation reduces the carrying amount of the assets. If revenue holds steady, the ratio rises even though nothing is being used more efficiently.'],
+['t17','current',0,'Paying a supplier from the bank always leaves the current ratio unchanged.','Both sides fall by the same amount, which moves any ratio except 1:1. A ratio above 1:1 rises and one below 1:1 falls.'],
+['t18','quick',0,"If the quick / 'acid test' ratio has fallen, the current ratio must have fallen too.",'Spending cash on inventory lowers the quick ratio. Total current assets stay the same, so the current ratio does not move.'],
+['t19','recdays',1,'Year-end balances can make the trade receivables collection period misleading for a seasonal business.','The ratio takes one day’s receivables and compares them with a whole year’s revenue. That one day may be much busier or quieter than normal.'],
+['t20','roce',0,'Paying a dividend reduces profit, so it reduces return on capital employed.','A dividend is taken from equity, not charged as an expense. Profit is the same and capital employed is smaller, so the return rises.'],
+['t21','cover',1,'Interest cover can fall even when interest expense has not changed.','The ratio is profit before financing and income taxes divided by interest expense. If that profit falls, so does the cover.'],
+['t22','gpm',1,'Two companies in the same industry can have different gross profit margins because they classify costs differently.','If one includes a cost in cost of sales and the other treats it as an overhead, their gross margins are not directly comparable.'],
+['t23','gearing',0,'A new bank loan makes no difference to the gearing ratio if the cash stays in the bank.','On AAT’s formula, gearing uses total debt. Cash in the bank is not deducted, so the ratio rises.'],
+['t24','invturn',1,'If the inventory holding period gets longer, inventory turnover must fall.','They use the same two figures the opposite way up, so they always move in opposite directions.'],
+['t25','roce',0,'Comparing ratios with an industry average shows exactly how well a company is managed.','Companies in an average can differ in size, age, accounting policies and year-end dates. The comparison raises questions but does not settle them.'],
+['t26','opm',1,'Ratios from two different years can be hard to compare when prices have risen sharply between them.','Inflation changes revenue and costs straight away, while assets held at historical cost keep their old values.']
+].map(([id,r,ok,t,why])=>({id,r,ok,t,why:{T:why,F:why}}));
+// Which statement is true? [1 if true, statement, explanation]
+const FACT={
+gpm:[[1,'It can change because of the mix of products sold, even if no price or cost has changed.','Each product has its own margin, and the overall figure is an average. Selling more of the low-margin ones pulls it down.'],[1,'It is not affected by a change in distribution costs.','Gross profit is revenue less cost of sales. Distribution costs are deducted later.'],[0,'It shows the percentage added to cost to reach the selling price.','That is mark-up. Margin measures gross profit as a percentage of revenue, not of cost.'],[0,'It shows the profit left after all the running costs of the business.','Overheads have not yet been deducted. The operating profit margin comes after distribution and administrative costs.'],[0,'It always rises when revenue rises.','If cost of sales rises in the same proportion, the margin stays the same. If it rises faster, the margin falls.'],[0,'It falls when a company pays more interest.','Interest expense is deducted well after gross profit.']],
+opm:[[1,'It can fall while the gross profit margin rises, if overheads grow quickly enough.','Operating profit is gross profit less distribution and administrative costs. A large rise in those can outweigh a better gross margin.'],[1,'It is measured before interest expense and income tax.','Operating profit comes above both in the statement of profit or loss, so it is not affected by how the company is financed or taxed.'],[0,'It improves when a company repays its loans and saves interest.','Interest is not part of operating profit. The saving would improve interest cover instead.'],[0,'It shows how much profit is made on the capital invested in the company.','That is return on capital employed. This ratio compares profit with revenue.'],[0,'It is not affected by the cost of goods sold.','Cost of sales is deducted to reach gross profit, and operating profit starts from there.'],[0,'It falls when dividends are paid.','Dividends are a distribution to shareholders, not an operating expense.']],
+roce:[[1,'It measures the profit made from long-term finance, whether shareholders or lenders provided it.','Capital employed is total equity plus non-current liabilities. That is why profit is taken before financing costs.'],[1,'It can fall in a year when profit rises.','Profit is only half of the ratio. If capital employed grows faster, the percentage falls.'],[0,'It shows the dividends that shareholders received as a percentage of what they invested.','The ratio uses the profit made, whether or not any was paid out. Dividends are not in the formula.'],[0,'It shows whether the company can pay its debts as they fall due.','That is liquidity, which the current and quick ratios measure.'],[0,'It uses profit after tax.','AAT’s formula uses profit before financing and income taxes. Return on equity uses profit after tax.'],[0,'It can only be improved by increasing profit.','Reducing capital employed also works, for example by repaying a loan with spare cash.']],
+current:[[1,'A very high ratio may mean that too much money is tied up in inventory, receivables or idle cash.','Those balances earn little by themselves, so a ratio well above the industry norm is worth looking into.'],[1,'It includes inventory as well as receivables and cash.','All current assets are in the top half. Leaving inventory out gives the quick ratio.'],[0,'It compares all assets with all liabilities.','Only current assets and current liabilities are used. Long-term items belong in other ratios.'],[0,'It falls when a customer pays what they owe.','Cash rises and receivables fall by the same amount, so total current assets do not change.'],[0,'It measures how much of the company is financed by debt.','That is gearing. This ratio is about paying short-term debts.'],[0,'It should be 2:1 for every well-run company.','There is no right figure for every business. Some retailers run safely on much less, because they sell for cash and buy on credit.']],
+quick:[[1,'It leaves out inventory because inventory may take time to turn into cash.','Goods must first be sold, and credit customers must then pay. The ratio tests whether the company could cope without that.'],[1,'It can never be higher than the current ratio of the same company on the same date.','Both have the same bottom half, and this one leaves something out of the top. With no inventory the two are equal.'],[0,'It falls when inventory is written down.','Inventory is not in the ratio, so a write-down does not affect it. The current ratio would fall.'],[0,'It includes long-term loans in its liabilities.','Only current liabilities are used. Any part of a loan due within 12 months counts, but the rest does not.'],[0,'It improves when a credit customer pays.','Cash and receivables are both in the ratio, so swapping one for the other makes no difference.'],[0,'It shows how profitable the company is in the short term.','It measures liquidity. Profit is not in the formula.']],
+invdays:[[1,'The inventory holding period is calculated from cost of sales, not from revenue.','Inventory is held at cost, so it is compared with cost of sales. Using revenue would mix in the profit.'],[1,'A longer inventory holding period can be planned, for example before a busy season.','Building up goods before known demand is sensible. That is why the reason matters as much as the number.'],[0,'The inventory holding period shows how long customers take to pay for the goods.','That is the trade receivables collection period. This one covers the time before the goods are sold.'],[0,'The inventory holding period rises when inventory is written down.','A write-down cuts inventory and adds to cost of sales. Both make the period shorter.'],[0,'A shorter inventory holding period makes the working capital cycle longer.','Inventory days are added in the working capital cycle, so fewer of them make it shorter.'],[0,'The inventory holding period includes the cost of renting a warehouse in the value of inventory.','Storage of finished goods is an expense under IAS 2. It is not normally part of the cost of inventory.']],
+recdays:[[1,'It should be compared with the credit terms that the company gives its customers.','A figure of 45 days is good if the terms are 60 days and poor if they are 30.'],[1,'A reduction in the period can be caused by writing off an irrecoverable debt.','The write-off reduces receivables while revenue stays the same, so the period falls although nobody has paid sooner.'],[0,'A longer period improves the company’s cash flow.','The company is waiting longer for its money, so cash flow is worse.'],[0,'It is calculated using cost of sales.','Receivables are amounts owed for sales, so the formula uses revenue.'],[0,'It tells you how long each individual customer takes to pay.','It is an average. A few very slow payers can be hidden by many prompt ones.'],[0,'A longer period makes the working capital cycle shorter.','Receivables days are added in the working capital cycle, so more of them make it longer.']],
+paydays:[[1,'A longer period helps cash flow but may damage relationships with suppliers.','The company keeps its cash for longer. Suppliers may respond by refusing credit, raising prices or delaying deliveries.'],[1,'A longer period makes the working capital cycle shorter.','Payables days are deducted in the working capital cycle, because suppliers are financing the business in the meantime.'],[0,'It shows how long customers take to pay the company.','That is the trade receivables collection period. This one is about paying suppliers.'],[0,'On AAT’s formula it is calculated using revenue.','AAT’s formula compares trade payables with cost of sales. Revenue is used for receivables.'],[0,'A longer period always shows that the company cannot pay its debts.','It might, but the company may simply have agreed longer terms.'],[0,'It includes the time taken to repay bank loans.','Only trade payables are used. Loans are not trade payables.']],
+atnca:[[1,'It can fall just after a company buys new equipment that has not yet produced any sales.','The new assets count straight away, but the revenue from them comes later.'],[1,'It can look higher in a company with old, heavily depreciated assets.','A low carrying amount in the bottom half pushes the ratio up, even if the assets are not used any better.'],[0,'It shows the profit made on each £1 of non-current assets.','It uses revenue, not profit. A company can have a high asset turnover and still make a loss.'],[0,'It rises when non-current assets are revalued upwards.','A revaluation makes the bottom half bigger and leaves revenue alone, so the ratio falls.'],[0,'It measures how often non-current assets are sold and replaced.','Despite the name, it measures the revenue that the assets generate.'],[0,'It improves when a company collects its debts faster.','Receivables are current assets. This version uses only revenue and non-current assets.']],
+cover:[[1,'The higher it is, the further profit could fall before the company could not cover its interest.','Cover of 5 times means that profit is five times the interest, so there is a wide margin of safety.'],[1,'It can improve without any increase in profit.','Lower interest expense also raises it, for example after repaying a loan or getting a lower rate.'],[0,'It shows how many years it will take to repay the company’s loans.','It compares profit with one year’s interest. The amount borrowed is not in the formula.'],[0,'It is calculated using profit after interest has been deducted.','It uses profit before financing and income taxes. Deducting interest first would count it twice.'],[0,'It shows that the company has enough cash in the bank to pay its interest.','It is based on profit, which is not the same as cash. Cash may still be tied up in receivables or inventory.'],[0,'It falls when a larger dividend is paid.','Dividends are not interest and are not deducted in reaching the profit used.']],
+gearing:[[1,'A higher ratio usually means more financial risk, because interest must be paid whatever the profit.','Dividends can be cut in a bad year, but interest and loan repayments cannot.'],[1,'It can fall without any debt being repaid.','Extra equity also reduces it, for example from a share issue, retained profit or a revaluation.'],[0,'It shows how easily the company can pay its suppliers next month.','That is short-term liquidity. Gearing is about long-term finance.'],[0,'It rises when new shares are issued.','More equity makes debt a smaller share of the total, so the ratio falls.'],[0,'It compares debt with the company’s profit for the year.','It compares debt with total long-term finance, which is debt plus equity. Profit is used in interest cover.'],[0,'On AAT’s formula, trade payables count as debt.','Total debt is taken as non-current liabilities only. Trade payables are current.']]
+};
+// VIEW
+const TOTAL=12,KEY='qz-state-2';
+let Q=[];
 const $=i=>document.getElementById(i);
 // ans[part]: array of chosen option indexes; for true/false, 'T' or 'F' at each index
-let S={mode:'end',ans:{},done:{},best:null,finished:false};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.ans&&o.done)S={...S,...o}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// scores: first result of each finished test. seen: what has come up lately, so that new tests avoid it
+let S={mode:'end',quiz:null,ans:{},done:{},scores:[],counted:false,seen:{},tick:0};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.ans&&o.done&&Array.isArray(o.scores))S={...S,...o}}catch(e){}
+seen=S.seen;tick=S.tick;
+function newTest(){S.quiz=build();S.ans={};S.done={};S.counted=false;S.seen=seen;S.tick=tick;Q=S.quiz.parts;save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const A=p=>S.ans[p.id]||[];
 const need=p=>p.type==='two'||p.type==='tf'?2:1;
 const count=p=>A(p).filter(x=>x!=null).length;
@@ -169,7 +338,7 @@ function body(p){
 function drawPart(p){
  const done=S.done[p.id];
  $('qz-part-'+p.id).innerHTML=`<fieldset><legend style="padding:0"><h2 id="qz-h-${p.id}" tabindex="-1">(${p.id}) ${p.q} <span class="qz-marks">${done?`${score(p)} out of ${plural(p.marks)}`:plural(p.marks)}</span></h2></legend>${body(p)}</fieldset>`+
- (done?`<p class="qz-sum">${p.sum} <a href="#${p.link[0]}">Read about ${p.link[1].toLowerCase()}</a></p>`:S.mode==='each'?`<button type="button" class="quiet qz-check" id="qz-check-${p.id}" data-check="${p.id}">Check part (${p.id})</button>`:'');
+ (done?`<p class="qz-sum">${p.sum}${p.link?` <a href="#${p.link}">Read about ${R[p.link].n}</a>`:''}</p>`:S.mode==='each'?`<button type="button" class="quiet qz-check" id="qz-check-${p.id}" data-check="${p.id}">Check part (${p.id})</button>`:'');
  hint(p);
 }
 function hint(p){
@@ -182,16 +351,18 @@ function hint(p){
 }
 function result(){
  const all=Q.every(p=>S.done[p.id]),r=$('qz-res');
- r.hidden=!all;$('qz-mark').hidden=all;
+ r.hidden=!all;$('qz-mark').hidden=all;$('qz-reset').hidden=all;
  if(!all)return;
  const n=Q.reduce((t,p)=>t+score(p),0),missed=Q.filter(p=>score(p)<p.marks);
- if(S.best==null||n>S.best)S.best=n;
- S.finished=true;save();
- r.innerHTML=`<h2>You scored ${n} out of ${TOTAL}</h2><p>${missed.length?`That is ${Math.round(n/TOTAL*100)}%. You dropped marks in ${missed.length===1?'one part':missed.length+' parts'}. The reasons are under each answer below.`:'That is full marks. The reason for every answer is below.'}${S.best>n?` Your best so far is ${S.best}.`:''}</p>
+ if(!S.counted){S.counted=true;S.scores=[...S.scores,n].slice(-50);save()}
+ const k=S.scores.length,avg=S.scores.reduce((a,b)=>a+b,0)/k;
+ r.innerHTML=`<h2>You scored ${n} out of ${TOTAL}</h2><p>${missed.length?`That is ${Math.round(n/TOTAL*100)}%. You dropped marks in ${missed.length===1?'one part':missed.length+' parts'}. The reasons are under each answer below.`:'That is full marks. The reason for every answer is below.'}</p>${k>1?`<p>Over your last ${k} tests you have averaged ${avg.toFixed(1)} out of ${TOTAL}. Your best is ${Math.max(...S.scores)}. Second tries at missed parts are not counted.</p>`:''}
  <ul>${Q.map(p=>`<li><button type="button" class="quiet" data-go="${p.id}" aria-label="Go to part ${p.id}, ${score(p)} out of ${plural(p.marks)}">(${p.id}) <span class="${score(p)===p.marks?'qz-ok':'qz-no'}">${score(p)} of ${p.marks}</span></button></li>`).join('')}</ul>
- <div class="qz-row">${missed.length?'<button type="button" id="qz-retry">Try the missed parts again</button>':''}<button type="button" class="quiet" data-restart>Start again</button></div>`;
+ <div class="qz-row"><button type="button" data-restart>Start a new test</button>${missed.length?'<button type="button" class="quiet" id="qz-retry">Try the missed parts again</button>':''}</div>`;
 }
 function draw(){
+ $('qz-kind').textContent=`This company ${S.quiz.kind}.`;
+ $('qz-ratios').innerHTML=S.quiz.ratios.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
  $('qz-parts').innerHTML=Q.map(p=>`<div class="qz-part" id="qz-part-${p.id}"></div>`).join('');
  Q.forEach(drawPart);
  $('qz-mode-'+S.mode).checked=true;
@@ -200,8 +371,8 @@ function draw(){
 }
 let warned=false;
 const go=e=>{e.scrollIntoView({block:'start'});e.focus({preventScroll:true})};
-function reset(){S.ans={};S.done={};S.finished=false;save();draw();go($('qz-h-a'))}
-const root=$('quiz');
+function reset(){newTest();draw();go(root.querySelector('h1'))}
+const root=$('quiz');root.querySelector('h1').tabIndex=-1;
 root.addEventListener('change',ev=>{
  const e=ev.target;
  if(e.name==='qz-mode'){S.mode=e.value;save();Q.forEach(drawPart);return}
@@ -227,9 +398,10 @@ root.addEventListener('click',ev=>{
   Q.forEach(p=>S.done[p.id]=true);save();draw();go($('qz-res'));
  }else if(b.id==='qz-retry'){
   const m=Q.filter(p=>score(p)<p.marks);m.forEach(p=>{delete S.done[p.id];delete S.ans[p.id]});
-  S.finished=false;save();draw();go($('qz-h-'+m[0].id));
+  save();draw();go($('qz-h-'+m[0].id));
  }else if(b.id==='qz-reset'||'restart' in b.dataset)reset();
 });
+if(S.quiz&&S.quiz.parts)Q=S.quiz.parts;else newTest();
 draw();
 }
 </script>
